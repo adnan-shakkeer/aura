@@ -70,22 +70,22 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
         </div>
 
         <!-- Order Fulfilment Status Update Controls -->
-        <div class="flex items-center gap-3">
+        <div class="w-full lg:w-auto flex items-center gap-3">
             {% if can_update_status %}
-            <form action="{% url 'admin_orders:update_status' order.order_number %}" method="POST" class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+            <form action="{% url 'admin_orders:update_status' order.order_number %}" method="POST" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
                 {% csrf_token %}
                 <select name="new_status" required
-                        class="bg-white border border-[#2B2B2B] rounded-sm py-2 px-3 text-xs uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]">
+                        class="w-full sm:w-auto bg-white border border-[#2B2B2B] rounded-sm py-2 px-3 text-xs uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]">
                     {% for val, label in next_status_choices %}
                     <option value="{{ val }}">Mark as {{ label }}</option>
                     {% endfor %}
                 </select>
 
                 <input type="text" name="note" placeholder="Optional audit note..." 
-                       class="bg-white border border-[#E8E5DF] rounded-sm py-2 px-3 text-xs text-[#141414] placeholder-[#A8A29A] focus:outline-none focus:border-[#A8842C] w-48">
+                       class="w-full sm:w-48 bg-white border border-[#E8E5DF] rounded-sm py-2 px-3 text-xs text-[#141414] placeholder-[#A8A29A] focus:outline-none focus:border-[#A8842C]">
 
                 <button type="submit" 
-                        class="inline-flex items-center gap-2 px-5 py-2 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-sm whitespace-nowrap">
+                        class="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-sm whitespace-nowrap">
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                     <span>Update Status</span>
                 </button>
@@ -167,8 +167,8 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                     </span>
                 </div>
 
-                <!-- Products Table -->
-                <div class="overflow-x-auto">
+                <!-- Products Table (Desktop) -->
+                <div class="hidden md:block overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-[#E8E5DF] text-[9px] uppercase tracking-[0.2em] text-[#6E6A63]">
@@ -287,6 +287,68 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Products Cards (Mobile) -->
+                <div class="md:hidden divide-y divide-[#EFECE6]">
+                    {% for row in item_rows %}
+                    <div class="py-4 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-14 h-14 rounded-sm bg-[#FAF8F5] border border-[#E8E5DF] overflow-hidden shrink-0 flex items-center justify-center">
+                                {% if row.image_url %}
+                                    <img src="{{ row.image_url }}" alt="{{ row.item.product_name }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <i data-lucide="sparkles" class="w-6 h-6 text-[#A8842C]/40"></i>
+                                {% endif %}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="text-[9px] uppercase tracking-widest text-[#A8842C] font-semibold">{{ row.item.brand_name }}</div>
+                                <div class="text-xs font-bold text-[#141414] break-words">{{ row.item.product_name }}</div>
+                                <div class="text-[10px] text-[#6E6A63] mt-0.5">Size: {{ row.item.variant_size }} · <span class="font-mono">{{ row.item.sku }}</span></div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#141414;">₹{{ row.item.line_total }}</div>
+                                <div class="text-[10px] text-[#6E6A63]">₹{{ row.item.unit_price }} &times; {{ row.item.quantity }}</div>
+                                {% if row.is_cancelled %}
+                                <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.08em;color:#B42318;font-weight:600;">Voided</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if row.is_cancelled %}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="inline-flex items-center px-2 py-0.5 text-[8px] uppercase tracking-widest font-semibold border border-[#B42318]/30 bg-[#FEF2F2] text-[#B42318] rounded-sm">Cancelled</span>
+                                {% if row.cancelled_at %}<span class="text-[10px] text-[#6E6A63]">on {{ row.cancelled_at|date:"M d, Y" }}</span>{% endif %}
+                            </div>
+                            {% if row.cancellation_reason %}
+                            <div class="text-[10px] text-[#B42318] italic">Reason: "{{ row.cancellation_reason }}"</div>
+                            {% endif %}
+                        {% elif row.return_item %}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                {% if row.return_item.status == 'REQUESTED' %}
+                                    <span class="inline-flex items-center px-2 py-0.5 text-[8px] uppercase tracking-widest font-semibold border border-[#B54708]/30 bg-[#FFF7ED] text-[#B54708] rounded-sm">Return Requested</span>
+                                    <span class="text-[10px] text-[#6E6A63]">on {{ row.return_item.requested_at|date:"M d, Y" }}</span>
+                                {% elif row.return_item.status == 'APPROVED' %}
+                                    <span class="inline-flex items-center px-2 py-0.5 text-[8px] uppercase tracking-widest font-semibold border border-[#1E7E4D]/30 bg-[#F0FDF4] text-[#1E7E4D] rounded-sm">Return Approved</span>
+                                    {% if row.return_item.decided_at %}<span class="text-[10px] text-[#6E6A63]">on {{ row.return_item.decided_at|date:"M d, Y" }}</span>{% endif %}
+                                {% elif row.return_item.status == 'REJECTED' %}
+                                    <span class="inline-flex items-center px-2 py-0.5 text-[8px] uppercase tracking-widest font-semibold border border-[#B42318]/30 bg-[#FEF2F2] text-[#B42318] rounded-sm">Return Rejected</span>
+                                    {% if row.return_item.decided_at %}<span class="text-[10px] text-[#6E6A63]">on {{ row.return_item.decided_at|date:"M d, Y" }}</span>{% endif %}
+                                {% endif %}
+                            </div>
+                            <div class="text-[10px] text-[#6E6A63]">Reason: "{{ row.return_item.reason }}"</div>
+                            {% if row.return_item.decision_note %}
+                            <div class="text-[10px] text-[#141414]">Decision Note: "{{ row.return_item.decision_note }}"</div>
+                            {% endif %}
+                        {% else %}
+                            <div>
+                                <span class="inline-flex items-center px-2 py-0.5 text-[8px] uppercase tracking-widest border border-auraBorder bg-[#FAF8F5] text-[#6E6A63] rounded-sm">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
             </div>
 
             <!-- 3. PAYMENT DETAILS CARD -->
@@ -369,7 +431,7 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                         </div>
                         <h3 class="text-xs uppercase tracking-[0.2em] text-[#141414] font-bold">Wallet Transactions</h3>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div class="hidden sm:block overflow-x-auto">
                         <table class="w-full text-left border-collapse divide-y divide-[#EFECE6]">
                             <thead>
                                 <tr class="border-b border-[#E8E5DF] text-[9px] uppercase tracking-[0.2em] text-[#6E6A63]">
@@ -401,6 +463,23 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                                 {% endfor %}
                             </tbody>
                         </table>
+                    </div>
+                    <div class="sm:hidden space-y-3">
+                        {% for tx in wallet_transactions %}
+                        <div class="rounded-sm border border-[#EFECE6] bg-[#FAF8F5] p-3 text-xs space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-semibold text-[#141414]">{{ tx.get_kind_display }}</span>
+                                <span class="font-semibold {% if tx.amount > 0 %}text-[#1E7E4D]{% else %}text-[#B42318]{% endif %}">{{ tx.amount|floatformat:2 }}</span>
+                            </div>
+                            <div class="text-[11px] text-[#6E6A63] break-all">
+                                Ref: {% if tx.order %}{{ tx.order.order_number }}{% elif tx.topup %}{{ tx.topup.receipt }}{% else %}—{% endif %}
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <span class="text-[10px] text-[#6E6A63]">{{ tx.created_at|date:"M d, Y H:i" }}</span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full border border-[#E8E5DF] bg-white text-[9px] font-semibold uppercase tracking-[0.14em] text-[#6E6A63]">{{ tx.get_status_display }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
                     </div>
                 </div>
                 {% endif %}
@@ -475,9 +554,9 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                 </div>
 
                 <div class="divide-y divide-[#EFECE6]">
-                    <div class="py-3 flex items-center justify-between text-xs">
-                        <div class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-[#1E7E4D]"></span>
+                    <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-[#1E7E4D] shrink-0"></span>
                             <span class="font-semibold text-[#141414]">Order Placed</span>
                             <span class="text-[#6E6A63]">Initial customer placement</span>
                         </div>
@@ -486,9 +565,9 @@ ADMIN / <a href="{% url 'admin_orders:list' %}" class="hover:text-auraGold trans
                         </div>
                     </div>
                     {% for event in status_events %}
-                    <div class="py-3 flex items-center justify-between text-xs">
-                        <div class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-[#A8842C]"></span>
+                    <div class="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-[#A8842C] shrink-0"></span>
                             <span class="font-semibold text-[#141414]">Status Changed: {{ event.get_status_display }}</span>
                             {% if event.changed_by %}
                             <span class="text-[11px] text-[#6E6A63]">by {{ event.changed_by.get_full_name|default:event.changed_by.username }}</span>

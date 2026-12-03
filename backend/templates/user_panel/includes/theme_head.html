@@ -1,0 +1,84 @@
+<!-- Google Fonts: Playfair Display (Serif), Inter (Sans) & Julius Sans One (Editorial Display) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Julius+Sans+One&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CSS CDN & Unified AURA Design Tokens -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    auraIvory: '#F8F5F0',
+                    auraCream: '#FDFBF7',
+                    auraBone: '#F3EEE6',
+                    auraBlack: '#1A1A1A',
+                    auraDark: '#111111',
+                    auraChampagne: '#D4C5B0',
+                    auraChampagneDark: '#BFA98F',
+                    auraChampagneText: '#8A6A42',
+                    auraBorder: '#E5E0D8',
+                    auraBorderLight: '#EFEBE4',
+                    auraMuted: '#6B6A65',
+                    auraMutedLight: '#8E8D88',
+                    auraSuccess: '#2F5238',
+                    auraWarning: '#8A5A22',
+                    auraError: '#9E3B42',
+                },
+                fontFamily: {
+                    serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    editorial: ['"Julius Sans One"', 'Inter', 'sans-serif'],
+                },
+                letterSpacing: {
+                    luxury: '0.22em',
+                    widest: '0.28em',
+                },
+                boxShadow: {
+                    'aura-subtle': '0 4px 20px -2px rgba(26, 26, 26, 0.04)',
+                    'aura-card': '0 10px 40px -15px rgba(26, 26, 26, 0.06), 0 0 0 1px rgba(229, 224, 216, 0.6)',
+                    'aura-button': '0 4px 14px 0 rgba(26, 26, 26, 0.15)',
+                }
+            }
+        }
+    };
+</script>
+
+<style>
+    ::selection {
+        background-color: #D4C5B0;
+        color: #1A1A1A;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #F8F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #D4C5B0;
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #BFA98F;
+    }
+
+    /* Baseline keyboard focus visibility (zero specificity so utility rings win) */
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid rgba(26, 26, 26, 0.45);
+        outline-offset: 2px;
+    }
+
+    /* Respect reduced-motion accessibility preference */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+</style>

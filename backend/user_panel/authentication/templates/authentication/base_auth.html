@@ -6,57 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}AURA | Haute Parfumerie{% endblock %}</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ["Playfair Display", "Georgia", "serif"],
-                        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
-                    },
-                    colors: {
-                        auraBlack: "#1A1A1A",
-                        auraDark: "#111111",
-                        auraIvory: "#F8F5F0",
-                        auraCream: "#FAF7F2",
-                        auraChampagne: "#D4C5B0",
-                        auraChampagneDark: "#BFA98F",
-                        auraBorder: "#E5E0D8",
-                        auraBorderLight: "#EFEBE4",
-                        auraMuted: "#6B6A65",
-                        auraMutedLight: "#8E8D88",
-                    },
-                    boxShadow: {
-                        'aura-card': '0 10px 40px -15px rgba(26, 26, 26, 0.05), 0 0 1px 1px rgba(229, 224, 216, 0.6)',
-                        'aura-button': '0 4px 20px rgba(26, 26, 26, 0.15)',
-                    }
-                }
-            }
-        };
-    </script>
+    {% include "user_panel/includes/theme_head.html" %}
 
     <style>
-        /* Base typography smoothing */
+        /* Base auth canvas & typography smoothing */
         body {
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             background-color: #F8F5F0;
             background-image: 
-                radial-gradient(circle at 50% 0%, rgba(212, 197, 176, 0.18) 0%, transparent 60%),
-                radial-gradient(circle at 100% 100%, rgba(212, 197, 176, 0.1) 0%, transparent 40%);
-        }
-
-        /* Selection styling */
-        ::selection {
-            background-color: #D4C5B0;
-            color: #1A1A1A;
+                radial-gradient(circle at 50% 0%, rgba(212, 197, 176, 0.22) 0%, transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(212, 197, 176, 0.12) 0%, transparent 45%);
         }
 
         /* Custom luxury input autofill reset */
@@ -75,8 +35,7 @@
         }
 
         /* =====================================================
-           AURA PREMIUM NOTIFICATION COMPONENT
-           Single source of truth for all Django messages.
+           AURA NOTIFICATION COMPONENT (Warm Editorial Palette)
            Supports: success | error | warning | info
         ===================================================== */
         @keyframes aura-notice-in {
@@ -90,7 +49,6 @@
             }
         }
 
-        /* Exit: slide up slightly + fade out */
         @keyframes aura-notice-out {
             from {
                 opacity: 1;
@@ -106,75 +64,91 @@
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            padding: 13px 16px;
-            border-radius: 6px;
+            padding: 13px 15px;
+            border-radius: 8px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             font-size: 11px;
             font-weight: 300;
-            letter-spacing: 0.08em;
-            line-height: 1.6;
+            letter-spacing: 0.06em;
+            line-height: 1.55;
+            box-shadow: 0 8px 24px -6px rgba(26, 26, 26, 0.2);
             animation: aura-notice-in 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
         }
 
-        /* JS adds this class to trigger the exit */
         .aura-notice--dismissing {
-            animation: aura-notice-out 0.32s cubic-bezier(0.4, 0, 0.8, 0.6) both;
+            animation: aura-notice-out 0.3s cubic-bezier(0.4, 0, 0.8, 0.6) both;
         }
 
-        /* SUCCESS — Soft charcoal background with warm gold accent */
+        /* SUCCESS — Warm obsidian with Champagne accent */
         .aura-notice--success {
-            background-color: #0F172A;
-            border: 1px solid #1E293B;
-            border-left: 2px solid #FBBF24;
-            color: #F1F5F9;
+            background-color: #1A1A1A;
+            border: 1px solid rgba(212, 197, 176, 0.28);
+            border-left: 2px solid #D4C5B0;
+            color: #F8F5F0;
         }
         .aura-notice--success .aura-notice__icon {
-            color: #FBBF24;
+            color: #D4C5B0;
             flex-shrink: 0;
             margin-top: 1px;
         }
 
-        /* ERROR — Muted rose/charcoal background with soft rose border/accent */
+        /* ERROR — Deep Burgundy-Espresso with Soft Rosewood accent (persistent) */
         .aura-notice--error {
-            background-color: #1a0f12; /* rose-950/40 approx over dark */
-            border: 1px solid #4c1d24; /* rose-900/60 */
-            border-left: 2px solid #9f1239; /* rose-800 */
-            color: #fecdd3; /* rose-200 */
+            background-color: #241417;
+            border: 1px solid #4F262D;
+            border-left: 2px solid #B85C67;
+            color: #F7E6E8;
         }
         .aura-notice--error .aura-notice__icon {
-            color: #fb7185; /* rose-400 */
+            color: #D98A92;
             flex-shrink: 0;
             margin-top: 1px;
         }
 
-        /* WARNING — Warm espresso with amber accent */
+        /* WARNING — Warm Espresso Umber with Burnished Amber accent (persistent) */
         .aura-notice--warning {
-            background-color: #1c140a;
-            border: 1px solid #422a14;
-            border-left: 2px solid #b45309;
-            color: #fde68a;
+            background-color: #231C14;
+            border: 1px solid #4A3823;
+            border-left: 2px solid #C8943A;
+            color: #F7EBDC;
         }
         .aura-notice--warning .aura-notice__icon {
-            color: #f59e0b;
+            color: #D4A359;
             flex-shrink: 0;
             margin-top: 1px;
         }
 
-        /* INFO — Cool dark slate with muted steel accent */
+        /* INFO — Warm obsidian with muted Champagne-Taupe accent */
         .aura-notice--info {
-            background-color: #0f172a;
-            border: 1px solid #1e293b;
-            border-left: 2px solid #64748b;
-            color: #e2e8f0;
+            background-color: #1A1A1A;
+            border: 1px solid rgba(229, 224, 216, 0.24);
+            border-left: 2px solid #BFA98F;
+            color: #F8F5F0;
         }
         .aura-notice--info .aura-notice__icon {
-            color: #94a3b8;
+            color: #BFA98F;
             flex-shrink: 0;
             margin-top: 1px;
         }
 
         .aura-notice__text {
             flex: 1;
+        }
+
+        .aura-notice__close {
+            flex-shrink: 0;
+            margin-top: -1px;
+            margin-right: -4px;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: currentColor;
+            opacity: 0.6;
+            transition: opacity 0.2s ease, background-color 0.2s ease;
+        }
+        .aura-notice__close:hover,
+        .aura-notice__close:focus-visible {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.1);
         }
     </style>
 
@@ -187,9 +161,9 @@
     <!-- AUTHENTICATION HEADER / LOGO -->
     <!-- ===================================================== -->
     <header class="w-full pt-8 pb-4 sm:pt-12 sm:pb-6 text-center z-10">
-        <a href="/" aria-label="AURA Home" class="inline-block group focus:outline-none">
-            <span class="font-serif text-2xl sm:text-3xl tracking-[0.32em] pl-[0.32em] font-medium uppercase text-auraBlack group-hover:text-auraMuted aura-transition">
-                A U R A
+        <a href="{% url 'home' %}" aria-label="AURA Home" class="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack/40 focus-visible:ring-offset-4 focus-visible:ring-offset-auraIvory rounded-sm">
+            <span class="font-serif text-2xl sm:text-3xl tracking-[0.32em] pl-[0.32em] font-normal uppercase text-auraBlack group-hover:text-auraMuted aura-transition">
+                AURA
             </span>
             <span class="block text-[9px] tracking-[0.38em] uppercase text-auraMuted mt-1 font-light opacity-80">
                 Haute Parfumerie
@@ -206,44 +180,63 @@
             <!-- =================================================
                  AURA NOTIFICATION ZONE
                  Rendered ONCE here in the base template.
-                 Child templates must NOT independently iterate
-                 over messages — doing so causes duplication.
+                 Errors and warnings stay persistent until dismissed.
             ================================================= -->
             {% if messages %}
-                <div class="mb-5 space-y-2" role="alert" aria-live="polite">
+                <div id="aura-auth-notice-stack" class="mb-5 space-y-2" aria-live="polite">
                     {% for message in messages %}
                         {% if 'admin' not in message.tags %}
-                        {% if message.tags == 'error' %}
-                            <div class="aura-notice aura-notice--error">
+                        {% if 'error' in message.tags %}
+                            <div class="aura-notice aura-notice--error" data-notice-type="error" role="alert">
                                 <svg class="aura-notice__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9"/>
                                     <path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/>
                                 </svg>
                                 <span class="aura-notice__text">{{ message }}</span>
+                                <button type="button" class="aura-notice__close" aria-label="Dismiss notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
-                        {% elif message.tags == 'warning' %}
-                            <div class="aura-notice aura-notice--warning">
+                        {% elif 'warning' in message.tags %}
+                            <div class="aura-notice aura-notice--warning" data-notice-type="warning" role="alert">
                                 <svg class="aura-notice__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
                                 </svg>
                                 <span class="aura-notice__text">{{ message }}</span>
+                                <button type="button" class="aura-notice__close" aria-label="Dismiss notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
-                        {% elif message.tags == 'info' %}
-                            <div class="aura-notice aura-notice--info">
+                        {% elif 'info' in message.tags %}
+                            <div class="aura-notice aura-notice--info" data-notice-type="info" role="status">
                                 <svg class="aura-notice__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9"/>
                                     <path stroke-linecap="round" d="M12 11v5m0-8.5h.01"/>
                                 </svg>
                                 <span class="aura-notice__text">{{ message }}</span>
+                                <button type="button" class="aura-notice__close" aria-label="Dismiss notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
                         {% else %}
                             <!-- Default / success -->
-                            <div class="aura-notice aura-notice--success">
+                            <div class="aura-notice aura-notice--success" data-notice-type="success" role="status">
                                 <svg class="aura-notice__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9"/>
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
                                 </svg>
                                 <span class="aura-notice__text">{{ message }}</span>
+                                <button type="button" class="aura-notice__close" aria-label="Dismiss notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
                         {% endif %}
                         {% endif %}
@@ -252,7 +245,7 @@
             {% endif %}
 
             <!-- Auth Card Shell -->
-            <div class="bg-white/90 backdrop-blur-sm border border-auraBorder rounded-2xl p-7 sm:p-10 shadow-aura-card aura-transition">
+            <div class="bg-[#FEFCF8]/95 backdrop-blur-sm border border-auraBorder rounded-2xl p-7 sm:p-10 shadow-aura-card aura-transition">
                 {% block content %}
                 {% endblock %}
             </div>
@@ -267,36 +260,65 @@
         <div class="max-w-md mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6">
             <span>&copy; {% now "Y" %} AURA. All rights reserved.</span>
             <div class="flex items-center gap-4 text-auraMuted">
-                <a href="#" class="hover:text-auraBlack transition-colors duration-200">Privacy Policy</a>
-                <span>&bull;</span>
-                <a href="#" class="hover:text-auraBlack transition-colors duration-200">Terms of Service</a>
+                <span>Crafted in Grasse</span>
+                <span aria-hidden="true">&bull;</span>
+                <a href="{% url 'home' %}" class="hover:text-auraBlack transition-colors duration-200">Storefront</a>
             </div>
         </div>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const notices = document.querySelectorAll('.aura-notice');
-            if (notices.length > 0) {
+            const stack = document.getElementById('aura-auth-notice-stack');
+            if (!stack) return;
+
+            function dismissNotice(notice) {
+                if (!notice || notice.classList.contains('aura-notice--dismissing')) return;
+                notice.classList.add('aura-notice--dismissing');
                 setTimeout(() => {
-                    notices.forEach(notice => {
-                        // Apply the exit animation class
-                        notice.classList.add('aura-notice--dismissing');
-                        
-                        // Remove from DOM after the animation completes (320ms)
-                        setTimeout(() => {
-                            if (notice.parentNode) {
-                                const container = notice.closest('[role="alert"]');
-                                notice.remove();
-                                // Clean up the container if it's empty
-                                if (container && container.children.length === 0) {
-                                    container.remove();
-                                }
-                            }
-                        }, 320);
-                    });
-                }, 2500); // Wait 2.5 seconds before starting to dismiss
+                    notice.remove();
+                    if (stack && stack.children.length === 0) {
+                        stack.remove();
+                    }
+                }, 300);
             }
+
+            stack.querySelectorAll('.aura-notice').forEach((notice, index) => {
+                const closeBtn = notice.querySelector('.aura-notice__close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => dismissNotice(notice));
+                }
+
+                // Errors and warnings remain visible until dismissed by the user.
+                const kind = notice.dataset.noticeType;
+                if (kind === 'error' || kind === 'warning') {
+                    return;
+                }
+
+                let timer = null;
+                let remaining = 4500 + index * 200;
+                let startedAt = Date.now();
+
+                function startTimer(delay) {
+                    startedAt = Date.now();
+                    timer = setTimeout(() => dismissNotice(notice), delay);
+                }
+
+                notice.addEventListener('mouseenter', () => {
+                    if (timer) {
+                        clearTimeout(timer);
+                        timer = null;
+                        remaining = Math.max(800, remaining - (Date.now() - startedAt));
+                    }
+                });
+                notice.addEventListener('mouseleave', () => {
+                    if (!notice.classList.contains('aura-notice--dismissing')) {
+                        startTimer(remaining);
+                    }
+                });
+
+                startTimer(remaining);
+            });
         });
     </script>
 

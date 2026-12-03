@@ -17,7 +17,7 @@
 
 <div id="aura-image-editor" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Image Editor">
     <div class="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm" data-editor-backdrop></div>
-    <div class="relative bg-white border border-[#E8E5DF] shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-2xl p-8 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto" data-editor-panel>
+    <div class="relative bg-white border border-[#E8E5DF] shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-2xl p-5 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto" data-editor-panel>
         <div class="flex justify-between items-center mb-1">
             <h3 class="font-serif text-2xl text-[#141414] tracking-wide">Image Editor</h3>
             <button type="button" data-editor-close class="text-[#6E6A63] hover:text-[#141414] transition-colors" aria-label="Close image editor">
@@ -36,21 +36,21 @@
             </div>
         </div>
 
-        <div class="mx-auto w-full max-w-[360px] mt-4 flex items-center gap-3">
+        <div class="mx-auto w-full max-w-[360px] mt-4 flex items-center gap-2 sm:gap-3">
             <button type="button" data-editor-zoom-out class="w-8 h-8 shrink-0 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors" title="Zoom out" aria-label="Zoom out">
                 <i data-lucide="minus" class="w-4 h-4"></i>
             </button>
-            <input type="range" data-editor-zoom min="1" max="3" step="0.01" value="1" class="flex-1 accent-[#A8842C]" aria-label="Zoom">
+            <input type="range" data-editor-zoom min="1" max="3" step="0.01" value="1" class="flex-1 min-w-0 accent-[#A8842C]" aria-label="Zoom">
             <button type="button" data-editor-zoom-in class="w-8 h-8 shrink-0 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors" title="Zoom in" aria-label="Zoom in">
                 <i data-lucide="plus" class="w-4 h-4"></i>
             </button>
             <button type="button" data-editor-reset class="w-8 h-8 shrink-0 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors" title="Reset" aria-label="Reset image">
                 <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             </button>
-            <span data-editor-zoom-label class="w-12 shrink-0 text-right text-[11px] tabular-nums text-[#A8A29A]">100%</span>
+            <span data-editor-zoom-label class="w-10 sm:w-12 shrink-0 text-right text-[11px] tabular-nums text-[#A8A29A]">100%</span>
         </div>
 
-        <div class="mt-6 flex justify-end gap-4">
+        <div class="mt-6 flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4">
             <button type="button" data-editor-cancel class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
                 Cancel
             </button>

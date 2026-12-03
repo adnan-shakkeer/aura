@@ -1,96 +1,360 @@
 {% comment %}
   Reusable Admin toast notification system (AURA Admin design language).
 
-  Usage (any template extending dashboard/base_admin.html gets this automatically):
-    - Django messages are rendered as toasts on page load, mapped by message.tags
-      to one of: success | error | warning | info.
-    - From JavaScript: showAdminToast('Message text', 'success' | 'error' | 'warning' | 'info')
-
-  Behavior (preserved from the original User Management implementation):
-    - Visible for 3000ms, then 300ms fade/slide-out transition before removal.
+  Works both inside dashboard/base_admin.html and standalone admin templates
+  (such as admin_auth/login.html).
+  - Django messages with tag "admin" are rendered as toasts on page load.
+  - From JavaScript: showAdminToast('Message text', 'success' | 'error' | 'warning' | 'info', durationMs)
 {% endcomment %}
-<div id="admin-toast-container" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-3 w-full max-w-sm px-4 pointer-events-none"></div>
+<style>
+    @keyframes auraAdminToastIn {
+        0% {
+            opacity: 0;
+            transform: translateY(-12px) scale(0.97);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @keyframes auraAdminToastOut {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
+        }
+    }
+
+    @keyframes auraToastMedallionIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.84);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes auraToastStrokeDraw {
+        0% {
+            stroke-dashoffset: 24;
+        }
+        100% {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    .aura-admin-toast {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.875rem;
+        padding: 0.875rem 0.9375rem 0.875rem 0.9375rem;
+        border-radius: 14px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow:
+            0 18px 40px -12px rgba(20, 20, 20, 0.14),
+            0 4px 12px -4px rgba(20, 20, 20, 0.06),
+            inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        animation: auraAdminToastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        will-change: transform, opacity;
+    }
+
+    .aura-admin-toast--leaving {
+        animation: auraAdminToastOut 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .aura-admin-toast--success {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 250, 246, 0.97) 100%);
+        border: 1px solid rgba(24, 106, 64, 0.22);
+    }
+
+    .aura-admin-toast--error {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 245, 245, 0.97) 100%);
+        border: 1px solid rgba(180, 35, 24, 0.22);
+    }
+
+    .aura-admin-toast--warning {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(253, 248, 240, 0.97) 100%);
+        border: 1px solid rgba(181, 71, 8, 0.22);
+    }
+
+    .aura-admin-toast--info {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 247, 253, 0.97) 100%);
+        border: 1px solid rgba(23, 92, 211, 0.2);
+    }
+
+    .aura-toast-medallion {
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        animation: auraToastMedallionIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+    }
+
+    .aura-toast-medallion--success {
+        background: linear-gradient(145deg, #F1FAF5 0%, #E1F3E9 100%);
+        border: 1px solid rgba(24, 106, 64, 0.26);
+        box-shadow: 0 0 0 3px rgba(24, 106, 64, 0.08);
+        color: #186A40;
+    }
+
+    .aura-toast-medallion--error {
+        background: linear-gradient(145deg, #FEF4F4 0%, #FCE7E7 100%);
+        border: 1px solid rgba(180, 35, 24, 0.24);
+        box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.07);
+        color: #B42318;
+    }
+
+    .aura-toast-medallion--warning {
+        background: linear-gradient(145deg, #FFF9F0 0%, #FDEFD8 100%);
+        border: 1px solid rgba(181, 71, 8, 0.24);
+        box-shadow: 0 0 0 3px rgba(181, 71, 8, 0.07);
+        color: #B54708;
+    }
+
+    .aura-toast-medallion--info {
+        background: linear-gradient(145deg, #F3F7FE 0%, #E5EEFC 100%);
+        border: 1px solid rgba(23, 92, 211, 0.22);
+        box-shadow: 0 0 0 3px rgba(23, 92, 211, 0.07);
+        color: #175CD3;
+    }
+
+    .aura-toast-check-path {
+        stroke-dasharray: 24;
+        stroke-dashoffset: 24;
+        animation: auraToastStrokeDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .aura-toast-close {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: -2px;
+        margin-right: -4px;
+        color: #8E8980;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .aura-toast-close:hover {
+        color: #141414;
+        background-color: rgba(20, 20, 20, 0.05);
+    }
+
+    .aura-toast-close:focus-visible {
+        outline: 2px solid #A8842C;
+        outline-offset: 1px;
+        color: #141414;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .aura-admin-toast,
+        .aura-admin-toast--leaving,
+        .aura-toast-medallion {
+            animation: none !important;
+            transition: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
+        .aura-toast-check-path {
+            animation: none !important;
+            stroke-dashoffset: 0 !important;
+        }
+        .aura-toast-close {
+            transition: none !important;
+        }
+    }
+</style>
+
+<div id="admin-toast-container"
+     class="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2.5 w-[calc(100%-2rem)] sm:w-full max-w-[396px] pointer-events-none"
+     aria-live="polite"
+     aria-atomic="false"></div>
 
 {% if messages %}
-<div id="django-messages" class="hidden">
+<div id="django-messages" class="hidden" aria-hidden="true">
     {% for message in messages %}
+    {% if 'admin' in message.tags %}
     <div class="django-message" data-tags="{{ message.tags }}">{{ message }}</div>
+    {% endif %}
     {% endfor %}
 </div>
 {% endif %}
 
 <script>
-    window.showAdminToast = (message, type = 'success') => {
-        const container = document.getElementById('admin-toast-container');
-        if (!container) return;
-        const toast = document.createElement('div');
-
-        // Per-type visual treatment: accent border + tinted icon chip + type label.
-        // Restrained deep tones on a light card, harmonized with the Figma-inspired
-        // Admin palette: success/deep-green, error/deep-red, warning/amber, info/blue.
-        const styles = {
-            success: {
-                label: 'Success',
-                border: 'border-[#1E7E4D]',
-                chip: 'border-[#1E7E4D]/30 bg-[#1E7E4D]/10',
-                icon: '<i data-lucide="check-circle-2" class="w-4 h-4 text-[#1E7E4D]"></i>',
-                labelColor: 'text-[#1E7E4D]'
-            },
-            error: {
-                label: 'Error',
-                border: 'border-[#B42318]',
-                chip: 'border-[#B42318]/30 bg-[#B42318]/10',
-                icon: '<i data-lucide="x-circle" class="w-4 h-4 text-[#B42318]"></i>',
-                labelColor: 'text-[#B42318]'
-            },
-            warning: {
-                label: 'Warning',
-                border: 'border-[#B54708]',
-                chip: 'border-[#B54708]/30 bg-[#B54708]/10',
-                icon: '<i data-lucide="alert-triangle" class="w-4 h-4 text-[#B54708]"></i>',
-                labelColor: 'text-[#B54708]'
-            },
-            info: {
-                label: 'Info',
-                border: 'border-[#175CD3]',
-                chip: 'border-[#175CD3]/30 bg-[#175CD3]/10',
-                icon: '<i data-lucide="info" class="w-4 h-4 text-[#175CD3]"></i>',
-                labelColor: 'text-[#175CD3]'
-            }
-        };
-        const style = styles[type] || styles.info;
-
-        toast.className = `bg-white/95 backdrop-blur-md border border-[#EDE9E1] border-l-2 ${style.border} rounded-sm shadow-lg p-4 flex items-start gap-3 transform -translate-y-4 opacity-0 transition-all duration-300`;
-        toast.innerHTML = `
-            <div class="w-7 h-7 rounded-full border ${style.chip} flex items-center justify-center shrink-0">${style.icon}</div>
-            <div class="flex flex-col gap-0.5 min-w-0">
-                <span class="text-[9px] uppercase tracking-[0.2em] font-semibold ${style.labelColor}">${style.label}</span>
-                <p class="text-xs text-[#141414] font-medium tracking-wide leading-relaxed">${message}</p>
-            </div>
-        `;
-
-        container.appendChild(toast);
-        lucide.createIcons();
-
-        // Animate in
-        requestAnimationFrame(() => {
-            toast.classList.remove('-translate-y-4', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-        });
-
-        // Animate out after 3s (same timing as the original User Management behavior)
-        setTimeout(() => {
-            toast.classList.remove('translate-y-0', 'opacity-100');
-            toast.classList.add('-translate-y-4', 'opacity-0');
-            setTimeout(() => toast.remove(), 300);
-        }, 3000);
+(function () {
+    const ICONS = {
+        success: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+               + '<circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.28"/>'
+               + '<path class="aura-toast-check-path" pathLength="24" d="M7.75 12.35l2.85 2.85 5.8-6.15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+               + '</svg>',
+        error: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+             + '<circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.28"/>'
+             + '<path d="M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>'
+             + '</svg>',
+        warning: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+               + '<path d="M10.42 4.6a1.8 1.8 0 0 1 3.16 0l6.3 11.4A1.78 1.78 0 0 1 18.3 18.6H5.7a1.78 1.78 0 0 1-1.58-2.6l6.3-11.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-opacity="0.35"/>'
+               + '<path d="M12 9.2v4.2" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>'
+               + '<circle cx="12" cy="16.1" r="1" fill="currentColor"/>'
+               + '</svg>',
+        info: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+            + '<circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.35" stroke-opacity="0.28"/>'
+            + '<circle cx="12" cy="8.25" r="1" fill="currentColor"/>'
+            + '<path d="M12 11.4v4.8" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>'
+            + '</svg>'
     };
 
-    // Render server-side Django messages as toasts
-    document.querySelectorAll('#django-messages .django-message').forEach(el => {
-        const tags = (el.dataset.tags || '').split(' ');
-        const type = ['success', 'error', 'warning', 'info'].find(t => tags.includes(t)) || 'info';
-        window.showAdminToast(el.textContent.trim(), type);
-        el.remove();
-    });
+    const STYLES = {
+        success: {
+            label: 'Success',
+            toastClass: 'aura-admin-toast--success',
+            medallionClass: 'aura-toast-medallion--success',
+            labelColor: 'text-[#186A40]',
+            role: 'status',
+            defaultDuration: 3600
+        },
+        error: {
+            label: 'Error',
+            toastClass: 'aura-admin-toast--error',
+            medallionClass: 'aura-toast-medallion--error',
+            labelColor: 'text-[#B42318]',
+            role: 'alert',
+            defaultDuration: 5200
+        },
+        warning: {
+            label: 'Warning',
+            toastClass: 'aura-admin-toast--warning',
+            medallionClass: 'aura-toast-medallion--warning',
+            labelColor: 'text-[#B54708]',
+            role: 'alert',
+            defaultDuration: 4500
+        },
+        info: {
+            label: 'Info',
+            toastClass: 'aura-admin-toast--info',
+            medallionClass: 'aura-toast-medallion--info',
+            labelColor: 'text-[#175CD3]',
+            role: 'status',
+            defaultDuration: 3600
+        }
+    };
+
+    window.showAdminToast = (message, type = 'success', duration) => {
+        const container = document.getElementById('admin-toast-container');
+        if (!container) return;
+
+        const text = String(message || '').trim();
+        if (!text) return;
+
+        const kind = STYLES[type] ? type : 'info';
+        const style = STYLES[kind];
+        const iconSvg = ICONS[kind] || ICONS.info;
+        const dismissAfter = typeof duration === 'number' ? duration : style.defaultDuration;
+
+        const toast = document.createElement('div');
+        toast.setAttribute('role', style.role);
+        toast.className = `pointer-events-auto aura-admin-toast ${style.toastClass}`;
+
+        const medallionEl = document.createElement('div');
+        medallionEl.className = `aura-toast-medallion ${style.medallionClass}`;
+        medallionEl.innerHTML = iconSvg;
+
+        const contentEl = document.createElement('div');
+        contentEl.className = 'flex flex-col gap-0.5 min-w-0 flex-1 pt-0.5';
+
+        const labelEl = document.createElement('span');
+        labelEl.className = `text-[9.5px] uppercase tracking-[0.22em] font-semibold leading-none ${style.labelColor}`;
+        labelEl.textContent = style.label;
+
+        const msgEl = document.createElement('p');
+        msgEl.className = 'text-[13px] text-[#141414] font-normal leading-[1.45] tracking-[0.01em] break-words mt-1';
+        msgEl.textContent = text;
+
+        contentEl.appendChild(labelEl);
+        contentEl.appendChild(msgEl);
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.className = 'aura-toast-close';
+        closeBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.5 6.5 6.5 17.5M6.5 6.5l11 11"/></svg>';
+
+        toast.appendChild(medallionEl);
+        toast.appendChild(contentEl);
+        toast.appendChild(closeBtn);
+        container.appendChild(toast);
+
+        let dismissed = false;
+        let timerId = null;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const dismiss = () => {
+            if (dismissed) return;
+            dismissed = true;
+            if (timerId) clearTimeout(timerId);
+            if (reduceMotion) {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+                return;
+            }
+            toast.classList.add('aura-admin-toast--leaving');
+            setTimeout(() => {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 240);
+        };
+
+        closeBtn.addEventListener('click', dismiss);
+
+        if (dismissAfter > 0) {
+            let remaining = dismissAfter;
+            let startTime = Date.now();
+            timerId = setTimeout(dismiss, remaining);
+
+            toast.addEventListener('mouseenter', () => {
+                if (timerId) {
+                    clearTimeout(timerId);
+                    timerId = null;
+                    remaining = Math.max(800, remaining - (Date.now() - startTime));
+                }
+            });
+
+            toast.addEventListener('mouseleave', () => {
+                if (!dismissed && !timerId) {
+                    startTime = Date.now();
+                    timerId = setTimeout(dismiss, remaining);
+                }
+            });
+        }
+    };
+
+    const renderQueuedMessages = () => {
+        document.querySelectorAll('#django-messages .django-message').forEach((el, idx) => {
+            const tags = (el.dataset.tags || '').split(/\s+/).filter(Boolean);
+            const type = ['success', 'error', 'warning', 'info'].find(t => tags.includes(t)) || 'info';
+            const text = el.textContent.trim();
+            el.remove();
+            if (text) {
+                setTimeout(() => window.showAdminToast(text, type), idx * 120);
+            }
+        });
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderQueuedMessages);
+    } else {
+        renderQueuedMessages();
+    }
+})();
 </script>

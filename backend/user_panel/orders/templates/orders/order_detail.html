@@ -19,41 +19,41 @@
     }
 
     .order-status-badge--pending {
-        background: #F6F1E8;
-        color: #8C7355;
-        border: 1px solid #EADBCE;
+        background: #F4EFE6;
+        color: #8A6A42;
+        border: 1px solid #E3D7C3;
     }
 
     .order-status-badge--shipped {
-        background: #EBF3F7;
-        color: #2F6F8E;
-        border: 1px solid #D1E4EE;
+        background: #EAF2FE;
+        color: #2C5FA8;
+        border: 1px solid #D1E1F8;
     }
 
     .order-status-badge--out_for_delivery {
-        background: #FBF4E6;
+        background: #FDF6EA;
         color: #8A5A22;
-        border: 1px solid #F0DEBF;
+        border: 1px solid #E3C9A8;
     }
 
     .order-status-badge--delivered,
     .order-status-badge--return_approved {
-        background: #ECF8F1;
-        color: #247A4A;
-        border: 1px solid #C8ECD6;
+        background: #F2F6F3;
+        color: #2F5238;
+        border: 1px solid #C8D8CC;
     }
 
     .order-status-badge--cancelled,
     .order-status-badge--return_rejected {
-        background: #FDF0F0;
-        color: #B3261E;
-        border: 1px solid #F8D2D2;
+        background: #FBF2F2;
+        color: #8C333A;
+        border: 1px solid #E7C9C9;
     }
 
     .order-status-badge--return_requested {
-        background: #FFF7EC;
-        color: #B25E00;
-        border: 1px solid #FFE4C2;
+        background: #FDF6EA;
+        color: #8A5A22;
+        border: 1px solid #E3C9A8;
     }
 
     /* Modal Backdrop and Panel Transitions */
@@ -78,28 +78,7 @@
 {% endblock %}
 
 {% block content %}
-<div class="bg-auraIvory min-h-screen text-auraBlack py-8 sm:py-12">
-
-    <!-- Toast Notification Container for Messages -->
-    {% if messages %}
-    <div id="aura-toast-container" class="fixed top-24 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none">
-        {% for message in messages %}
-        {% if 'admin' not in message.tags %}
-        <div class="aura-toast flex items-start gap-3 p-4 rounded-xl bg-white border border-auraBorder border-l-4 border-l-auraChampagneDark shadow-aura-card pointer-events-auto transition-all duration-300">
-            <svg class="w-5 h-5 text-auraChampagneDark flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4.5 12.75 6 6 9-13.5" />
-            </svg>
-            <div class="flex-1 text-xs font-medium text-auraBlack tracking-wide leading-relaxed">
-                {{ message }}
-            </div>
-            <button type="button" onclick="this.parentElement.remove()" class="text-auraMuted hover:text-auraBlack text-xs p-1" aria-label="Close notification">
-                ✕
-            </button>
-        </div>
-        {% endif %}
-        {% endfor %}
-    </div>
-    {% endif %}
+<div class="bg-gradient-to-b from-auraCream/50 via-auraIvory to-[#F3EDE2]/40 min-h-screen text-auraBlack py-8 sm:py-12">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -111,7 +90,7 @@
             <div class="mb-4">
                 <a
                     href="{% url 'orders:my_orders' %}"
-                    class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraMuted transition-colors hover:text-auraBlack group"
+                    class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraMuted transition-colors hover:text-auraBlack group rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                 >
                     <svg class="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
@@ -123,30 +102,30 @@
             <!-- Meta Badges Row (Inspired by VERSE header badges) -->
             <div class="flex flex-wrap items-center gap-2.5 mb-3">
                 <!-- Date Pill -->
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-white px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-auraMuted shadow-sm">
-                    <svg class="w-3.5 h-3.5 text-auraMuted/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-auraCream px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-auraMuted shadow-aura-subtle">
+                    <svg class="w-3.5 h-3.5 text-auraChampagneText" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6.75 3v2.25M17.25 3v2.253 18.75m3-18.75H3.75a2.25 2.25 0 0 0-2.25 2.25v13.5a2.25 2.25 0 0 0 2.25 2.25h16.5a2.25 2.25 0 0 0 2.25-2.25V7.5a2.25 2.25 0 0 0-2.25-2.25Z" />
                     </svg>
                     {{ order.created_at|date:"F j, Y" }}
                 </span>
 
                 <!-- Payment Method Pill -->
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-white px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-auraMuted shadow-sm">
-                    <svg class="w-3.5 h-3.5 text-auraMuted/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-auraCream px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase text-auraMuted shadow-aura-subtle">
+                    <svg class="w-3.5 h-3.5 text-auraChampagneText" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
                     </svg>
                     {{ order.get_payment_method_display }}
                 </span>
 
                 <!-- Order Status Pill -->
-                <span class="order-status-badge order-status-badge--{{ order.status|lower }} shadow-sm">
+                <span class="order-status-badge order-status-badge--{{ order.status|lower }} shadow-aura-subtle">
                     <span class="h-1.5 w-1.5 rounded-full bg-current"></span>
                     {{ order.get_status_display }}
                 </span>
 
                 <!-- Payment Status Pill -->
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-white px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase {% if order.payment_status == 'PAID' %}text-[#247A4A]{% else %}text-auraChampagneDark{% endif %} shadow-sm">
-                    <span class="h-1.5 w-1.5 rounded-full {% if order.payment_status == 'PAID' %}bg-[#247A4A]{% else %}bg-auraChampagneDark{% endif %}" aria-hidden="true"></span>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-auraCream px-3 py-1 text-[10px] font-semibold tracking-[0.14em] uppercase {% if order.payment_status == 'PAID' %}text-auraSuccess{% else %}text-auraChampagneText{% endif %} shadow-aura-subtle">
+                    <span class="h-1.5 w-1.5 rounded-full {% if order.payment_status == 'PAID' %}bg-auraSuccess{% else %}bg-auraChampagneText{% endif %}" aria-hidden="true"></span>
                     {{ payment_status_label }}
                 </span>
             </div>
@@ -160,25 +139,25 @@
         <!-- ========================================================= -->
         <!-- FULFILMENT TIMELINE CARD (Full-Width, Inspired by VERSE)  -->
         <!-- ========================================================= -->
-        <section class="rounded-2xl border border-auraBorder bg-white p-6 sm:p-10 shadow-aura-subtle mb-8" aria-label="Order Tracking Timeline">
+        <section class="rounded-2xl border border-auraBorder bg-auraCream p-6 sm:p-10 shadow-aura-subtle mb-8" aria-label="Order Tracking Timeline">
             <div class="relative">
                 <!-- Timeline milestones row -->
                 <div class="grid grid-cols-{{ timeline_steps|length }} items-center relative">
                     <!-- Background Connector Line spanning between centers of first and last milestone -->
-                    <div class="absolute top-5 left-[calc(100%/{{ timeline_steps|length }}/2)] right-[calc(100%/{{ timeline_steps|length }}/2)] h-[2px] bg-auraBorder/80 -translate-y-1/2 z-0" aria-hidden="true"></div>
+                    <div class="absolute top-5 left-[calc(100%/{{ timeline_steps|length }}/2)] right-[calc(100%/{{ timeline_steps|length }}/2)] h-[2px] bg-auraBorder -translate-y-1/2 z-0" aria-hidden="true"></div>
 
                     {% for step in timeline_steps %}
                     <div class="relative z-10 flex flex-col items-center text-center">
                         <!-- Circle Indicator -->
                         <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-semibold text-xs transition-all duration-300
                             {% if step.key == 'cancelled' %}
-                                bg-[#FDF0F0] text-[#B3261E] ring-4 ring-[#FDF0F0] border border-red-200
+                                bg-[#FBF2F2] text-[#8C333A] ring-4 ring-[#FBF2F2] border border-[#E7C9C9]
                             {% elif step.is_completed %}
-                                bg-[#247A4A] text-white ring-4 ring-[#ECF8F1]
+                                bg-auraSuccess text-auraIvory ring-4 ring-[#F2F6F3]
                             {% elif step.is_current %}
-                                bg-auraBlack text-white ring-4 ring-auraBorder
+                                bg-auraBlack text-auraIvory ring-4 ring-auraChampagne/50
                             {% else %}
-                                border-2 border-auraBorder bg-white text-auraMuted/70
+                                border-2 border-auraBorder bg-auraIvory text-auraMuted/70
                             {% endif %}
                         ">
                             {% if step.key == 'cancelled' %}
@@ -222,8 +201,8 @@
             <div class="lg:col-span-7 xl:col-span-8 space-y-8">
 
                 <!-- 1. ORDER ITEMS CARD -->
-                <section class="rounded-2xl border border-auraBorder bg-white p-6 sm:p-8 shadow-aura-subtle" aria-labelledby="order-items-heading">
-                    <div class="flex items-center justify-between pb-5 border-b border-auraBorder">
+                <section class="rounded-2xl border border-auraBorder bg-auraCream p-6 sm:p-8 shadow-aura-subtle" aria-labelledby="order-items-heading">
+                    <div class="flex items-center justify-between pb-5 border-b border-auraBorderLight">
                         <h2 id="order-items-heading" class="text-xs font-semibold uppercase tracking-[0.22em] text-auraBlack">
                             Order Items
                         </h2>
@@ -232,13 +211,13 @@
                         </span>
                     </div>
 
-                    <div class="divide-y divide-auraBorder/70">
+                    <div class="divide-y divide-auraBorderLight">
                         {% for row in item_rows %}
                         <article class="py-6 flex flex-col sm:flex-row items-start justify-between gap-5 first:pt-6 last:pb-2">
                             <!-- Left: Product Snapshot & Outcome -->
                             <div class="flex items-start gap-4 sm:gap-5 min-w-0 flex-1">
                                 <!-- Product Image Surface -->
-                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-auraBorder/70 bg-[#F7F4EE] p-2 flex items-center justify-center shrink-0 overflow-hidden">
+                                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-auraBorder/70 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] p-2 flex items-center justify-center shrink-0 overflow-hidden">
                                     {% if row.image %}
                                     <img
                                         src="{{ row.image.image.url }}"
@@ -258,7 +237,7 @@
 
                                 <!-- Snapshot Meta -->
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-auraMuted mb-1">
+                                    <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-auraChampagneText mb-1">
                                         {{ row.item.brand_name }}
                                     </p>
                                     <h3 class="font-serif text-lg sm:text-xl font-normal text-auraBlack leading-snug">
@@ -268,14 +247,14 @@
                                     <!-- Attribute Tags -->
                                     <div class="mt-2.5 flex flex-wrap items-center gap-2">
                                         {% if row.item.variant_size %}
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-md border border-auraBorder bg-auraCream text-[10px] font-semibold tracking-wider uppercase text-auraBlack">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-auraBorder bg-auraIvory text-[10px] font-semibold tracking-wider uppercase text-auraBlack">
                                             {{ row.item.variant_size }}
                                         </span>
                                         {% endif %}
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-md border border-auraBorder bg-auraCream text-[10px] font-semibold tracking-wider uppercase text-auraMuted">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-auraBorder bg-auraIvory text-[10px] font-semibold tracking-wider uppercase text-auraMuted">
                                             SKU: {{ row.item.sku }}
                                         </span>
-                                        <span class="inline-flex items-center px-2.5 py-1 rounded-md border border-auraBorder bg-auraCream text-[10px] font-semibold tracking-wider uppercase text-auraMuted">
+                                        <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-auraBorder bg-auraIvory text-[10px] font-semibold tracking-wider uppercase text-auraMuted">
                                             ₹{{ row.item.unit_price|floatformat:2 }}
                                         </span>
                                     </div>
@@ -303,21 +282,21 @@
 
                                     <!-- Rejection Note if Return Rejected -->
                                     {% if row.rejection_note %}
-                                    <div class="mt-3 rounded-xl border border-red-200 bg-red-50/80 p-3 text-xs text-red-800">
-                                        <p class="font-semibold uppercase tracking-wider text-[10px] text-red-900">Rejection Reason:</p>
-                                        <p class="mt-0.5 text-xs leading-relaxed text-red-800">{{ row.rejection_note }}</p>
+                                    <div class="mt-3 rounded-xl border border-[#E7C9C9] bg-[#FBF2F2] p-3 text-xs text-[#8C333A]">
+                                        <p class="font-semibold uppercase tracking-wider text-[10px] text-[#8C333A]">Rejection Reason:</p>
+                                        <p class="mt-0.5 text-xs leading-relaxed text-[#8C333A]">{{ row.rejection_note }}</p>
                                     </div>
                                     {% endif %}
                                 </div>
                             </div>
 
                             <!-- Right: Price, Qty and Actions -->
-                            <div class="flex flex-row items-center justify-between sm:flex-col sm:items-end gap-3 w-full sm:w-auto pt-3 sm:pt-0 border-t border-auraBorder/50 sm:border-t-0">
+                            <div class="flex flex-row items-center justify-between sm:flex-col sm:items-end gap-3 w-full sm:w-auto pt-3 sm:pt-0 border-t border-auraBorderLight sm:border-t-0">
                                 <div class="text-left sm:text-right">
                                     <p class="font-serif text-xl sm:text-2xl font-medium text-auraBlack">
                                         ₹{{ row.item.line_total|floatformat:2 }}
                                     </p>
-                                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full border border-auraBorder bg-[#FBF8F2] text-[10px] font-semibold tracking-widest uppercase text-auraMuted">
+                                    <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full border border-auraBorder bg-auraIvory text-[10px] font-semibold tracking-widest uppercase text-auraMuted">
                                         QTY: {{ row.item.quantity }}
                                     </span>
                                 </div>
@@ -328,7 +307,7 @@
                                     <button
                                         type="button"
                                         onclick="openCancelModal('{{ row.item.id }}', '{{ row.item.product_name|escapejs }}')"
-                                        class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-red-200 bg-white text-[10px] font-semibold uppercase tracking-[0.18em] text-red-700 hover:bg-red-50 hover:border-red-300 transition-colors"
+                                        class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-[#E7C9C9] bg-[#FBF2F2]/70 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C333A] hover:bg-[#FBF2F2] hover:border-[#8C333A]/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                                     >
                                         Cancel Item
                                     </button>
@@ -336,7 +315,7 @@
                                     <button
                                         type="button"
                                         onclick="openReturnModal('{{ row.item.id }}', '{{ row.item.product_name|escapejs }}')"
-                                        class="btn-return-item inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-auraBlack bg-auraBlack text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-neutral-800 transition-colors"
+                                        class="btn-return-item inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-auraBlack bg-auraBlack text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory hover:bg-auraDark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                                     >
                                         Return Item
                                     </button>
@@ -349,20 +328,20 @@
                 </section>
 
                 <!-- 2. SHIPPING ADDRESS CARD (Matches VERSE Placement below Items) -->
-                <section class="rounded-2xl border border-auraBorder bg-white p-6 sm:p-8 shadow-aura-subtle" aria-labelledby="shipping-address-heading">
-                    <div class="flex items-center justify-between pb-5 border-b border-auraBorder">
+                <section class="rounded-2xl border border-auraBorder bg-auraCream p-6 sm:p-8 shadow-aura-subtle" aria-labelledby="shipping-address-heading">
+                    <div class="flex items-center justify-between pb-5 border-b border-auraBorderLight">
                         <h2 id="shipping-address-heading" class="text-xs font-semibold uppercase tracking-[0.22em] text-auraBlack">
                             Shipping Address
                         </h2>
-                        <span class="rounded-md border border-auraBorder bg-auraCream px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-auraMuted">
+                        <span class="rounded-full border border-auraBorder bg-auraIvory px-3 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-auraChampagneText">
                             {{ order.get_delivery_address_type_display }}
                         </span>
                     </div>
 
                     <div class="mt-6 flex items-start gap-4 sm:gap-5">
                         <!-- Location Icon in Rounded Box -->
-                        <div class="w-11 h-11 rounded-xl border border-auraBorder bg-auraCream flex items-center justify-center text-auraBlack shrink-0 mt-0.5">
-                            <svg class="w-5 h-5 text-auraBlack" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="w-11 h-11 rounded-xl border border-auraBorder bg-auraIvory flex items-center justify-center text-auraChampagneText shrink-0 mt-0.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                             </svg>
@@ -398,8 +377,8 @@
             <div class="lg:col-span-5 xl:col-span-4 space-y-6">
 
                 <!-- 1. ORDER SUMMARY CARD (Inspired by VERSE summary card) -->
-                <section class="rounded-2xl border border-auraBorder bg-white p-6 sm:p-8 shadow-aura-subtle" aria-labelledby="order-summary-heading">
-                    <h2 id="order-summary-heading" class="text-xs font-semibold uppercase tracking-[0.22em] text-auraBlack pb-5 border-b border-auraBorder">
+                <section class="rounded-2xl border border-auraBorder bg-auraCream p-6 sm:p-8 shadow-aura-card" aria-labelledby="order-summary-heading">
+                    <h2 id="order-summary-heading" class="text-xs font-semibold uppercase tracking-[0.22em] text-auraBlack pb-5 border-b border-auraBorderLight">
                         Order Summary
                     </h2>
 
@@ -416,7 +395,7 @@
                             {% if order.shipping_charge > 0 %}
                                 <span class="font-medium text-auraBlack">₹{{ order.shipping_charge|floatformat:2 }}</span>
                             {% else %}
-                                <span class="font-semibold text-[#247A4A] tracking-wider uppercase">FREE</span>
+                                <span class="font-semibold text-auraSuccess tracking-wider uppercase">FREE</span>
                             {% endif %}
                         </div>
 
@@ -430,19 +409,19 @@
 
                         <!-- Offer / coupon discount if applicable -->
                         {% if order.offer_discount_total > 0 %}
-                        <div class="flex items-center justify-between text-[#247A4A]">
+                        <div class="flex items-center justify-between text-auraSuccess">
                             <span>Offer Discount</span>
                             <span class="font-medium">-₹{{ order.offer_discount_total|floatformat:2 }}</span>
                         </div>
                         {% endif %}
                         {% if order.coupon_discount_total > 0 %}
-                        <div class="flex items-center justify-between text-[#247A4A]">
+                        <div class="flex items-center justify-between text-auraSuccess">
                             <span>Coupon Discount{% if order.coupon_code %} ({{ order.coupon_code }}){% endif %}</span>
                             <span class="font-medium">-₹{{ order.coupon_discount_total|floatformat:2 }}</span>
                         </div>
                         {% endif %}
                         {% if order.offer_discount_total == 0 and order.coupon_discount_total == 0 and order.discount_total > 0 %}
-                        <div class="flex items-center justify-between text-[#247A4A]">
+                        <div class="flex items-center justify-between text-auraSuccess">
                             <span>Discount</span>
                             <span class="font-medium">-₹{{ order.discount_total|floatformat:2 }}</span>
                         </div>
@@ -450,7 +429,7 @@
 
                         <!-- Original Order Total (displayed when cancellations or returns occurred) -->
                         {% if financials.cancelled_total > 0 or financials.approved_return_total > 0 %}
-                        <div class="flex items-center justify-between pt-2 border-t border-auraBorder/60 text-auraMuted">
+                        <div class="flex items-center justify-between pt-2 border-t border-auraBorderLight text-auraMuted">
                             <span>Original Order Total</span>
                             <span class="font-medium text-auraBlack">₹{{ financials.original_total|floatformat:2 }}</span>
                         </div>
@@ -458,7 +437,7 @@
 
                         <!-- Cancelled Value Adjustment -->
                         {% if financials.cancelled_total > 0 %}
-                        <div class="flex items-center justify-between text-red-700">
+                        <div class="flex items-center justify-between text-[#8C333A]">
                             <span>Cancelled Items</span>
                             <span class="font-medium">-₹{{ financials.cancelled_total|floatformat:2 }}</span>
                         </div>
@@ -466,7 +445,7 @@
 
                         <!-- Approved Return Value Adjustment -->
                         {% if financials.approved_return_total > 0 %}
-                        <div class="flex items-center justify-between text-[#8A5A22]">
+                        <div class="flex items-center justify-between text-auraWarning">
                             <span>Approved Returns</span>
                             <span class="font-medium">-₹{{ financials.approved_return_total|floatformat:2 }}</span>
                         </div>
@@ -482,7 +461,7 @@
                         </div>
 
                         <!-- Payment Information Breakdown -->
-                        <div class="mt-6 pt-5 border-t border-auraBorder space-y-2.5 text-xs">
+                        <div class="mt-6 pt-5 border-t border-auraBorderLight space-y-2.5 text-xs">
                             <div class="flex items-center justify-between text-auraMuted">
                                 <span>Payment Method</span>
                                 <span class="font-medium text-auraBlack">{{ order.get_payment_method_display }}</span>
@@ -514,12 +493,12 @@
                             {% endif %}
 
                             {% if can_retry_payment and is_order_cancellable %}
-                            <div class="mt-6 space-y-3 border-t border-auraBorder pt-5">
+                            <div class="mt-6 space-y-3 border-t border-auraBorderLight pt-5">
                                 {% if razorpay_enabled %}
                                 <button
                                     type="button"
                                     id="complete-payment-btn"
-                                    class="group relative flex min-h-[64px] w-full items-center justify-center gap-3 rounded-xl border border-[#C9A96A]/30 bg-gradient-to-r from-[#17130E] via-[#241B12] to-[#3A2C1A] px-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_18px_40px_-20px_rgba(58,42,22,0.65)] transition-all duration-300 hover:border-[#C9A96A]/60 hover:shadow-[0_24px_54px_-20px_rgba(58,42,22,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8842C] disabled:cursor-not-allowed disabled:opacity-70"
+                                    class="group relative flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border border-auraChampagne/40 bg-auraBlack px-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraIvory shadow-aura-button transition-all duration-300 hover:bg-auraDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-auraBlack disabled:cursor-not-allowed disabled:opacity-70"
                                 >
                                     <svg class="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
@@ -529,9 +508,9 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m0 0-6-6m6 6-6 6" />
                                     </svg>
                                 </button>
-                                <p id="complete-payment-error" class="hidden text-center text-[11px] leading-relaxed text-[#B04A3F]" role="alert"></p>
+                                <p id="complete-payment-error" class="hidden text-center text-[11px] leading-relaxed text-[#8C333A]" role="alert"></p>
                                 {% else %}
-                                <a href="{{ payment_failed_url }}" class="group relative flex min-h-[64px] w-full items-center justify-center gap-3 rounded-xl border border-[#C9A96A]/30 bg-gradient-to-r from-[#17130E] via-[#241B12] to-[#3A2C1A] px-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-white shadow-[0_18px_40px_-20px_rgba(58,42,22,0.65)] transition-all duration-300 hover:border-[#C9A96A]/60 hover:shadow-[0_24px_54px_-20px_rgba(58,42,22,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8842C]">
+                                <a href="{{ payment_failed_url }}" class="group relative flex min-h-[56px] w-full items-center justify-center gap-3 rounded-full border border-auraChampagne/40 bg-auraBlack px-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraIvory shadow-aura-button transition-all duration-300 hover:bg-auraDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-auraBlack">
                                     <svg class="h-[18px] w-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
                                     </svg>
@@ -544,7 +523,7 @@
                                 <button
                                     type="button"
                                     onclick="openCancelOrderModal()"
-                                    class="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-xl border border-red-200 bg-[#FFFBFB] px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-red-700 transition-colors duration-300 hover:border-red-300 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                                    class="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-[#E7C9C9] bg-[#FBF2F2]/70 px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8C333A] transition-colors duration-300 hover:border-[#8C333A]/50 hover:bg-[#FBF2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C333A]"
                                 >
                                     <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -556,7 +535,7 @@
 
                             <!-- Outstanding Balance Due if any -->
                             {% if financials.total_due > 0 %}
-                            <div class="flex items-center justify-between font-semibold text-auraBlack pt-2 border-t border-auraBorder/60">
+                            <div class="flex items-center justify-between font-semibold text-auraBlack pt-2 border-t border-auraBorderLight">
                                 <span>Balance Due</span>
                                 <span class="font-serif text-base text-auraBlack">₹{{ financials.total_due|floatformat:2 }}</span>
                             </div>
@@ -564,9 +543,9 @@
 
                             <!-- Credit Due if any -->
                             {% if financials.credit_due > 0 %}
-                            <div class="flex items-center justify-between font-semibold text-[#247A4A] pt-2 border-t border-auraBorder/60">
+                            <div class="flex items-center justify-between font-semibold text-auraSuccess pt-2 border-t border-auraBorderLight">
                                 <span>Credit Due</span>
-                                <span class="font-serif text-base text-[#247A4A]">₹{{ financials.credit_due|floatformat:2 }}</span>
+                                <span class="font-serif text-base text-auraSuccess">₹{{ financials.credit_due|floatformat:2 }}</span>
                             </div>
                             {% endif %}
                         </div>
@@ -576,11 +555,11 @@
                 <!-- 2. ORDER-LEVEL ACTION CARDS (Inspired by VERSE Screenshots 2 & 3) -->
                 {% if not can_retry_payment and is_order_cancellable %}
                 <!-- CANCEL ORDER ACTION CARD (Shown only while PENDING and active items remain) -->
-                <div class="rounded-2xl border border-auraBorder bg-white p-5 sm:p-6 shadow-aura-subtle">
+                <div class="rounded-2xl border border-auraBorder bg-auraCream p-5 sm:p-6 shadow-aura-subtle">
                     <button
                         type="button"
                         onclick="openCancelOrderModal()"
-                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-red-700 transition-colors hover:border-red-400 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#E7C9C9] bg-[#FBF2F2]/70 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#8C333A] transition-colors hover:border-[#8C333A]/50 hover:bg-[#FBF2F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C333A]"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -590,11 +569,11 @@
                 </div>
                 {% elif order.status == 'DELIVERED' %}
                 <!-- Order Delivered Actions Card -->
-                <div class="rounded-2xl border border-auraBorder bg-white p-5 sm:p-6 shadow-aura-subtle space-y-3">
+                <div class="rounded-2xl border border-auraBorder bg-auraCream p-5 sm:p-6 shadow-aura-subtle space-y-3">
                     {% if can_download_invoice %}
                     <a
                         href="{% url 'orders:download_invoice' order.order_number %}"
-                        class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-auraBlack px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-neutral-800"
+                        class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-auraBlack px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark shadow-aura-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -608,7 +587,7 @@
                     <button
                         type="button"
                         onclick="openReturnOrderModal()"
-                        class="btn-return-order w-full inline-flex items-center justify-center gap-2 rounded-xl border border-auraBorder bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack hover:bg-auraIvory"
+                        class="btn-return-order w-full inline-flex items-center justify-center gap-2 rounded-full border border-auraBlack/80 bg-transparent px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:bg-auraBlack hover:text-auraIvory focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                     >
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3" />
@@ -620,9 +599,9 @@
                 {% endif %}
 
                 <!-- 3. CONCIERGE HELP CARD (Inspired by VERSE 'NEED HELP?' card) -->
-                <section class="rounded-2xl border border-auraBorder bg-white p-5 sm:p-6 shadow-aura-subtle flex items-center justify-between transition-colors hover:border-auraChampagneDark group">
+                <section class="rounded-2xl border border-auraBorder bg-auraCream p-5 sm:p-6 shadow-aura-subtle flex items-center justify-between transition-colors hover:border-auraChampagneDark group">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-xl border border-auraBorder bg-auraCream flex items-center justify-center text-auraBlack shrink-0 group-hover:bg-auraBlack group-hover:text-white transition-colors">
+                        <div class="w-10 h-10 rounded-xl border border-auraBorder bg-auraIvory flex items-center justify-center text-auraChampagneText shrink-0 group-hover:bg-auraBlack group-hover:text-auraIvory transition-colors">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a.75.75 0 0 1-.974-.94 4.025 4.025 0 0 0 .736-2.025A7.838 7.838 0 0 1 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
                             </svg>
@@ -665,7 +644,7 @@
     ></div>
 
     <!-- Panel -->
-    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-white p-6 shadow-2xl sm:p-8">
+    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-card sm:p-8">
         <h2 id="return-modal-heading" class="font-serif text-2xl font-normal text-auraBlack">
             Return Item?
         </h2>
@@ -692,7 +671,7 @@
                     rows="4"
                     required
                     placeholder="Enter return reason..."
-                    class="mt-2 w-full rounded-xl border border-auraBorder p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
+                    class="mt-2 w-full rounded-xl border border-auraBorder bg-auraIvory/80 p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
                 ></textarea>
             </div>
 
@@ -700,14 +679,14 @@
                 <button
                     type="button"
                     onclick="closeReturnModal()"
-                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-white px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-auraIvory px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/50"
                 >
                     CANCEL
                 </button>
                 <button
                     type="submit"
                     id="return-submit-btn"
-                    class="inline-flex h-11 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-11 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     SUBMIT RETURN
                 </button>
@@ -736,7 +715,7 @@
     ></div>
 
     <!-- Panel -->
-    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-white p-6 shadow-2xl sm:p-8">
+    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-card sm:p-8">
         <h2 id="return-order-modal-heading" class="font-serif text-2xl font-normal text-auraBlack">
             Return Order?
         </h2>
@@ -763,7 +742,7 @@
                     rows="4"
                     required
                     placeholder="Enter return reason for all eligible items..."
-                    class="mt-2 w-full rounded-xl border border-auraBorder p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
+                    class="mt-2 w-full rounded-xl border border-auraBorder bg-auraIvory/80 p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
                 ></textarea>
             </div>
 
@@ -771,14 +750,14 @@
                 <button
                     type="button"
                     onclick="closeReturnOrderModal()"
-                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-white px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-auraIvory px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/50"
                 >
                     KEEP ORDER
                 </button>
                 <button
                     type="submit"
                     id="return-order-submit-btn"
-                    class="inline-flex h-11 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-11 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     SUBMIT RETURN
                 </button>
@@ -807,7 +786,7 @@
     ></div>
 
     <!-- Panel -->
-    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-white p-6 shadow-2xl sm:p-8">
+    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-card sm:p-8">
         <h2 id="cancel-modal-heading" class="font-serif text-2xl font-normal text-auraBlack">
             Cancel Item?
         </h2>
@@ -833,7 +812,7 @@
                     name="reason"
                     rows="3"
                     placeholder="Enter cancellation reason (optional)..."
-                    class="mt-2 w-full rounded-xl border border-auraBorder p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
+                    class="mt-2 w-full rounded-xl border border-auraBorder bg-auraIvory/80 p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
                 ></textarea>
             </div>
 
@@ -841,14 +820,14 @@
                 <button
                     type="button"
                     onclick="closeCancelModal()"
-                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-white px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-auraIvory px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/50"
                 >
                     CANCEL
                 </button>
                 <button
                     type="submit"
                     id="cancel-submit-btn"
-                    class="inline-flex h-11 items-center justify-center rounded-full bg-red-700 px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-11 items-center justify-center rounded-full bg-[#8C333A] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#73282E] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     CONFIRM CANCELLATION
                 </button>
@@ -877,7 +856,7 @@
     ></div>
 
     <!-- Panel -->
-    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-white p-6 shadow-2xl sm:p-8">
+    <div class="aura-modal-panel relative w-full max-w-lg rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-card sm:p-8">
         <h2 id="cancel-order-modal-heading" class="font-serif text-2xl font-normal text-auraBlack">
             Cancel Order?
         </h2>
@@ -903,7 +882,7 @@
                     name="reason"
                     rows="3"
                     placeholder="Enter cancellation reason (optional)..."
-                    class="mt-2 w-full rounded-xl border border-auraBorder p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
+                    class="mt-2 w-full rounded-xl border border-auraBorder bg-auraIvory/80 p-3.5 text-xs text-auraBlack placeholder:text-auraMuted/70 focus:border-auraBlack focus:outline-none focus:ring-1 focus:ring-auraBlack"
                 ></textarea>
             </div>
 
@@ -911,14 +890,14 @@
                 <button
                     type="button"
                     onclick="closeCancelOrderModal()"
-                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-white px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-auraBorder bg-auraIvory px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors hover:border-auraBlack/50"
                 >
                     KEEP ORDER
                 </button>
                 <button
                     type="submit"
                     id="cancel-order-submit-btn"
-                    class="inline-flex h-11 items-center justify-center rounded-full bg-red-700 px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-11 items-center justify-center rounded-full bg-[#8C333A] px-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#73282E] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     CONFIRM CANCELLATION
                 </button>

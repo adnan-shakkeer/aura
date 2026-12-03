@@ -5,7 +5,7 @@
         href="{% url 'shop:product_details' slug=product.slug %}"
         class="relative flex flex-col text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory"
     >
-        <div class="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[#F3EEE6]">
+        <div class="relative flex aspect-square w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/40">
             {% if product.primary_image %}
                 <img
                     src="{% get_media_prefix %}{{ product.primary_image }}"
@@ -20,14 +20,16 @@
             {% endif %}
 
             {% if offer > 0 %}
-                <span class="pointer-events-none absolute bottom-3 left-3 border border-auraChampagneDark/30 bg-auraIvory/95 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-auraChampagneDark sm:text-[10px]">
-                    {{ offer|floatformat:"-2" }}% Off
+                <span class="pointer-events-none absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 inline-flex items-center gap-1.5 rounded-full border border-auraChampagne/35 bg-auraBlack/90 px-3 py-1 text-[9.5px] font-semibold uppercase tracking-[0.18em] text-auraIvory shadow-[0_6px_18px_-4px_rgba(26,26,26,0.24)] backdrop-blur-[4px] sm:text-[10px]">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-auraChampagne" aria-hidden="true"></span>
+                    <span>{{ offer|floatformat:"-2" }}% Off</span>
                 </span>
             {% endif %}
 
             {% if show_stock and product.representative_stock == 0 %}
-                <span class="pointer-events-none absolute left-3 top-3 border border-auraBorder/60 bg-white/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-auraMuted sm:text-[10px]">
-                    Out of Stock
+                <span class="pointer-events-none absolute left-3 top-3 sm:left-3.5 sm:top-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#E7C9C9] bg-[#FBF2F2] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8C333A] shadow-[0_2px_8px_rgba(26,26,26,0.06)] sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C333A]" aria-hidden="true"></span>
+                    <span>Out of Stock</span>
                 </span>
             {% endif %}
         </div>
@@ -51,8 +53,9 @@
                 {% endif %}
             </p>
             {% if show_stock and product.representative_stock == 0 %}
-                <p class="pt-1 text-[10px] font-medium uppercase tracking-[0.2em] text-auraMuted sm:text-[11px]">
-                    Currently Unavailable
+                <p class="mt-2 inline-flex items-center justify-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8C333A] sm:text-[10.5px]">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8C333A]" aria-hidden="true"></span>
+                    <span>Currently Unavailable</span>
                 </p>
             {% endif %}
         </div>

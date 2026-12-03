@@ -291,6 +291,7 @@ def offer_create(request):
     messages.success(
         request,
         f"Offer '{offer.name}' created successfully!",
+        extra_tags="admin",
     )
     return JsonResponse(
         {
@@ -322,6 +323,7 @@ def offer_edit(request, offer_id):
     messages.success(
         request,
         f"Offer '{offer.name}' updated successfully!",
+        extra_tags="admin",
     )
     return JsonResponse(
         {
@@ -345,9 +347,17 @@ def offer_toggle(request, offer_id):
     offer.save(update_fields=["is_active", "updated_at"])
 
     if offer.is_active:
-        messages.success(request, f"Offer '{offer.name}' activated.")
+        messages.success(
+            request,
+            f"Offer '{offer.name}' activated.",
+            extra_tags="admin",
+        )
     else:
-        messages.success(request, f"Offer '{offer.name}' deactivated.")
+        messages.success(
+            request,
+            f"Offer '{offer.name}' deactivated.",
+            extra_tags="admin",
+        )
 
     return redirect("offers:list")
 
@@ -368,5 +378,6 @@ def offer_delete(request, offer_id):
     messages.success(
         request,
         f"Offer '{offer.name}' deleted successfully!",
+        extra_tags="admin",
     )
     return redirect("offers:list")

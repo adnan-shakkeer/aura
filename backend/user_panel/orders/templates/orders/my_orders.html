@@ -7,9 +7,12 @@
 {% block page_header %}
 <div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
     <div>
-        <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneDark">
-            Account
-        </p>
+        <div class="inline-flex items-center gap-3 mb-2">
+            <span class="h-px w-5 bg-auraChampagneDark/75" aria-hidden="true"></span>
+            <p class="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-auraChampagneText">
+                Order History
+            </p>
+        </div>
         <h1 class="font-serif text-3xl font-normal leading-tight tracking-tight text-auraBlack sm:text-4xl lg:text-[2.6rem]">
             My Orders
         </h1>
@@ -18,7 +21,7 @@
         </p>
     </div>
 
-    <span class="inline-flex w-fit items-center justify-center rounded-full bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
+    <span class="inline-flex w-fit items-center justify-center rounded-full bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory shadow-aura-subtle">
         {{ page_obj.paginator.count }}
         {% if search_query %}
             Result{{ page_obj.paginator.count|pluralize }}
@@ -30,6 +33,7 @@
 {% endblock %}
 
 {% block extra_css %}
+{{ block.super }}
 <style>
     .order-card {
         position: relative;
@@ -45,24 +49,24 @@
     }
 
     .order-card:hover {
-        border-color: #D8D0C4;
-        box-shadow: 0 12px 32px -16px rgba(26, 26, 26, 0.22);
+        border-color: #BFA98F;
+        box-shadow: 0 12px 32px -16px rgba(26, 26, 26, 0.16);
     }
 
     .order-card--delivered::before {
-        background: #2F9E6B;
+        background: #2F5238;
     }
 
     .order-card--cancelled::before {
-        background: #D9534F;
+        background: #8C333A;
     }
 
     .order-card--shipped::before {
-        background: #4C8DF5;
+        background: #2C5FA8;
     }
 
     .order-card--out_for_delivery::before {
-        background: #C8943A;
+        background: #8A5A22;
     }
 
     .order-status {
@@ -70,7 +74,7 @@
         align-items: center;
         gap: 0.4rem;
         border-radius: 9999px;
-        padding: 0.28rem 0.6rem;
+        padding: 0.28rem 0.65rem;
         font-size: 9px;
         font-weight: 600;
         letter-spacing: 0.16em;
@@ -98,18 +102,18 @@
     }
 
     .order-status--out_for_delivery {
-        background: #FBF3E4;
+        background: #FDF6EA;
         color: #8A5A22;
     }
 
     .order-status--delivered {
-        background: #E9F8F0;
-        color: #247A4A;
+        background: #F2F6F3;
+        color: #2F5238;
     }
 
     .order-status--cancelled {
-        background: #FDECEC;
-        color: #B3261E;
+        background: #FBF2F2;
+        color: #8C333A;
     }
 
     .order-search:focus {
@@ -154,12 +158,12 @@
             placeholder="Search by order number..."
             autocomplete="off"
             maxlength="100"
-            class="order-search h-12 w-full rounded-full border border-auraBorder bg-white pl-11 pr-12 text-sm text-auraBlack placeholder:text-auraMuted/70"
+            class="order-search h-12 w-full rounded-full border border-auraBorder bg-auraCream pl-11 pr-12 text-sm text-auraBlack placeholder:text-auraMuted/70 shadow-aura-subtle"
         >
         <button
             type="submit"
             aria-label="Search orders"
-            class="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-auraBlack text-white transition-colors hover:bg-auraDark focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2"
+            class="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-auraBlack text-auraIvory transition-colors hover:bg-auraDark focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2"
         >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -170,7 +174,7 @@
     {% if search_query %}
     <a
         href="{% url 'orders:my_orders' %}"
-        class="inline-flex w-fit items-center gap-2 rounded-full border border-auraBorder bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraMuted transition-colors hover:border-auraBlack/40 hover:text-auraBlack"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-auraBorder bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraMuted transition-colors hover:border-auraBlack/50 hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
     >
         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -191,7 +195,7 @@
 <div class="space-y-4 sm:space-y-5">
     {% for card in order_cards %}
     <article
-        class="order-card order-card--{{ card.order.status|lower }} overflow-hidden rounded-2xl border border-auraBorder bg-white shadow-aura-subtle"
+        class="order-card order-card--{{ card.order.status|lower }} overflow-hidden rounded-2xl border border-auraBorder bg-auraCream shadow-aura-subtle"
         data-order-card
         data-order-number="{{ card.order.order_number }}"
     >
@@ -199,7 +203,7 @@
             <div class="flex flex-col gap-5 lg:flex-row lg:items-center">
 
                 <div class="flex min-w-0 flex-1 items-start gap-4">
-                    <div class="flex h-20 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-auraBorder bg-[#F3EEE6] sm:h-24 sm:w-20">
+                    <div class="flex h-20 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-auraBorder/70 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] sm:h-24 sm:w-20">
                         {% if card.image %}
                         <img
                             src="{{ card.image.image.url }}"
@@ -235,18 +239,18 @@
                                 {{ card.order.created_at|date:"M j, Y" }}
                             </span>
                             <span class="h-1 w-1 rounded-full bg-auraBorder" aria-hidden="true"></span>
-                            <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-auraCream px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-auraMuted">
+                            <span class="inline-flex items-center gap-1.5 rounded-full border border-auraBorder bg-auraIvory/80 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-auraMuted">
                                 {{ card.order.get_payment_method_display }}
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-1 w-1 rounded-full {% if card.order.payment_status == 'PAID' %}bg-[#2F9E6B]{% else %}bg-auraChampagneDark{% endif %}" aria-hidden="true"></span>
+                                <span class="h-1.5 w-1.5 rounded-full {% if card.order.payment_status == 'PAID' %}bg-auraSuccess{% else %}bg-auraChampagneText{% endif %}" aria-hidden="true"></span>
                                 {{ card.payment_status_label }}
                             </span>
                         </div>
 
-                        <div class="mt-4 border-t border-auraBorder/70 pt-3.5">
+                        <div class="mt-4 border-t border-auraBorderLight pt-3.5">
                             {% if card.first_item %}
-                            <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">
+                            <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraChampagneText">
                                 {{ card.first_item.brand_name }}
                             </p>
                             <p class="order-product-name mt-1 font-serif text-base font-medium leading-snug tracking-[0.01em] text-auraBlack sm:text-lg">
@@ -268,7 +272,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-end justify-between gap-4 border-t border-auraBorder/70 pt-4 lg:w-48 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                <div class="flex items-end justify-between gap-4 border-t border-auraBorderLight pt-4 lg:w-48 lg:flex-col lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                     <div class="text-left lg:text-right">
                         <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Order Total</p>
                         <p class="mt-1 font-serif text-2xl font-medium text-auraBlack">
@@ -278,7 +282,7 @@
 
                     <a
                         href="{% url 'orders:order_detail' card.order.order_number %}"
-                        class="inline-flex items-center gap-2 rounded-full border border-auraBlack bg-auraBlack px-4 py-2.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-auraDark"
+                        class="inline-flex items-center gap-2 rounded-full border border-auraBlack bg-auraBlack px-5 py-2.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors duration-200 hover:bg-auraDark shadow-aura-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                     >
                         DETAILS
                         <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
@@ -298,7 +302,7 @@
         {% if page_obj.has_previous %}
         <a
             href="?{% if base_query %}{{ base_query }}&{% endif %}page={{ page_obj.previous_page_number }}"
-            class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/40"
+            class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
         >
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
@@ -306,7 +310,7 @@
             Previous
         </a>
         {% else %}
-        <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
+        <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraIvory px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
             </svg>
@@ -318,13 +322,13 @@
     <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         {% for number in page_obj.paginator.page_range %}
             {% if number == page_obj.number %}
-            <span aria-current="page" class="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-auraBlack px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+            <span aria-current="page" class="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-auraBlack px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraIvory">
                 {{ number }}
             </span>
             {% elif number >= page_obj.number|add:"-2" and number <= page_obj.number|add:"2" %}
             <a
                 href="?{% if base_query %}{{ base_query }}&{% endif %}page={{ number }}"
-                class="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-auraBorder bg-white px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted transition-colors hover:border-auraBlack/40 hover:text-auraBlack"
+                class="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-auraBorder bg-auraCream px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted transition-colors hover:border-auraBlack/50 hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             >
                 {{ number }}
             </a>
@@ -336,7 +340,7 @@
         {% if page_obj.has_next %}
         <a
             href="?{% if base_query %}{{ base_query }}&{% endif %}page={{ page_obj.next_page_number }}"
-            class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/40"
+            class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
         >
             Next
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
@@ -344,7 +348,7 @@
             </svg>
         </a>
         {% else %}
-        <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
+        <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraIvory px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
             Next
             <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
@@ -356,8 +360,8 @@
 {% endif %}
 
 {% else %}
-<div class="rounded-2xl border border-dashed border-auraBorder bg-white/50 px-6 py-14 text-center sm:px-10 sm:py-20">
-    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraBorder bg-auraCream text-auraMuted">
+<div class="rounded-2xl border border-auraBorder bg-auraCream px-6 py-14 text-center shadow-aura-card sm:px-10 sm:py-20">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraChampagne/50 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] text-auraChampagneText">
         {% if search_query %}
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -376,7 +380,7 @@
     </p>
     <a
         href="{% url 'orders:my_orders' %}"
-        class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-auraDark"
+        class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark shadow-aura-subtle"
     >
         Clear Search
     </a>
@@ -387,7 +391,7 @@
     </p>
     <a
         href="{% url 'shop:shop_list' %}"
-        class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-auraDark"
+        class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark shadow-aura-subtle"
     >
         Continue Shopping
     </a>

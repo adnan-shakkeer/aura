@@ -216,6 +216,7 @@ class BrandCreateView(View):
         messages.success(
             request,
             f"Brand '{name}' created successfully!",
+            extra_tags="admin",
         )
 
         return JsonResponse(
@@ -399,6 +400,7 @@ class BrandUpdateView(View):
         messages.success(
             request,
             f"Brand '{name}' updated successfully!",
+            extra_tags="admin",
         )
 
         return JsonResponse(
@@ -441,6 +443,7 @@ class BrandDeleteView(View):
         messages.success(
             request,
             f"Brand '{brand_name}' deleted successfully!",
+            extra_tags="admin",
         )
 
         return JsonResponse(

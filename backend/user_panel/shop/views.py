@@ -14,7 +14,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
 
-from user_panel.pricing.services import price_variant
+from user_panel.pricing.services import price_variant, resolve_offer_details
 from user_panel.wishlist.services import get_wishlisted_variant_ids
 
 from .services import (
@@ -184,6 +184,11 @@ def product_details(request, slug):
         if selected_variant
         else None
     )
+    selected_variant_offer = (
+        resolve_offer_details(selected_variant)
+        if selected_variant
+        else None
+    )
 
     # Images belong exclusively to the selected variant.
     if selected_variant:
@@ -209,6 +214,7 @@ def product_details(request, slug):
         "variants": variants,
         "selected_variant": selected_variant,
         "selected_variant_pricing": selected_variant_pricing,
+        "selected_variant_offer": selected_variant_offer,
         "images": images,
         "related_products": related_products,
         "is_unavailable": is_unavailable,

@@ -3,42 +3,224 @@
 
 {% block title %}Wallet Top-Up Not Completed | AURA{% endblock %}
 
+{% block extra_css %}
+{% include "user_panel/includes/result_page_fonts.html" %}
+<style>
+    .wallet-fail-stage {
+        background:
+            radial-gradient(ellipse 55% 65% at 12% 10%, rgba(212, 197, 176, 0.30) 0%, rgba(212, 197, 176, 0) 68%),
+            radial-gradient(ellipse 60% 70% at 88% 88%, rgba(235, 214, 212, 0.45) 0%, rgba(235, 214, 212, 0) 72%),
+            #F8F5F0;
+    }
+
+    .wallet-fail-card {
+        background:
+            radial-gradient(ellipse 75% 42% at 50% -6%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 64%),
+            #FDFBF7;
+        box-shadow:
+            0 32px 90px -38px rgba(72, 42, 42, 0.22),
+            0 2px 12px rgba(66, 51, 32, 0.04);
+    }
+
+    @keyframes wallet-fail-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wallet-fail-enter {
+        animation: wallet-fail-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .wallet-fail-seal {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 6.75rem;
+        width: 6.75rem;
+    }
+
+    .wallet-fail-seal__aura {
+        position: absolute;
+        inset: -0.25rem;
+        border-radius: 1.75rem;
+        background: radial-gradient(circle, rgba(251, 242, 242, 0.95) 0%, rgba(235, 210, 210, 0.50) 52%, rgba(231, 201, 201, 0) 76%);
+        animation: wallet-fail-aura-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .wallet-fail-seal__frame {
+        position: absolute;
+        inset: 0.4rem;
+        height: calc(100% - 0.8rem);
+        width: calc(100% - 0.8rem);
+    }
+
+    .wallet-fail-seal__frame-path {
+        stroke-dasharray: 0.78 0.22;
+        stroke-dashoffset: 0.78;
+        animation: wallet-fail-frame-draw 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.12s forwards;
+    }
+
+    .wallet-fail-seal__core {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 4.35rem;
+        width: 4.35rem;
+        border-radius: 1.15rem;
+        border: 1px solid rgba(231, 201, 201, 0.92);
+        background: linear-gradient(155deg, #FFFDFC 0%, #FBF2F2 100%);
+        box-shadow:
+            0 12px 26px -14px rgba(140, 51, 58, 0.26),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        transform: scale(0.84);
+        animation: wallet-fail-core-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .wallet-fail-seal__glyph {
+        height: 1.6rem;
+        width: 1.6rem;
+        color: #8C333A;
+    }
+
+    .wallet-fail-stroke-a,
+    .wallet-fail-stroke-b {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+    }
+
+    .wallet-fail-stroke-a {
+        animation: wallet-fail-stroke 0.38s ease-out 0.35s forwards;
+    }
+
+    .wallet-fail-stroke-b {
+        animation: wallet-fail-stroke 0.38s ease-out 0.50s forwards;
+    }
+
+    @keyframes wallet-fail-aura-in {
+        from { opacity: 0; transform: scale(0.76); }
+        to { opacity: 0.9; transform: scale(1); }
+    }
+
+    @keyframes wallet-fail-frame-draw {
+        from { stroke-dashoffset: 0.78; }
+        to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes wallet-fail-core-in {
+        from { opacity: 0; transform: scale(0.84); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes wallet-fail-stroke {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wallet-fail-enter,
+        .wallet-fail-seal__aura,
+        .wallet-fail-seal__frame-path,
+        .wallet-fail-seal__core,
+        .wallet-fail-stroke-a,
+        .wallet-fail-stroke-b {
+            animation: none;
+            opacity: 1;
+            transform: none;
+            stroke-dashoffset: 0;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<main class="relative isolate overflow-hidden bg-auraIvory py-12 sm:py-16 lg:py-20">
+<div class="wallet-fail-stage relative isolate flex min-h-[calc(100vh-80px)] items-center overflow-hidden py-12 sm:py-16 lg:py-20">
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="absolute -left-40 top-8 h-96 w-96 rounded-full bg-[#E7DBC9]/40 blur-3xl"></div>
+        <div class="absolute -left-40 top-8 h-96 w-96 rounded-full bg-auraChampagne/20 blur-3xl"></div>
         <div class="absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#F3E4E1]/50 blur-3xl"></div>
-        <div class="absolute left-1/3 top-0 h-64 w-64 rounded-full bg-white/70 blur-3xl"></div>
+        <div class="absolute left-1/3 top-0 h-64 w-64 rounded-full bg-auraCream/75 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto max-w-2xl px-4 sm:px-6">
-        <article class="relative overflow-hidden rounded-[26px] border border-white/90 bg-[#FEFCF8] px-5 py-10 shadow-[0_32px_90px_-38px_rgba(66,51,32,0.42)] sm:rounded-[32px] sm:px-10 sm:py-12">
-            <div class="flex flex-col items-center text-center">
-                <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[#E7C9C4] bg-[#FBEDEB] text-[#B04A3F]" aria-hidden="true">
-                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5m0 3.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                </span>
+    <div class="mx-auto w-full max-w-[680px] px-4 sm:px-6">
+        <article class="wallet-fail-card wallet-fail-enter relative overflow-hidden rounded-[26px] border border-auraBorder px-5 py-10 sm:rounded-[32px] sm:px-10 sm:py-12">
+            <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#CFA2A5]/60 to-transparent" aria-hidden="true"></div>
 
-                <p class="mt-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneDark sm:text-[11px]">
-                    AURA Wallet
-                </p>
-                <h1 class="mt-3 font-serif text-[1.9rem] font-normal uppercase leading-[1.12] tracking-[0.06em] text-auraBlack sm:text-4xl">
-                    Top-up Unsuccessful
+            <div class="flex flex-col items-center text-center">
+                <div class="wallet-fail-seal" aria-hidden="true">
+                    <span class="wallet-fail-seal__aura"></span>
+                    <svg class="wallet-fail-seal__frame" viewBox="0 0 100 100" fill="none">
+                        <rect x="7" y="7" width="86" height="86" rx="22" stroke="rgba(191, 169, 143, 0.25)" stroke-width="0.9" stroke-dasharray="2 3" />
+                        <rect class="wallet-fail-seal__frame-path" x="7" y="7" width="86" height="86" rx="22" stroke="#9E3B42" stroke-opacity="0.48" stroke-width="1.15" stroke-linecap="round" pathLength="1" />
+                    </svg>
+                    <span class="wallet-fail-seal__core">
+                        {% if topup.status == 'EXPIRED' %}
+                        <svg class="wallet-fail-seal__glyph" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <circle class="wallet-fail-stroke-a" pathLength="1" cx="12" cy="12" r="8.5" />
+                            <path class="wallet-fail-stroke-b" pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="M12 7.75V12l2.75 1.75" />
+                        </svg>
+                        {% else %}
+                        <svg class="wallet-fail-seal__glyph" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path class="wallet-fail-stroke-a" pathLength="1" stroke-linecap="round" d="m8.25 8.25 7.5 7.5" />
+                            <path class="wallet-fail-stroke-b" pathLength="1" stroke-linecap="round" d="m15.75 8.25-7.5 7.5" />
+                        </svg>
+                        {% endif %}
+                    </span>
+                </div>
+
+                {% if topup.status == 'EXPIRED' %}
+                <div class="mt-6 inline-flex items-center gap-3">
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneText sm:text-[11px]">
+                        AURA Wallet &middot; Session Expired
+                    </p>
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                </div>
+                <h1 class="mt-3 font-result-display text-[2.2rem] font-normal leading-[1.08] tracking-[-0.015em] text-auraBlack sm:text-[2.95rem]">
+                    This top-up session expired
                 </h1>
-                <p class="mx-auto mt-4 max-w-md text-[13px] leading-7 text-auraMuted sm:text-sm">
-                    We couldn't complete your wallet top-up. No money has been added to your AURA Wallet. You can return to your wallet or try again.
+                <p class="font-result-body mx-auto mt-3.5 max-w-md text-[13.5px] font-light leading-7 text-auraMuted sm:text-[14.5px]">
+                    The payment window closed before confirmation was received. No funds were credited to your AURA Wallet and your balance remains unchanged.
                 </p>
+                {% else %}
+                <div class="mt-6 inline-flex items-center gap-3">
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneText sm:text-[11px]">
+                        AURA Wallet &middot; Payment Incomplete
+                    </p>
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                </div>
+                <h1 class="mt-3 font-result-display text-[2.2rem] font-normal leading-[1.08] tracking-[-0.015em] text-auraBlack sm:text-[2.95rem]">
+                    Your top-up wasn't completed
+                </h1>
+                <p class="font-result-body mx-auto mt-3.5 max-w-md text-[13.5px] font-light leading-7 text-auraMuted sm:text-[14.5px]">
+                    We couldn't complete this wallet top-up. No funds were added and your AURA Wallet balance remains unchanged. You can retry below or return to your wallet.
+                </p>
+                {% endif %}
+
+                <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-[#E7C9C9] bg-[#FBF2F2]/85 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C333A]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#8C333A]" aria-hidden="true"></span>
+                    No Funds Credited &middot; Balance Unchanged
+                </div>
             </div>
 
-            <dl class="mx-auto mt-8 grid max-w-md grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#EDE4D8] bg-[#E9E0D3] sm:grid-cols-2">
-                <div class="min-w-0 bg-[#FBF8F2] px-5 py-4">
-                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A]">Amount</dt>
-                    <dd class="mt-1.5 text-[15px] font-semibold text-auraBlack">₹{{ amount|floatformat:2 }}</dd>
+            <dl class="mx-auto mt-7 grid w-full max-w-md grid-cols-1 gap-px overflow-hidden rounded-2xl border border-auraBorder bg-auraBorder sm:grid-cols-3">
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Attempted Amount</dt>
+                    <dd class="font-result-figures mt-1 text-xl font-medium text-auraMuted line-through decoration-[#8C333A]/45">&#8377;{{ amount|floatformat:2 }}</dd>
                 </div>
-                <div class="min-w-0 bg-[#FBF8F2] px-5 py-4">
-                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A]">Reference</dt>
-                    <dd class="mt-1.5 max-w-full whitespace-normal break-words text-[13px] font-semibold tracking-[0.015em] text-auraBlack [overflow-wrap:anywhere]">{{ reference }}</dd>
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Reference</dt>
+                    <dd class="mt-1.5 max-w-full whitespace-normal break-words text-[12.5px] font-semibold tracking-[0.015em] text-auraBlack [overflow-wrap:anywhere]">{{ reference }}</dd>
+                </div>
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Attempt Status</dt>
+                    <dd class="mt-1.5">
+                        <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] {% if topup.status == 'EXPIRED' %}border-[#E3C9A8] bg-[#FDF6EA] text-auraWarning{% else %}border-[#E7C9C9] bg-[#FBF2F2] text-[#8C333A]{% endif %}">
+                            {{ topup.get_status_display|default:"Not Credited" }}
+                        </span>
+                    </dd>
                 </div>
             </dl>
 
@@ -47,22 +229,30 @@
                 <button
                     type="button"
                     id="retry-payment-btn"
-                    class="inline-flex h-14 flex-1 items-center justify-center rounded-md bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white transition-colors duration-300 hover:bg-auraDark disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
+                    class="inline-flex h-13 flex-1 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraIvory shadow-aura-subtle transition-all duration-300 hover:bg-auraDark hover:shadow-aura-button disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14"
                 >
                     Retry Payment
                 </button>
                 {% endif %}
                 <a
                     href="{% url 'wallet:wallet' %}"
-                    class="inline-flex h-14 flex-1 items-center justify-center rounded-md border border-auraBlack/25 bg-transparent px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-colors duration-300 hover:border-auraBlack/50 hover:bg-auraBlack/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
+                    class="inline-flex h-13 flex-1 items-center justify-center rounded-full border border-auraBlack/75 bg-transparent px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-all duration-300 hover:bg-auraBlack hover:text-auraIvory focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14"
                 >
                     Go to Wallet
                 </a>
             </div>
 
+            {% if topup_url %}
+            <p class="mt-4 text-center">
+                <a href="{{ topup_url }}" class="inline-block border-b border-auraChampagne pb-0.5 text-[11px] font-medium tracking-[0.06em] text-auraChampagneText transition-colors hover:border-auraBlack hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                    Choose a different top-up amount
+                </a>
+            </p>
+            {% endif %}
+
             <p
                 id="retry-payment-error"
-                class="mx-auto mt-4 hidden max-w-md text-center text-xs leading-relaxed text-[#B04A3F]"
+                class="mx-auto mt-4 hidden max-w-md text-center text-xs leading-relaxed text-[#8C333A]"
                 role="alert"
             ></p>
             <p
@@ -71,12 +261,12 @@
                 role="status"
             ></p>
 
-            <p class="mx-auto mt-6 max-w-md text-center text-[11px] leading-relaxed text-auraMuted">
-                If you believe money was deducted, contact AURA support with the reference above. Never share your card, UPI PIN, OTP, or payment credentials.
+            <p class="font-result-body mx-auto mt-6 max-w-md text-center text-[11px] font-light leading-relaxed text-auraMuted">
+                If you believe an amount was debited by your bank, please contact AURA support with the reference above. Never share your card details, UPI PIN, OTP, or payment credentials.
             </p>
         </article>
     </div>
-</main>
+</div>
 {% endblock %}
 
 {% block extra_js %}

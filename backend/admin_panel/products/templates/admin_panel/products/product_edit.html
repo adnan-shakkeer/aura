@@ -7,16 +7,16 @@
 
 <!-- Page Header -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6 max-w-4xl">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">Edit Product</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">Edit Product</h2>
             <p class="text-sm text-[#6E6A63]">Update {{ product.name }} — variants are managed separately.</p>
         </div>
-        <div class="flex items-center gap-4">
-            <a href="{% url 'products:variants' product.id %}" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <a href="{% url 'products:variants' product.id %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] whitespace-nowrap">
                 <i data-lucide="layers" class="w-4 h-4"></i> Manage Variants
             </a>
-            <a href="{% url 'products:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+            <a href="{% url 'products:list' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm whitespace-nowrap">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Products
             </a>
         </div>
@@ -29,10 +29,10 @@
 
     <!-- Product Information -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Product Information</h3>
         </div>
-        <div class="p-8 space-y-6">
+        <div class="p-5 sm:p-8 space-y-6">
             <!-- Product Name -->
             <div>
                 <label for="name" class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Product Name <span class="text-[#B42318]">*</span></label>
@@ -121,11 +121,11 @@
     </div>
 
     <!-- Bottom Actions -->
-    <div class="flex justify-end gap-4 mb-10">
-        <a href="{% url 'products:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+    <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4 mb-10">
+        <a href="{% url 'products:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm text-center">
             Cancel
         </a>
-        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center gap-2 disabled:opacity-60">
+        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center justify-center gap-2 disabled:opacity-60">
             <span id="submit-text">Save Changes</span>
             <i data-lucide="loader-2" class="w-3 h-3 animate-spin hidden" id="submit-spinner"></i>
         </button>
@@ -216,10 +216,7 @@
                 }
 
                 if (response.ok && data && data.success) {
-                    showAdminToast(data.message || 'Product updated successfully!', 'success');
-                    setTimeout(() => {
-                        window.location.href = "{% url 'products:list' %}";
-                    }, 1200);
+                    window.location.href = "{% url 'products:list' %}";
                 } else if (data && data.errors) {
                     Object.entries(data.errors).forEach(([field, msg]) => {
                         showError(field, msg);

@@ -12,6 +12,12 @@
 
 {% block page_header %}
 <div class="mb-6 sm:mb-8">
+    <div class="inline-flex items-center gap-3 mb-2">
+        <span class="h-px w-5 bg-auraChampagneDark/75" aria-hidden="true"></span>
+        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] font-medium text-auraChampagneText">
+            Account Overview
+        </span>
+    </div>
     <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-normal text-auraBlack tracking-tight leading-tight">
         My Account
     </h1>
@@ -22,6 +28,7 @@
 {% endblock %}
 
 {% block extra_css %}
+{{ block.super }}
 <style>
     .order-status {
         display: inline-flex;
@@ -56,18 +63,18 @@
     }
 
     .order-status--out_for_delivery {
-        background: #FBF3E4;
+        background: #FDF6EA;
         color: #8A5A22;
     }
 
     .order-status--delivered {
-        background: #E9F8F0;
-        color: #247A4A;
+        background: #F2F6F3;
+        color: #2F5238;
     }
 
     .order-status--cancelled {
-        background: #FDECEC;
-        color: #B3261E;
+        background: #FBF2F2;
+        color: #8C333A;
     }
 </style>
 {% endblock %}
@@ -77,30 +84,32 @@
 <!-- ========================================================= -->
 <!-- A. PROFILE OVERVIEW BANNER -->
 <!-- ========================================================= -->
-<section class="overflow-hidden rounded-2xl bg-auraBlack px-6 py-7 sm:px-9 sm:py-9 lg:px-10">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+<section class="relative overflow-hidden rounded-2xl bg-auraBlack px-6 py-7 sm:px-9 sm:py-9 lg:px-10 shadow-aura-card">
+    <div class="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-auraChampagne/10 blur-3xl" aria-hidden="true"></div>
+    <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 
         <div class="flex flex-col items-center gap-5 text-center sm:flex-row sm:items-center sm:gap-7 sm:text-left">
             <!-- Avatar -->
-            <div class="flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#2A2A2A] sm:h-28 sm:w-28">
+            <div class="flex h-24 w-24 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-auraChampagne/40 bg-[#242424] shadow-aura-subtle sm:h-28 sm:w-28">
                 {% if profile and profile.profile_image %}
                     <img src="{{ profile.profile_image.url }}" alt="{{ display_name }}" class="h-full w-full object-cover">
                 {% else %}
-                    <span class="select-none font-serif text-4xl text-auraIvory/80">{{ display_name|first|upper }}</span>
+                    <span class="select-none font-serif text-4xl text-auraChampagne">{{ display_name|first|upper }}</span>
                 {% endif %}
             </div>
 
             <!-- Identity -->
             <div class="min-w-0">
-                <h2 class="break-words font-serif text-2xl font-normal tracking-tight text-white sm:text-3xl">
+                <p class="text-[10px] uppercase tracking-[0.26em] text-auraChampagne font-medium mb-1">AURA Member</p>
+                <h2 class="break-words font-serif text-2xl font-normal tracking-tight text-auraIvory sm:text-3xl">
                     {{ display_name }}
                 </h2>
-                <p class="mt-1 break-all text-xs font-light text-white/70 sm:text-sm">
+                <p class="mt-1 break-all text-xs font-light text-auraIvory/70 sm:text-sm">
                     {{ user.email }}
                 </p>
-                <p class="mt-4 text-[10px] uppercase tracking-[0.2em] text-white/60 sm:text-[11px]">
+                <p class="mt-4 text-[10px] uppercase tracking-[0.2em] text-auraIvory/60 sm:text-[11px]">
                     Member Since
-                    <span class="ml-1 font-semibold text-white">{{ user.date_joined|date:"F Y"|upper }}</span>
+                    <span class="ml-1 font-semibold text-auraChampagne">{{ user.date_joined|date:"F Y"|upper }}</span>
                 </p>
             </div>
         </div>
@@ -109,7 +118,7 @@
         <div class="flex-shrink-0 sm:self-center">
             <a
                 href="{% url 'profile' %}"
-                class="inline-flex w-full items-center justify-center bg-white px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-colors duration-200 hover:bg-auraIvory sm:w-auto"
+                class="inline-flex w-full items-center justify-center rounded-full bg-auraCream px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack transition-all duration-200 hover:bg-auraIvory shadow-aura-subtle sm:w-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne"
             >
                 View Profile
             </a>
@@ -122,37 +131,49 @@
 <!-- ========================================================= -->
 <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
     <!-- Total Orders -->
-    <div class="rounded-xl border border-auraBorder bg-white p-6 shadow-aura-subtle sm:p-7">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Total Orders</p>
+    <a href="{% url 'orders:my_orders' %}" class="group rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-subtle hover:border-auraChampagneDark transition-colors sm:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+        <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Total Orders</p>
+            <span class="h-px w-5 bg-auraChampagneDark/70 group-hover:w-8 transition-all" aria-hidden="true"></span>
+        </div>
         <p class="mt-4 font-serif text-3xl font-medium text-auraBlack">{{ total_orders }}</p>
-    </div>
+    </a>
 
     <!-- Wallet Balance -->
-    <div class="rounded-xl border border-auraBorder bg-white p-6 shadow-aura-subtle sm:p-7">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Wallet Balance</p>
+    <a href="{% url 'wallet:wallet' %}" class="group rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-subtle hover:border-auraChampagneDark transition-colors sm:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+        <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Wallet Balance</p>
+            <span class="h-px w-5 bg-auraChampagneDark/70 group-hover:w-8 transition-all" aria-hidden="true"></span>
+        </div>
         <p class="mt-4 font-serif text-3xl font-medium text-auraBlack">₹{{ wallet_balance|floatformat:2 }}</p>
-    </div>
+    </a>
 
     <!-- Saved Addresses -->
-    <div class="rounded-xl border border-auraBorder bg-white p-6 shadow-aura-subtle sm:p-7">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Saved Addresses</p>
+    <a href="{% url 'address_book' %}" class="group rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-subtle hover:border-auraChampagneDark transition-colors sm:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+        <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Saved Addresses</p>
+            <span class="h-px w-5 bg-auraChampagneDark/70 group-hover:w-8 transition-all" aria-hidden="true"></span>
+        </div>
         <p class="mt-4 font-serif text-3xl font-medium text-auraBlack">{{ saved_addresses_count }}</p>
-    </div>
+    </a>
 
     <!-- Wishlist Items -->
-    <div class="rounded-xl border border-auraBorder bg-white p-6 shadow-aura-subtle sm:p-7">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Wishlist Items</p>
+    <a href="{% url 'wishlist:wishlist_page' %}" class="group rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-subtle hover:border-auraChampagneDark transition-colors sm:p-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+        <div class="flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Wishlist Items</p>
+            <span class="h-px w-5 bg-auraChampagneDark/70 group-hover:w-8 transition-all" aria-hidden="true"></span>
+        </div>
         <p class="mt-4 font-serif text-3xl font-medium text-auraBlack">{{ wishlist_count|default:0 }}</p>
-    </div>
+    </a>
 </div>
 
 <!-- ========================================================= -->
 <!-- C. REFERRAL INVITATION -->
 <!-- ========================================================= -->
-<section class="mt-6 rounded-2xl border border-auraBorder bg-white p-6 shadow-aura-subtle sm:p-8">
+<section class="mt-6 rounded-2xl border border-auraBorder bg-auraCream p-6 shadow-aura-card sm:p-8">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-2xl">
-            <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraChampagneDark">
+            <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">
                 Referral Programme
             </p>
             <h2 class="font-serif text-2xl font-normal tracking-tight text-auraBlack sm:text-[1.7rem]">
@@ -177,20 +198,20 @@
                     type="text"
                     value="{{ referral_code }}"
                     readonly
-                    class="h-12 w-full border border-auraBorder bg-auraCream px-4 font-serif text-lg tracking-[0.12em] text-auraBlack outline-none focus:border-auraBlack"
+                    class="h-12 w-full rounded-full border border-auraBorder bg-auraIvory/80 px-5 font-serif text-lg tracking-[0.14em] text-auraBlack outline-none focus:border-auraBlack"
                 >
                 <button
                     id="copyReferralCode"
                     type="button"
                     data-referral-code="{{ referral_code }}"
-                    class="inline-flex h-12 flex-shrink-0 items-center justify-center bg-auraBlack px-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-auraDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
+                    class="inline-flex h-12 flex-shrink-0 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory transition-all duration-200 hover:bg-auraDark shadow-aura-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream"
                 >
                     Copy Code
                 </button>
             </div>
-            <p id="referralCopyFeedback" class="mt-2 min-h-[1rem] text-[10px] uppercase tracking-[0.16em] text-auraMuted" role="status" aria-live="polite"></p>
+            <p id="referralCopyFeedback" class="mt-2 min-h-[1rem] text-[10px] uppercase tracking-[0.16em] text-auraChampagneText font-medium" role="status" aria-live="polite"></p>
             {% else %}
-            <div class="border border-dashed border-auraBorder bg-auraCream/60 px-4 py-5 text-xs leading-relaxed text-auraMuted">
+            <div class="rounded-xl border border-dashed border-auraBorder bg-auraIvory/60 px-4 py-5 text-xs leading-relaxed text-auraMuted">
                 Your referral code is temporarily unavailable. Please try again later.
             </div>
             {% endif %}
@@ -206,17 +227,17 @@
         <h2 class="font-serif text-xl font-normal tracking-tight text-auraBlack sm:text-2xl">Recent Orders</h2>
         <a
             href="{% url 'orders:my_orders' %}"
-            class="text-[10px] font-semibold uppercase tracking-[0.18em] text-auraMuted transition-colors hover:text-auraBlack"
+            class="text-[10px] font-semibold uppercase tracking-[0.18em] text-auraChampagneText transition-colors hover:text-auraBlack underline underline-offset-4 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
         >
             View All Orders
         </a>
     </div>
 
     {% if recent_orders %}
-    <div class="overflow-hidden rounded-2xl border border-auraBorder bg-white shadow-aura-subtle">
-        <ul class="divide-y divide-auraBorder/70">
+    <div class="overflow-hidden rounded-2xl border border-auraBorder bg-auraCream shadow-aura-subtle">
+        <ul class="divide-y divide-auraBorderLight">
             {% for order in recent_orders %}
-            <li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5">
+            <li class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-5 hover:bg-auraIvory/50 transition-colors">
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <p class="break-words text-sm font-semibold text-auraBlack">{{ order.order_number }}</p>
@@ -233,7 +254,7 @@
                     <p class="font-serif text-lg font-medium text-auraBlack">₹{{ order.total|floatformat:2 }}</p>
                     <a
                         href="{% url 'orders:order_detail' order.order_number %}"
-                        class="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-auraBlack bg-auraBlack px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white transition-colors duration-200 hover:bg-auraDark"
+                        class="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-auraBlack bg-auraBlack px-5 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-auraIvory transition-colors duration-200 hover:bg-auraDark focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                     >
                         View Order
                     </a>
@@ -243,8 +264,8 @@
         </ul>
     </div>
     {% else %}
-    <div class="rounded-2xl border border-dashed border-auraBorder bg-white/50 px-6 py-12 text-center sm:px-10">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraBorder bg-auraCream text-auraMuted">
+    <div class="rounded-2xl border border-auraBorder bg-auraCream px-6 py-12 text-center shadow-aura-subtle sm:px-10">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraChampagne/50 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] text-auraChampagneText">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
             </svg>
@@ -255,7 +276,7 @@
         </p>
         <a
             href="{% url 'shop:shop_list' %}"
-            class="mt-5 inline-flex items-center justify-center rounded-full bg-auraBlack px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-auraDark"
+            class="mt-5 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark shadow-aura-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
         >
             Continue Shopping
         </a>

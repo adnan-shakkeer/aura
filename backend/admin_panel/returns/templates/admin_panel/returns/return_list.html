@@ -55,19 +55,6 @@
     </form>
   </div>
 
-  {# ── Django messages ───────────────────────────────────────────────────────── #}
-  {% if messages %}
-    {% for message in messages %}
-      {% if "admin" in message.tags %}
-        <div class="mb-4 px-4 py-3 rounded-sm text-sm font-medium border
-          {% if message.tags and 'error' in message.tags %}bg-[#FEF2F2] border-[#B42318]/30 text-[#B42318]
-          {% else %}bg-[#F0FDF4] border-[#1E7E4D]/30 text-[#1E7E4D]{% endif %}">
-          {{ message }}
-        </div>
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-
   {# ── KPI Cards ─────────────────────────────────────────────────────────────── #}
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
     {# Total Returns #}
@@ -150,7 +137,7 @@
 
   {# ── Returns Table ─────────────────────────────────────────────────────────── #}
   <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-sm overflow-hidden mb-8">
-    <div class="overflow-x-auto">
+    <div class="hidden lg:block overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="border-b border-[#E8E5DF] bg-[#F7F5F0]">
@@ -291,13 +278,103 @@
       </table>
     </div>
 
+    {# ── Mobile / Tablet Stacked Cards ──────────────────────────────────────── #}
+    <div class="lg:hidden divide-y divide-[#EFECE6]">
+      {% for ri in page_obj %}
+        {% with order=ri.order_item.order oi=ri.order_item %}
+        <div class="p-5 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-semibold text-[#141414]">#{{ ri.pk }}</span>
+                <span class="text-[10px] text-[#6E6A63] font-mono">{{ ri.return_request.request_number }}</span>
+              </div>
+              <a href="{% url 'admin_orders:detail' order.order_number %}" class="text-xs font-mono text-[#A8842C] hover:underline mt-0.5 inline-block">
+                Order #{{ order.order_number }}
+              </a>
+            </div>
+            <div class="shrink-0">
+              {% if ri.status == ReturnItemStatus.REQUESTED %}
+                <span class="inline-flex items-center justify-center px-2.5 py-1 text-[9px] uppercase tracking-widest font-semibold border border-[#A8842C]/30 bg-[#FAF3E3]/60 text-[#A8842C] rounded-sm">Pending</span>
+              {% elif ri.status == ReturnItemStatus.APPROVED %}
+                <span class="inline-flex items-center justify-center px-2.5 py-1 text-[9px] uppercase tracking-widest font-semibold border border-[#1E7E4D]/30 bg-[#F0FDF4] text-[#1E7E4D] rounded-sm">Approved</span>
+              {% else %}
+                <span class="inline-flex items-center justify-center px-2.5 py-1 text-[9px] uppercase tracking-widest font-semibold border border-[#B42318]/30 bg-[#FEF2F2] text-[#B42318] rounded-sm">Rejected</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-[#FAF8F5] border border-[#EFECE6] rounded-sm p-3">
+            <div class="w-11 h-11 rounded-sm bg-white border border-[#E8E5DF] overflow-hidden shrink-0 flex items-center justify-center">
+              {% with img=oi.variant.images.first %}
+                {% if img %}
+                  <img src="{{ img.image.url }}" alt="{{ oi.product_name }}" class="w-full h-full object-cover">
+                {% else %}
+                  <i data-lucide="sparkles" class="w-4 h-4 text-[#A8842C]/40"></i>
+                {% endif %}
+              {% endwith %}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-[#141414] truncate">{{ oi.product_name }}</div>
+              {% if oi.brand_name %}<div class="text-[10px] uppercase tracking-wider text-[#A8842C] font-medium">{{ oi.brand_name }}</div>{% endif %}
+              <div class="text-[10px] uppercase tracking-wider text-[#6E6A63]">
+                {% if oi.variant_size %}{{ oi.variant_size }} · {% endif %}SKU: {{ oi.sku }} · Qty: {{ ri.quantity }}
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs space-y-1">
+            <p class="font-semibold text-[#141414]">{{ order.delivery_full_name }}{% if order.user %} <span class="font-normal text-[#6E6A63]">({{ order.user.email }})</span>{% endif %}</p>
+            <p class="text-[#141414] leading-relaxed line-clamp-2">{{ ri.reason }}</p>
+            {% if ri.status == ReturnItemStatus.REJECTED and ri.decision_note %}
+              <p class="text-[11px] text-[#B42318] italic">Note: {{ ri.decision_note }}</p>
+            {% endif %}
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-[#F5F3EE]">
+            <div class="text-[11px] text-[#6E6A63]">
+              {% if ri.status == ReturnItemStatus.REQUESTED %}
+                Requested {{ ri.requested_at|date:"M d, Y" }}
+              {% else %}
+                {{ ri.status|title }} {{ ri.decided_at|date:"M d, Y" }}
+              {% endif %}
+            </div>
+            <button type="button"
+                    onclick="openReviewModal({{ ri.pk }})"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-sm">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>View</span>
+            </button>
+          </div>
+        </div>
+        {% endwith %}
+      {% empty %}
+        <div class="py-16 px-6 text-center">
+          <div class="flex flex-col items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center mb-4">
+              <i data-lucide="search-x" class="w-6 h-6 text-[#6E6A63]"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-[#141414] mb-2">No returns found</h3>
+            <p class="text-sm text-[#6E6A63] mb-6">
+              {% if search_query or status_filter != 'all' %}No return requests match your active search or filter criteria.{% else %}Customer return requests will appear here.{% endif %}
+            </p>
+            {% if search_query or status_filter != 'all' %}
+              <a href="{% url 'admin_returns:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#A8842C] text-[#A8842C] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#FAF3E3] transition-colors rounded-sm">
+                Clear Filters <i data-lucide="x" class="w-3 h-3"></i>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
     {# ── Pagination ─────────────────────────────────────────────────────────── #}
     {% if page_obj.has_other_pages %}
-      <div class="py-4 px-6 border-t border-[#E8E5DF] bg-[#F7F5F0] flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="py-4 px-5 sm:px-6 border-t border-[#E8E5DF] bg-[#F7F5F0] flex flex-col sm:flex-row items-center justify-between gap-3">
         <span class="text-xs text-[#6E6A63]">
           Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} returns
         </span>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-2">
           {% if page_obj.has_previous %}
             <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&search={{ search_query|urlencode }}{% endif %}{% if status_filter and status_filter != 'all' %}&status={{ status_filter }}{% endif %}"
                class="px-3 py-1.5 border border-[#E8E5DF] bg-white text-xs text-[#141414] hover:border-[#A8842C] rounded-sm transition-colors">
@@ -332,7 +409,7 @@
     {# ── Approve Confirmation Modal ─────────────────────────────────────────── #}
     <div id="approve-modal-{{ ri.pk }}" class="aura-modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onclick="closeApproveModal({{ ri.pk }})"></div>
-      <div class="relative bg-white rounded-lg shadow-[0_24px_80px_-20px_rgba(20,20,20,0.35)] border border-[#E8E5DF] w-full max-w-md">
+      <div class="relative bg-white rounded-lg shadow-[0_24px_80px_-20px_rgba(20,20,20,0.35)] border border-[#E8E5DF] w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between px-6 py-5 border-b border-[#E8E5DF]">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-[#F0FDF4] border border-[#1E7E4D]/30 flex items-center justify-center">
@@ -387,7 +464,7 @@
     {# ── Reject Modal ───────────────────────────────────────────────────────── #}
     <div id="reject-modal-{{ ri.pk }}" class="aura-modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
       <div class="absolute inset-0 bg-black/50 backdrop-blur-[2px]" onclick="closeRejectModal({{ ri.pk }})"></div>
-      <div class="relative bg-white rounded-lg shadow-[0_24px_80px_-20px_rgba(20,20,20,0.35)] border border-[#E8E5DF] w-full max-w-md">
+      <div class="relative bg-white rounded-lg shadow-[0_24px_80px_-20px_rgba(20,20,20,0.35)] border border-[#E8E5DF] w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between px-6 py-5 border-b border-[#E8E5DF]">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-[#FEF2F2] border border-[#B42318]/30 flex items-center justify-center">

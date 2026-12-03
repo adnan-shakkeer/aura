@@ -3,34 +3,53 @@
 
 {% block title %}Order Confirmed | AURA{% endblock %}
 
+{% block global_messages %}{% endblock %}
+
 {% block extra_css %}
+{% include "user_panel/includes/result_page_fonts.html" %}
 <style>
     .confirmation-stage {
         background:
-            radial-gradient(ellipse 55% 65% at 10% 12%, rgba(212, 197, 176, 0.32) 0%, rgba(212, 197, 176, 0) 68%),
-            radial-gradient(ellipse 60% 70% at 90% 90%, rgba(234, 224, 210, 0.58) 0%, rgba(234, 224, 210, 0) 72%),
+            radial-gradient(ellipse 55% 65% at 10% 12%, rgba(212, 197, 176, 0.34) 0%, rgba(212, 197, 176, 0) 68%),
+            radial-gradient(ellipse 60% 70% at 90% 90%, rgba(234, 224, 210, 0.56) 0%, rgba(234, 224, 210, 0) 72%),
             #F8F5F0;
     }
 
     .confirmation-card {
         background:
-            radial-gradient(ellipse 70% 45% at 50% -8%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0) 62%),
-            #FEFCF8;
+            radial-gradient(ellipse 75% 42% at 50% -6%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 64%),
+            #FDFBF7;
         box-shadow:
-            0 32px 90px -38px rgba(66, 51, 32, 0.42),
-            0 2px 12px rgba(66, 51, 32, 0.035);
+            0 32px 90px -38px rgba(66, 51, 32, 0.34),
+            0 2px 12px rgba(66, 51, 32, 0.04);
+    }
+
+    @keyframes confirmation-card-rise {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .confirmation-card-enter {
+        animation: confirmation-card-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     .success-mark {
         position: relative;
         display: grid;
         place-items: center;
-        height: 8.25rem;
-        width: 8.25rem;
+        height: 8.5rem;
+        width: 8.5rem;
     }
 
     .success-mark__halo,
     .success-mark__orbit,
+    .success-mark__ring,
     .success-mark__core {
         position: absolute;
         border-radius: 9999px;
@@ -38,21 +57,34 @@
 
     .success-mark__halo {
         inset: 0;
-        background: radial-gradient(circle, rgba(255, 253, 248, 0.98) 0%, rgba(245, 233, 215, 0.82) 46%, rgba(212, 197, 176, 0) 74%);
-        opacity: 0;
-        transform: scale(0.72);
-        animation: confirmation-halo 5.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite both;
+        background: radial-gradient(circle, rgba(255, 253, 248, 0.98) 0%, rgba(241, 229, 210, 0.85) 48%, rgba(212, 197, 176, 0) 74%);
+        animation:
+            confirmation-halo-in 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
+            confirmation-halo-breathe 4.4s ease-in-out 0.9s infinite alternate;
     }
 
     .success-mark__orbit {
-        inset: 0.85rem;
-        border: 1px solid rgba(191, 169, 143, 0.44);
+        inset: 0.78rem;
+        border: 1px solid rgba(191, 169, 143, 0.42);
         box-shadow:
-            0 0 0 8px rgba(212, 197, 176, 0.09),
-            inset 0 0 20px rgba(212, 197, 176, 0.13);
+            0 0 0 8px rgba(212, 197, 176, 0.08),
+            inset 0 0 18px rgba(212, 197, 176, 0.14);
         opacity: 0;
-        transform: scale(0.88);
-        animation: confirmation-orbit 5.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite both;
+        transform: scale(0.86);
+        animation: confirmation-orbit-in 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s forwards;
+    }
+
+    .success-mark__ring {
+        inset: 0.52rem;
+        height: calc(100% - 1.04rem);
+        width: calc(100% - 1.04rem);
+        transform: rotate(-90deg);
+    }
+
+    .success-mark__ring-path {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: confirmation-ring-draw 0.95s cubic-bezier(0.22, 0.61, 0.36, 1) 0.14s forwards;
     }
 
     .success-mark__core {
@@ -60,107 +92,98 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 5.9rem;
-        width: 5.9rem;
-        border: 1px solid rgba(255, 255, 255, 0.92);
-        background: linear-gradient(145deg, #FFFEFB 0%, #FDF9F1 100%);
+        height: 5.75rem;
+        width: 5.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.96);
+        background: linear-gradient(145deg, #FFFEFB 0%, #FBF5EA 100%);
         box-shadow:
-            0 16px 32px -14px rgba(138, 112, 78, 0.42),
-            inset 0 0 0 1px rgba(229, 215, 195, 0.72);
+            0 16px 32px -14px rgba(138, 112, 78, 0.38),
+            inset 0 0 0 1px rgba(212, 197, 176, 0.68);
         opacity: 0;
-        transform: scale(0.8);
-        animation: confirmation-core 5.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite both;
+        transform: scale(0.82);
+        animation: confirmation-core-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
     }
 
     .success-mark__check {
-        height: 2.15rem;
-        width: 2.15rem;
+        height: 2.1rem;
+        width: 2.1rem;
         color: #8A6A42;
         stroke-dasharray: 1;
         stroke-dashoffset: 1;
-        animation: confirmation-check 5.2s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+        animation: confirmation-check-in 0.62s cubic-bezier(0.65, 0, 0.35, 1) 0.38s forwards;
     }
 
-    @keyframes confirmation-halo {
-        0%,
-        4% {
+    @keyframes confirmation-halo-in {
+        from {
             opacity: 0;
             transform: scale(0.72);
         }
-        18% {
-            opacity: 0.95;
-            transform: scale(0.97);
-        }
-        30%,
-        82% {
-            opacity: 0.72;
+        to {
+            opacity: 0.88;
             transform: scale(1);
-        }
-        94%,
-        100% {
-            opacity: 0;
-            transform: scale(1.02);
         }
     }
 
-    @keyframes confirmation-orbit {
-        0%,
-        7% {
-            opacity: 0;
-            transform: scale(0.88);
+    @keyframes confirmation-halo-breathe {
+        from {
+            opacity: 0.78;
+            transform: scale(0.985);
         }
-        22%,
-        82% {
-            opacity: 1;
-            transform: scale(1);
-        }
-        94%,
-        100% {
-            opacity: 0;
-            transform: scale(1.015);
+        to {
+            opacity: 0.96;
+            transform: scale(1.03);
         }
     }
 
-    @keyframes confirmation-core {
-        0%,
-        9% {
+    @keyframes confirmation-orbit-in {
+        from {
             opacity: 0;
-            transform: scale(0.8);
+            transform: scale(0.86);
         }
-        23% {
-            opacity: 1;
-            transform: scale(1.025);
-        }
-        32%,
-        82% {
+        to {
             opacity: 1;
             transform: scale(1);
         }
-        94%,
-        100% {
-            opacity: 0;
-            transform: scale(0.96);
-        }
     }
 
-    @keyframes confirmation-check {
-        0%,
-        22% {
+    @keyframes confirmation-ring-draw {
+        from {
             stroke-dashoffset: 1;
         }
-        34%,
-        92% {
+        to {
             stroke-dashoffset: 0;
         }
-        98%,
+    }
+
+    @keyframes confirmation-core-in {
+        0% {
+            opacity: 0;
+            transform: scale(0.82);
+        }
+        68% {
+            opacity: 1;
+            transform: scale(1.03);
+        }
         100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes confirmation-check-in {
+        from {
             stroke-dashoffset: 1;
+        }
+        to {
+            stroke-dashoffset: 0;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
+        .confirmation-card-enter,
         .success-mark__halo,
         .success-mark__orbit,
+        .success-mark__ring-path,
         .success-mark__core,
         .success-mark__check {
             animation: none;
@@ -180,180 +203,237 @@
         <div class="absolute left-1/3 top-0 h-72 w-72 rounded-full bg-white/60 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-[1180px] items-center justify-center px-4 py-10 sm:min-h-[calc(100vh-6rem)] sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+    <div class="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-[1160px] items-center justify-center px-4 py-10 sm:min-h-[calc(100vh-6rem)] sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div class="w-full max-w-[1040px]">
 
             {% if messages %}
             <div class="mb-5 space-y-2" role="status" aria-live="polite">
                 {% for message in messages %}
-                <div class="rounded-xl border px-4 py-3 text-xs leading-relaxed sm:text-sm {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-700{% elif message.tags == 'warning' %}border-[#E3C9A8] bg-[#FDF6EA] text-[#8A5A22]{% else %}border-auraBorder bg-auraCream text-auraBlack{% endif %}">
+                <div class="rounded-xl border px-4 py-3 text-xs leading-relaxed sm:text-sm {% if message.tags == 'error' %}border-[#E7C9C9] bg-[#FBF2F2] text-[#8C333A]{% elif message.tags == 'warning' %}border-[#E3C9A8] bg-[#FDF6EA] text-[#8A5A22]{% else %}border-auraBorder bg-auraCream text-auraBlack{% endif %}">
                     {{ message }}
                 </div>
                 {% endfor %}
             </div>
             {% endif %}
 
-            <article class="confirmation-card relative overflow-hidden rounded-[26px] border border-white/90 px-5 py-10 sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
-                <div class="relative mx-auto max-w-[790px] text-center">
+            <article class="confirmation-card confirmation-card-enter relative overflow-hidden rounded-[26px] border border-auraBorder bg-auraCream px-5 py-10 sm:rounded-[32px] sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+                <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-auraChampagne/70 to-transparent" aria-hidden="true"></div>
+
+                <div class="relative mx-auto max-w-[760px] text-center">
                     <div class="success-mark mx-auto" aria-hidden="true">
                         <span class="success-mark__halo"></span>
                         <span class="success-mark__orbit"></span>
+                        <svg class="success-mark__ring" viewBox="0 0 100 100" fill="none">
+                            <circle cx="50" cy="50" r="46" stroke="rgba(212, 197, 176, 0.22)" stroke-width="0.8" />
+                            <circle class="success-mark__ring-path" cx="50" cy="50" r="46" stroke="#8A6A42" stroke-opacity="0.55" stroke-width="1" stroke-linecap="round" pathLength="1" />
+                        </svg>
                         <span class="success-mark__core">
-                            <svg class="success-mark__check" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <svg class="success-mark__check" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                                 <path pathLength="1" stroke-linecap="round" stroke-linejoin="round" d="m6.75 12.75 3.35 3.35 7.15-8.1" />
                             </svg>
                         </span>
                     </div>
 
-                    <p class="mt-7 text-[10px] font-semibold uppercase tracking-[0.32em] text-auraChampagneDark sm:text-[11px]">
-                        Order Confirmed
-                    </p>
-                    <h1 class="mt-3 font-serif text-[2.15rem] font-normal leading-[1.12] tracking-[-0.02em] text-auraBlack sm:text-5xl lg:text-[3.55rem]">
-                        Thank You for Your Order
+                    {% if order.payment_method == 'COD' or order.payment_status == 'PAID' %}
+                    <div class="mt-7 inline-flex items-center gap-3">
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-auraChampagneText sm:text-[11px]">
+                            Order Confirmed
+                        </p>
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                    </div>
+                    <h1 class="mt-3 font-result-display text-[2.35rem] font-normal leading-[1.08] tracking-[-0.015em] text-auraBlack sm:text-[3.35rem] lg:text-[3.75rem]">
+                        Thank you for your order
                     </h1>
+                    {% elif order.status == 'CANCELLED' %}
+                    <div class="mt-7 inline-flex items-center gap-3">
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-auraChampagneText sm:text-[11px]">
+                            Order Status
+                        </p>
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                    </div>
+                    <h1 class="mt-3 font-result-display text-[2.35rem] font-normal leading-[1.08] tracking-[-0.015em] text-auraBlack sm:text-[3.35rem] lg:text-[3.75rem]">
+                        This order was cancelled
+                    </h1>
+                    {% else %}
+                    <div class="mt-7 inline-flex items-center gap-3">
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                        <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-auraChampagneText sm:text-[11px]">
+                            Awaiting Payment
+                        </p>
+                        <span class="h-px w-6 bg-auraChampagne" aria-hidden="true"></span>
+                    </div>
+                    <h1 class="mt-3 font-result-display text-[2.35rem] font-normal leading-[1.08] tracking-[-0.015em] text-auraBlack sm:text-[3.35rem] lg:text-[3.75rem]">
+                        Your order is saved
+                    </h1>
+                    {% endif %}
 
                     {% if order.payment_method == 'COD' %}
-                    <p class="mx-auto mt-5 max-w-[620px] text-[13px] leading-7 text-auraMuted sm:text-[15px] sm:leading-8">
-                        Your Cash on Delivery order has been placed successfully. We have received it and will prepare it for delivery shortly. Payment will be collected when your order arrives.
+                    <p class="font-result-body mx-auto mt-4 max-w-[590px] text-[13.5px] font-light leading-7 text-auraMuted sm:text-[15.5px] sm:leading-8">
+                        Your Cash on Delivery order has been placed and is now being carefully prepared. Payment will be collected when your parcel arrives.
                     </p>
                     {% elif order.payment_status == 'PAID' %}
-                    <p class="mx-auto mt-5 max-w-[620px] text-[13px] leading-7 text-auraMuted sm:text-[15px] sm:leading-8">
-                        Your payment has been received securely. We have received your order and will prepare it for delivery shortly.
+                    <p class="font-result-body mx-auto mt-4 max-w-[590px] text-[13.5px] font-light leading-7 text-auraMuted sm:text-[15.5px] sm:leading-8">
+                        Your payment has been received securely. We have confirmed your selection and will begin preparing your fragrances for dispatch shortly.
                     </p>
                     {% elif order.status == 'CANCELLED' %}
-                    <p class="mx-auto mt-5 max-w-[620px] text-[13px] leading-7 text-auraMuted sm:text-[15px] sm:leading-8">
+                    <p class="font-result-body mx-auto mt-4 max-w-[590px] text-[13.5px] font-light leading-7 text-auraMuted sm:text-[15.5px] sm:leading-8">
                         Your online payment was not completed within the payment window, so this order was automatically cancelled.
                     </p>
                     {% else %}
-                    <p class="mx-auto mt-5 max-w-[620px] text-[13px] leading-7 text-auraMuted sm:text-[15px] sm:leading-8">
-                        Your order is saved, but its online payment is not complete yet. You can complete it before the payment window closes.
+                    <p class="font-result-body mx-auto mt-4 max-w-[590px] text-[13.5px] font-light leading-7 text-auraMuted sm:text-[15.5px] sm:leading-8">
+                        Your order is saved, while online payment is still awaiting completion. You can finish payment below before the reservation window closes.
                     </p>
                     {% endif %}
                 </div>
 
-                <dl class="relative mt-9 grid min-w-0 grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#EDE4D8] bg-[#E9E0D3] sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
-                    <div class="min-w-0 bg-[#FBF8F2] px-5 py-5 sm:px-6">
-                        <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A] sm:text-[10px]">Order Number</dt>
-                        <dd class="mt-2 max-w-full whitespace-normal break-words text-[13px] font-semibold tracking-[0.015em] text-auraBlack [overflow-wrap:anywhere] sm:text-sm">{{ order.order_number }}</dd>
+                <dl class="relative mt-9 grid min-w-0 grid-cols-1 gap-px overflow-hidden rounded-2xl border border-auraBorder bg-auraBorder sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="min-w-0 bg-auraIvory/90 px-5 py-5 sm:px-6">
+                        <dt class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Order Number</dt>
+                        <dd class="mt-2 max-w-full whitespace-normal break-words text-[13px] font-semibold tracking-[0.02em] text-auraBlack [overflow-wrap:anywhere] sm:text-sm">{{ order.order_number }}</dd>
                     </div>
-                    <div class="min-w-0 bg-[#FBF8F2] px-5 py-5 sm:px-6">
-                        <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A] sm:text-[10px]">Order Date</dt>
+                    <div class="min-w-0 bg-auraIvory/90 px-5 py-5 sm:px-6">
+                        <dt class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Order Date</dt>
                         <dd class="mt-2 text-[13px] font-medium text-auraBlack sm:text-sm">{{ order.created_at|date:"F j, Y" }}</dd>
                     </div>
-                    <div class="min-w-0 bg-[#FBF8F2] px-5 py-5 sm:px-6">
-                        <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A] sm:text-[10px]">Payment Method</dt>
+                    <div class="min-w-0 bg-auraIvory/90 px-5 py-5 sm:px-6">
+                        <dt class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Payment Method</dt>
                         <dd class="mt-2 text-[13px] font-medium text-auraBlack sm:text-sm">{{ order.get_payment_method_display }}</dd>
                     </div>
-                    <div class="min-w-0 bg-[#FBF8F2] px-5 py-5 sm:px-6">
-                        <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A] sm:text-[10px]">Payment Status</dt>
+                    <div class="min-w-0 bg-auraIvory/90 px-5 py-5 sm:px-6">
+                        <dt class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Payment Status</dt>
                         <dd class="mt-2">
-                                <span class="inline-flex rounded-full bg-[#F1E5D2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8A6A42]">
-                                    {{ payment_status_label }}
-                                </span>
+                            <span class="inline-flex items-center rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] {% if order.payment_status == 'PAID' %}border-[#C8D8CC] bg-[#F2F6F3] text-auraSuccess{% elif order.status == 'CANCELLED' or order.payment_status == 'FAILED' %}border-[#E7C9C9] bg-[#FBF2F2] text-[#8C333A]{% else %}border-[#E3C9A8] bg-[#FDF6EA] text-auraChampagneText{% endif %}">
+                                {{ payment_status_label }}
+                            </span>
                         </dd>
                     </div>
                 </dl>
 
                 {% if payment_reference %}
-                <p class="relative mt-4 text-center text-[11px] text-auraMuted">
-                    Razorpay payment reference: <span class="font-semibold text-auraBlack">{{ payment_reference }}</span>
+                <p class="relative mt-4 text-center text-[11px] tracking-[0.02em] text-auraMuted">
+                    Payment reference: <span class="font-medium text-auraBlack">{{ payment_reference }}</span>
                 </p>
                 {% endif %}
 
                 {% if can_retry_payment %}
-                <div class="relative mx-auto mt-6 max-w-[700px] border border-[#E3C9A8] bg-[#FDF6EA] p-4 text-center">
-                    <p class="text-xs leading-relaxed text-[#8A5A22]">Your online payment is still pending. Complete it before the payment window closes.</p>
+                <div class="relative mx-auto mt-7 max-w-[760px] rounded-2xl border border-[#E3C9A8] bg-[#FDF6EA] p-5 text-center sm:p-6">
+                    <p class="font-result-body text-xs leading-relaxed text-auraWarning sm:text-[13px]">Your online payment is still pending. Complete it below before the payment window closes.</p>
                     {% if razorpay_enabled %}
                     <button
                         type="button"
                         id="confirm-complete-payment-btn"
-                        class="mt-3 inline-flex items-center justify-center bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-auraDark disabled:cursor-not-allowed disabled:opacity-70"
+                        class="mt-4 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory shadow-aura-subtle transition-all duration-300 hover:bg-auraDark hover:shadow-aura-button disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDF6EA]"
                     >
                         Complete Payment
                     </button>
-                    <p id="confirm-complete-payment-error" class="mt-2 hidden text-center text-[11px] leading-relaxed text-[#B04A3F]" role="alert"></p>
+                    <p id="confirm-complete-payment-error" class="mt-2.5 hidden text-center text-[11px] leading-relaxed text-[#8C333A]" role="alert"></p>
                     {% else %}
-                    <a href="{{ payment_failed_url }}" class="mt-3 inline-flex items-center justify-center bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-auraDark">
+                    <a href="{{ payment_failed_url }}" class="mt-4 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory shadow-aura-subtle transition-all duration-300 hover:bg-auraDark focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDF6EA]">
                         Complete Payment
                     </a>
                     {% endif %}
                 </div>
                 {% endif %}
 
-                <div class="relative mx-auto mt-9 max-w-[700px] border-t border-[#EDE4D8] pt-7 sm:mt-11">
-                    <h2 class="font-serif text-xl text-auraBlack">Delivery Details</h2>
-                    <div class="mt-4 text-sm leading-6 text-auraMuted">
-                        <p class="font-medium text-auraBlack">{{ order.delivery_full_name }}</p>
-                        <p>{{ order.delivery_phone_number }}</p>
-                        <p>{{ order.delivery_address_line1 }}</p>
-                        {% if order.delivery_address_line2 %}<p>{{ order.delivery_address_line2 }}</p>{% endif %}
-                        {% if order.delivery_landmark %}<p>{{ order.delivery_landmark }}</p>{% endif %}
-                        <p>{{ order.delivery_city }}, {{ order.delivery_state }} {{ order.delivery_pincode }}</p>
-                    </div>
+                <div class="relative mt-9 grid grid-cols-1 gap-6 sm:mt-11 lg:grid-cols-12 lg:gap-8">
+                    <section class="rounded-2xl border border-auraBorder/90 bg-auraIvory/65 p-5 sm:p-7 lg:col-span-5">
+                        <p class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">Destination</p>
+                        <h2 class="mt-1.5 font-result-display text-2xl font-medium text-auraBlack">Delivery Details</h2>
+                        <div class="font-result-body mt-4 space-y-1 text-[13.5px] leading-6 text-auraMuted">
+                            <p class="font-medium text-auraBlack">{{ order.delivery_full_name }}</p>
+                            <p>{{ order.delivery_phone_number }}</p>
+                            <p class="pt-1">{{ order.delivery_address_line1 }}</p>
+                            {% if order.delivery_address_line2 %}<p>{{ order.delivery_address_line2 }}</p>{% endif %}
+                            {% if order.delivery_landmark %}<p class="text-auraMuted">{{ order.delivery_landmark }}</p>{% endif %}
+                            <p>{{ order.delivery_city }}, {{ order.delivery_state }} {{ order.delivery_pincode }}</p>
+                        </div>
+                    </section>
+
+                    <section class="rounded-2xl border border-auraBorder/90 bg-auraIvory/65 p-5 sm:p-7 lg:col-span-7">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <div>
+                                <p class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">Receipt</p>
+                                <h2 class="mt-1.5 font-result-display text-2xl font-medium text-auraBlack">Order Summary</h2>
+                            </div>
+                            <span class="text-[11px] font-medium text-auraMuted">{{ total_quantity }} item{{ total_quantity|pluralize }}</span>
+                        </div>
+
+                        <div class="mt-5 divide-y divide-auraBorder/75">
+                            {% for row in line_rows %}
+                            <div class="flex items-center justify-between gap-4 py-3.5 first:pt-0 last:pb-0">
+                                <div class="flex min-w-0 items-center gap-3.5">
+                                    <div class="flex h-16 w-14 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-auraBorder/80 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] p-1.5">
+                                        {% if row.image %}
+                                        <img
+                                            src="{{ row.image.image.url }}"
+                                            alt="{{ row.image.alt_text|default:row.item.product_name }}"
+                                            loading="lazy"
+                                            class="h-full w-full object-contain object-center"
+                                        >
+                                        {% else %}
+                                        <span class="select-none text-[8px] font-semibold uppercase tracking-[0.18em] text-auraMuted/70">AURA</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-auraChampagneText">{{ row.item.brand_name }}</p>
+                                        <p class="mt-0.5 truncate font-result-display text-lg font-medium text-auraBlack">{{ row.item.product_name }}</p>
+                                        <p class="mt-0.5 text-[11px] text-auraMuted">{{ row.item.variant_size }} &middot; {{ row.item.sku }}</p>
+                                    </div>
+                                </div>
+                                <div class="shrink-0 text-right tabular-nums">
+                                    <p class="text-[11px] text-auraMuted">{{ row.item.quantity }} &times; &#8377;{{ row.item.unit_price|floatformat:2 }}</p>
+                                    <p class="mt-0.5 text-sm font-semibold text-auraBlack">&#8377;{{ row.item.line_total|floatformat:2 }}</p>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <dl class="mt-6 space-y-2.5 border-t border-auraBorder pt-5 text-[13px] tabular-nums">
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Subtotal</dt>
+                                <dd class="font-medium text-auraBlack">&#8377;{{ order.subtotal|floatformat:2 }}</dd>
+                            </div>
+                            {% if order.offer_discount_total > 0 %}
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Offer Discount</dt>
+                                <dd class="font-medium text-auraSuccess">-&#8377;{{ order.offer_discount_total|floatformat:2 }}</dd>
+                            </div>
+                            {% endif %}
+                            {% if order.coupon_discount_total > 0 %}
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Coupon Discount{% if order.coupon_code %} ({{ order.coupon_code }}){% endif %}</dt>
+                                <dd class="font-medium text-auraSuccess">-&#8377;{{ order.coupon_discount_total|floatformat:2 }}</dd>
+                            </div>
+                            {% endif %}
+                            {% if order.offer_discount_total == 0 and order.coupon_discount_total == 0 %}
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Discount</dt>
+                                <dd class="font-medium text-auraBlack">-&#8377;{{ order.discount_total|floatformat:2 }}</dd>
+                            </div>
+                            {% endif %}
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Shipping</dt>
+                                <dd class="font-semibold tracking-[0.06em] text-auraSuccess">FREE</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <dt class="text-auraMuted">Tax</dt>
+                                <dd class="font-medium text-auraBlack">&#8377;{{ order.tax_total|floatformat:2 }}</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-4 border-t border-auraBorder pt-3.5">
+                                <dt class="font-result-display text-xl font-medium text-auraBlack">Total</dt>
+                                <dd class="font-result-figures text-2xl font-medium text-auraBlack">&#8377;{{ order.total|floatformat:2 }}</dd>
+                            </div>
+                        </dl>
+                    </section>
                 </div>
 
-                <div class="relative mx-auto mt-9 max-w-[700px] border-t border-[#EDE4D8] pt-7 sm:mt-11">
-                    <h2 class="font-serif text-xl text-auraBlack">Order Summary</h2>
-
-                    <div class="mt-5 space-y-4">
-                        {% for row in line_rows %}
-                        <div class="flex items-start justify-between gap-4">
-                            <div class="min-w-0">
-                                <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-auraMuted">{{ row.item.brand_name }}</p>
-                                <p class="mt-1 font-serif text-base text-auraBlack">{{ row.item.product_name }}</p>
-                                <p class="mt-1 text-xs text-auraMuted">{{ row.item.variant_size }} &middot; {{ row.item.sku }}</p>
-                            </div>
-                            <div class="shrink-0 text-right">
-                                <p class="text-xs text-auraMuted">{{ row.item.quantity }} × ₹{{ row.item.unit_price|floatformat:2 }}</p>
-                                <p class="mt-1 text-sm font-semibold text-auraBlack">₹{{ row.item.line_total|floatformat:2 }}</p>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-
-                    <dl class="mt-6 space-y-2.5 border-t border-[#EDE4D8] pt-5 text-sm">
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Subtotal ({{ total_quantity }} item{{ total_quantity|pluralize }})</dt>
-                            <dd class="font-semibold text-auraBlack">₹{{ order.subtotal|floatformat:2 }}</dd>
-                        </div>
-                        {% if order.offer_discount_total > 0 %}
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Offer Discount</dt>
-                            <dd class="font-semibold text-[#247A4A]">-₹{{ order.offer_discount_total|floatformat:2 }}</dd>
-                        </div>
-                        {% endif %}
-                        {% if order.coupon_discount_total > 0 %}
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Coupon Discount{% if order.coupon_code %} ({{ order.coupon_code }}){% endif %}</dt>
-                            <dd class="font-semibold text-[#247A4A]">-₹{{ order.coupon_discount_total|floatformat:2 }}</dd>
-                        </div>
-                        {% endif %}
-                        {% if order.offer_discount_total == 0 and order.coupon_discount_total == 0 %}
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Discount</dt>
-                            <dd class="font-semibold text-auraBlack">-₹{{ order.discount_total|floatformat:2 }}</dd>
-                        </div>
-                        {% endif %}
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Shipping</dt>
-                            <dd class="font-semibold text-[#247A4A]">FREE</dd>
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <dt class="text-auraMuted">Tax</dt>
-                            <dd class="font-semibold text-auraBlack">₹{{ order.tax_total|floatformat:2 }}</dd>
-                        </div>
-                        <div class="flex items-center justify-between gap-4 border-t border-[#EDE4D8] pt-3">
-                            <dt class="font-serif text-lg text-auraBlack">Total</dt>
-                            <dd class="font-serif text-lg font-semibold text-auraBlack">₹{{ order.total|floatformat:2 }}</dd>
-                        </div>
-                    </dl>
-                </div>
-
-                <div class="relative mx-auto mt-9 flex max-w-[700px] flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4">
-                    <a href="{% url 'shop:shop_list' %}" class="inline-flex h-14 flex-1 items-center justify-center rounded-md bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white transition-colors duration-300 hover:bg-auraDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack">
+                <div class="relative mx-auto mt-9 flex max-w-[660px] flex-col gap-3 sm:mt-11 sm:flex-row sm:gap-4">
+                    <a href="{% url 'shop:shop_list' %}" class="inline-flex h-13 flex-1 items-center justify-center rounded-full bg-auraBlack px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraIvory shadow-aura-subtle transition-all duration-300 hover:bg-auraDark hover:shadow-aura-button focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14">
                         Continue Shopping
                     </a>
-                    <a href="{% url 'orders:order_detail' order.order_number %}" class="inline-flex h-14 flex-1 items-center justify-center gap-3 rounded-md border border-auraBlack/25 bg-transparent px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-colors duration-300 hover:border-auraBlack/50 hover:bg-auraBlack/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack">
+                    <a href="{% url 'orders:order_detail' order.order_number %}" class="inline-flex h-13 flex-1 items-center justify-center gap-3 rounded-full border border-auraBlack/75 bg-transparent px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-all duration-300 hover:bg-auraBlack hover:text-auraIvory focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                         </svg>

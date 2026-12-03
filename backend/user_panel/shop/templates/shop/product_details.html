@@ -4,205 +4,256 @@
 {% block title %}{{ product.name }} | AURA{% endblock %}
 
 {% block extra_css %}
+{{ block.super }}
 <style>
-    /* Product page toast — mirrors the cart page toast pattern */
-    #pdp-toast-container {
-        position: fixed;
-        top: 5.5rem;
-        right: 1rem;
-        z-index: 80;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        max-width: 22rem;
-        width: calc(100% - 2rem);
-    }
-    @media (min-width: 640px) {
-        #pdp-toast-container { right: 1.5rem; }
-    }
-    @keyframes pdp-toast-in {
-        from { opacity: 0; transform: translateY(-8px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pdp-toast-out {
-        from { opacity: 1; transform: translateY(0); }
-        to { opacity: 0; transform: translateY(-8px); }
-    }
-    .pdp-toast {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-        padding: 0.8rem 1rem;
-        border-radius: 0.4rem;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        line-height: 1.6;
-        animation: pdp-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-        box-shadow: 0 10px 30px -4px rgba(26, 26, 26, 0.18);
-    }
-    .pdp-toast--dismissing { animation: pdp-toast-out 0.3s ease both; }
-    .pdp-toast--success { background-color: #0F172A; border: 1px solid #1E293B; border-left: 2px solid #FBBF24; color: #F1F5F9; }
-    .pdp-toast--success .pdp-toast__icon { color: #FBBF24; flex-shrink: 0; margin-top: 1px; }
-    .pdp-toast--error { background-color: #1a0f12; border: 1px solid #4c1d24; border-left: 2px solid #9f1239; color: #fecdd3; }
-    .pdp-toast--error .pdp-toast__icon { color: #fb7185; flex-shrink: 0; margin-top: 1px; }
-    .pdp-toast__text { flex: 1; font-weight: 300; }
     #add-to-wishlist-btn[data-wishlisted="true"]:not(:disabled) {
-        background-color: #1A1A1A;
-        color: #F8F5F0;
+        background-color: rgba(212, 197, 176, 0.22);
+        border-color: #1A1A1A;
+        color: #1A1A1A;
+    }
+
+    #add-to-wishlist-btn[data-wishlisted="true"] .pdp-wishlist-heart {
+        fill: #B8475A;
+        stroke: #B8475A;
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div id="pdp-toast-container" role="alert" aria-live="polite"></div>
 <form id="pdp-wishlist-csrf-form" class="hidden" aria-hidden="true">
     {% csrf_token %}
 </form>
-<div class="container mx-auto px-4 md:px-8 py-8 lg:py-12 mt-16 max-w-7xl">
-    <!-- Breadcrumbs -->
-    <div class="text-[11px] tracking-[0.22em] uppercase text-auraMuted mb-8 font-inter">
-        <a href="{% url 'home' %}" class="hover:text-auraBlack transition-colors">Home</a> 
-        <span class="mx-2">/</span> 
-        <a href="{% url 'shop:shop_list' %}" class="hover:text-auraBlack transition-colors">Shop</a>
-        <span class="mx-2">/</span> 
-        <span class="text-auraBlack">{{ product.name }}</span>
-    </div>
 
-    <!-- Main Product Area -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
-        
-        <!-- LEFT COLUMN: Gallery & Accordions -->
-        <div class="flex flex-col gap-8 w-full">
-            <!-- Gallery -->
-            <div class="flex flex-col gap-4">
-                {% if images %}
-                <div class="w-full aspect-square bg-auraCream border border-auraBorder/50 overflow-hidden flex items-center justify-center p-8 lg:p-12">
-                    <img id="main-product-image" src="{{ images.0.image.url }}" alt="{{ images.0.alt_text|default:product.name }}" class="w-full h-full object-contain object-center transition-transform duration-700 hover:scale-110">
+<div class="bg-gradient-to-b from-auraCream/60 via-auraIvory to-[#F3EDE2]/50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24">
+        <!-- Breadcrumbs -->
+        <nav aria-label="Breadcrumb" class="mb-8 lg:mb-10 font-sans">
+            <ol class="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-auraMuted">
+                <li>
+                    <a href="{% url 'home' %}"
+                        class="hover:text-auraBlack transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">Home</a>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                    <a href="{% url 'shop:shop_list' %}"
+                        class="hover:text-auraBlack transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">Shop</a>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" class="text-auraBlack font-medium">{{ product.name }}</li>
+            </ol>
+        </nav>
+
+        <!-- Main Product Area -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+            <!-- LEFT COLUMN: Gallery & Accordions -->
+            <div class="flex flex-col gap-8 w-full">
+                <!-- Gallery -->
+                <div class="flex flex-col gap-4">
+                    {% if images %}
+                    <div
+                        class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 shadow-aura-subtle overflow-hidden flex items-center justify-center p-8 lg:p-12">
+                        <img id="main-product-image" src="{{ images.0.image.url }}"
+                            alt="{{ images.0.alt_text|default:product.name }}"
+                            class="w-full h-full object-contain object-center transition-transform duration-700 ease-out hover:scale-[1.04]">
+                    </div>
+                    {% if images|length > 1 %}
+                    <div class="grid grid-cols-4 gap-3 sm:gap-4" role="group" aria-label="Product gallery thumbnails">
+                        {% for img in images %}
+                        <button type="button" data-gallery-thumb
+                            onclick="selectGalleryImage(this, '{{ img.image.url|escapejs }}', '{{ img.alt_text|default:product.name|escapejs }}')"
+                            aria-label="View image {{ forloop.counter }} of {{ images|length }}"
+                            class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border transition-all duration-200 overflow-hidden flex items-center justify-center p-2.5 sm:p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if forloop.first %}border-auraBlack ring-1 ring-auraBlack{% else %}border-auraBorder/60 hover:border-auraBlack/60{% endif %}">
+                            <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:'Thumbnail' }}"
+                                class="w-full h-full object-contain object-center">
+                        </button>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <div
+                        class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 flex items-center justify-center text-[10px] uppercase tracking-[0.24em] text-auraMuted/70">
+                        No image available
+                    </div>
+                    {% endif %}
                 </div>
-                <div class="grid grid-cols-4 gap-4">
-                    {% for img in images %}
-                    <button type="button" onclick="document.getElementById('main-product-image').src='{{ img.image.url }}'" class="w-full aspect-square bg-auraCream border border-auraBorder/50 hover:border-auraBlack transition-colors overflow-hidden flex items-center justify-center p-3">
-                        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:'Thumbnail' }}" class="w-full h-full object-contain object-center">
-                    </button>
-                    {% endfor %}
+
+                <!-- Accordions -->
+                <div class="border-t border-auraBorder mt-2 font-sans">
+
+                    <!-- Description -->
+                    <div class="border-b border-auraBorder">
+                        <button type="button" id="btn-desc" aria-expanded="false" aria-controls="content-desc"
+                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                            onclick="toggleAccordion('desc')">
+                            <span>Description</span>
+                            <span id="icon-desc" class="text-lg leading-none font-light text-auraMuted"
+                                aria-hidden="true">+</span>
+                        </button>
+                        <div id="content-desc"
+                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                            <div class="overflow-hidden">
+                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
+                                    {{ product.description|linebreaks }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fragrance Notes -->
+                    {% if product.top_notes or product.heart_notes or product.base_notes %}
+                    <div class="border-b border-auraBorder">
+                        <button type="button" id="btn-notes" aria-expanded="false" aria-controls="content-notes"
+                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                            onclick="toggleAccordion('notes')">
+                            <span>Fragrance Notes</span>
+                            <span id="icon-notes" class="text-lg leading-none font-light text-auraMuted"
+                                aria-hidden="true">+</span>
+                        </button>
+                        <div id="content-notes"
+                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                            <div class="overflow-hidden">
+                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed space-y-5">
+                                    {% if product.top_notes %}
+                                    <div>
+                                        <strong
+                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Top
+                                            Notes</strong>
+                                        {{ product.top_notes }}
+                                    </div>
+                                    {% endif %}
+                                    {% if product.heart_notes %}
+                                    <div>
+                                        <strong
+                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Heart
+                                            Notes</strong>
+                                        {{ product.heart_notes }}
+                                    </div>
+                                    {% endif %}
+                                    {% if product.base_notes %}
+                                    <div>
+                                        <strong
+                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Base
+                                            Notes</strong>
+                                        {{ product.base_notes }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Shipping & Returns -->
+                    <div class="border-b border-auraBorder">
+                        <button type="button" id="btn-shipping" aria-expanded="false" aria-controls="content-shipping"
+                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                            onclick="toggleAccordion('shipping')">
+                            <span>Shipping &amp; Returns</span>
+                            <span id="icon-shipping" class="text-lg leading-none font-light text-auraMuted"
+                                aria-hidden="true">+</span>
+                        </button>
+                        <div id="content-shipping"
+                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                            <div class="overflow-hidden">
+                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
+                                    Complimentary standard shipping on all orders. Returns must be requested within 30
+                                    days of delivery.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                {% else %}
-                <div class="w-full aspect-square bg-auraCream border border-auraBorder/50 flex items-center justify-center text-[10px] uppercase tracking-[0.2em] text-auraMuted/70">
-                    No image available
-                </div>
-                {% endif %}
             </div>
 
-            <!-- Accordions -->
-            <div class="border-t border-auraBorder mt-4">
-                
-                <!-- Description -->
-                <div class="border-b border-auraBorder group">
-                    <button class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase font-inter hover:text-auraMuted transition-colors text-auraBlack" onclick="toggleAccordion('desc')">
-                        <span>Description</span>
-                        <span id="icon-desc" class="text-lg leading-none font-light">+</span>
-                    </button>
-                    <div id="content-desc" class="hidden pb-6 text-sm text-auraMuted font-light leading-relaxed font-inter">
-                        {{ product.description|linebreaks }}
-                    </div>
+            <!-- RIGHT COLUMN: Product Info & Buy Box -->
+            <div class="flex flex-col font-sans">
+                <div class="inline-flex items-center gap-3 mb-3">
+                    <span class="h-px w-5 bg-auraChampagneDark/75" aria-hidden="true"></span>
+                    <a href="{% url 'user_brands:brand_detail' slug=product.brand.slug %}"
+                        class="text-[11px] tracking-[0.26em] text-auraChampagneText font-medium uppercase hover:text-auraBlack transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
+                        {{ product.brand.name }}
+                    </a>
                 </div>
+                <h1
+                    class="text-4xl md:text-5xl font-serif font-medium text-auraBlack tracking-tight leading-[1.08] mb-3">
+                    {{ product.name }}
+                </h1>
+                <span class="text-[13px] text-auraMuted italic font-light tracking-wide mb-7 block">
+                    {{ product.get_fragrance_concentration_display }}
+                </span>
 
-                <!-- Fragrance Notes -->
-                {% if product.top_notes or product.heart_notes or product.base_notes %}
-                <div class="border-b border-auraBorder group">
-                    <button class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase font-inter hover:text-auraMuted transition-colors text-auraBlack" onclick="toggleAccordion('notes')">
-                        <span>Fragrance Notes</span>
-                        <span id="icon-notes" class="text-lg leading-none font-light">+</span>
-                    </button>
-                    <div id="content-notes" class="hidden pb-6 text-sm text-auraMuted font-light leading-relaxed font-inter space-y-5">
-                        {% if product.top_notes %}
-                        <div>
-                            <strong class="block text-[11px] uppercase tracking-[0.2em] text-auraBlack font-medium mb-1">Top Notes</strong>
-                            {{ product.top_notes }}
-                        </div>
-                        {% endif %}
-                        {% if product.heart_notes %}
-                        <div>
-                            <strong class="block text-[11px] uppercase tracking-[0.2em] text-auraBlack font-medium mb-1">Heart Notes</strong>
-                            {{ product.heart_notes }}
-                        </div>
-                        {% endif %}
-                        {% if product.base_notes %}
-                        <div>
-                            <strong class="block text-[11px] uppercase tracking-[0.2em] text-auraBlack font-medium mb-1">Base Notes</strong>
-                            {{ product.base_notes }}
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
+                {% if product.short_description %}
+                <p class="text-sm sm:text-[15px] text-auraMuted font-light leading-[1.75] mb-7 max-w-lg">
+                    {{ product.short_description }}
+                </p>
                 {% endif %}
 
-                <!-- Shipping & Returns -->
-                <div class="border-b border-auraBorder group">
-                    <button class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase font-inter hover:text-auraMuted transition-colors text-auraBlack" onclick="toggleAccordion('shipping')">
-                        <span>Shipping & Returns</span>
-                        <span id="icon-shipping" class="text-lg leading-none font-light">+</span>
-                    </button>
-                    <div id="content-shipping" class="hidden pb-6 text-sm text-auraMuted font-light leading-relaxed font-inter">
-                        Complimentary standard shipping on all orders. Returns must be requested within 30 days of delivery.
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT COLUMN: Product Info -->
-        <div class="flex flex-col font-inter">
-            <span class="text-[11px] tracking-[0.22em] text-auraMuted font-medium uppercase mb-3 block">
-                {{ product.brand.name }}
-            </span>
-            <h1 class="text-4xl md:text-5xl font-playfair font-medium text-auraBlack tracking-tight mb-3">
-                {{ product.name }}
-            </h1>
-            <span class="text-[13px] text-auraMuted italic font-light tracking-wide mb-8 block">
-                {{ product.get_fragrance_concentration_display }}
-            </span>
-            
-            {% if product.short_description %}
-            <p class="text-sm text-auraMuted font-light leading-relaxed mb-8">
-                {{ product.short_description }}
-            </p>
-            {% endif %}
-
-            {% if selected_variant %}
-                <div class="mb-10">
+                {% if selected_variant %}
+                <div class="pb-7 mb-7 border-b border-auraBorder">
                     {% if selected_variant_pricing.offer_percentage > 0 %}
-                    <div class="flex flex-wrap items-center gap-3">
-                        <span class="text-2xl font-light text-auraBlack tracking-wide">₹{{ selected_variant_pricing.paid_amount }}</span>
-                        <span class="text-sm font-light text-auraMuted line-through">₹{{ selected_variant_pricing.unit_price }}</span>
-                        <span class="inline-flex items-center px-3 py-1 border border-auraChampagneDark/30 bg-auraIvory text-[10px] font-semibold uppercase tracking-[0.18em] text-auraChampagneDark">
-                            {{ selected_variant_pricing.offer_percentage|floatformat:"-2" }}% Off
+                    <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
+                        <span class="font-serif text-3xl sm:text-[2.1rem] font-normal text-auraBlack tracking-tight tabular-nums">
+                            &#8377;{{ selected_variant_pricing.paid_amount }}
+                        </span>
+                        <span class="text-[15px] font-light text-auraMuted line-through tabular-nums">
+                            &#8377;{{ selected_variant_pricing.unit_price }}
+                        </span>
+                        {% if selected_variant_pricing.offer_discount > 0 %}
+                        <span class="text-xs font-medium tracking-[0.04em] text-auraSuccess tabular-nums">
+                            Save &#8377;{{ selected_variant_pricing.offer_discount }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-auraChampagne/55 bg-gradient-to-r from-auraCream via-[#FBF7EF] to-auraBone/55 px-4 py-3.5 sm:px-5">
+                        <div class="min-w-0">
+                            <div class="inline-flex items-center gap-2">
+                                <span class="h-px w-4 bg-auraChampagneDark/75" aria-hidden="true"></span>
+                                <span class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">
+                                    {% if selected_variant_offer.source == 'CATEGORY' %}Category Offer{% else %}Special Offer{% endif %}
+                                </span>
+                            </div>
+                            {% if selected_variant_offer and selected_variant_offer.name %}
+                            <p class="mt-1 font-serif text-base font-medium tracking-wide text-auraBlack sm:text-[17px]">
+                                {{ selected_variant_offer.name }}
+                            </p>
+                            {% endif %}
+                        </div>
+                        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-auraChampagne/35 bg-auraBlack px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory shadow-aura-subtle">
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-auraChampagne" aria-hidden="true"></span>
+                            <span>{{ selected_variant_pricing.offer_percentage|floatformat:"-2" }}% Off</span>
                         </span>
                     </div>
                     {% else %}
-                    <div class="text-2xl font-light text-auraBlack tracking-wide">
-                        ₹{{ selected_variant.price }}
+                    <div class="font-serif text-2xl sm:text-[1.75rem] font-normal text-auraBlack tracking-wide tabular-nums">
+                        &#8377;{{ selected_variant.price }}
                     </div>
                     {% endif %}
                 </div>
 
                 {% if is_unavailable %}
-                <span class="self-start inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-500" role="status">
-                    <span class="w-2 h-2 rounded-full bg-gray-500" aria-hidden="true"></span>Unavailable
+                <span
+                    class="self-start inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
+                    role="status">
+                    <span class="w-2 h-2 rounded-full bg-auraMuted" aria-hidden="true"></span>Unavailable
                 </span>
                 {% endif %}
                 {% if not selected_variant.stock %}
-                <div class="text-[11px] text-red-600 font-medium uppercase tracking-[0.2em] mb-4">
-                    Out of Stock
+                <div class="self-start inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-[#FBF2F2] border border-[#E7C9C9] text-[10px] text-[#8C333A] font-semibold uppercase tracking-[0.2em]"
+                    role="status">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#8C333A]" aria-hidden="true"></span>Out of Stock
                 </div>
                 {% endif %}
 
                 <!-- Size Selector -->
                 <div class="mb-8">
-                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack mb-4 block">Size</span>
-                    <div class="flex flex-wrap gap-4">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack mb-4 block">Select
+                        Size</span>
+                    <div class="flex flex-wrap gap-3">
                         {% for v in variants %}
-                        <a href="?variant={{ v.sku }}" 
-                           class="border px-8 py-3 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 {% if v.sku == selected_variant.sku %}bg-auraBlack text-auraIvory border-auraBlack{% else %}bg-transparent text-auraBlack border-auraBorder hover:border-auraBlack{% endif %}">
+                        <a href="?variant={{ v.sku }}"
+                            class="rounded-full border px-7 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if v.sku == selected_variant.sku %}bg-auraBlack text-auraIvory border-auraBlack shadow-aura-subtle{% else %}bg-auraCream/70 text-auraBlack border-auraBorder hover:border-auraBlack hover:bg-auraCream{% endif %}">
                             {{ v.size }}
                         </a>
                         {% endfor %}
@@ -210,313 +261,335 @@
                 </div>
 
                 <!-- Actions -->
-                <div class="flex flex-col gap-4">
+                <div class="flex flex-col gap-3.5">
                     <form method="post" action="{% url 'checkout:buy_now_start' %}" class="w-full">
                         {% csrf_token %}
                         <input type="hidden" name="variant_id" value="{{ selected_variant.id }}">
                         <input type="hidden" name="product_slug" value="{{ product.slug }}">
-                        <button
-                            type="submit"
-                            id="buy-now-btn"
-                            class="w-full bg-auraBlack text-auraIvory uppercase tracking-[0.24em] text-xs font-semibold transition-all duration-300 {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-black hover:shadow-aura-button active:scale-[0.99]{% endif %}"
-                            style="padding-top: 1.35rem; padding-bottom: 1.35rem;"
-                            {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}
-                        >
+                        <button type="submit" id="buy-now-btn"
+                            class="w-full rounded-full py-4 bg-auraBlack text-auraIvory uppercase tracking-[0.24em] text-xs font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button active:scale-[0.99]{% endif %}"
+                            {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
                             Buy Now
                         </button>
                     </form>
-                    <button
-                        type="button"
-                        id="add-to-bag-btn"
-                        data-variant-id="{{ selected_variant.id }}"
+                    <button type="button" id="add-to-bag-btn" data-variant-id="{{ selected_variant.id }}"
                         data-add-url="{% url 'cart:add_to_cart' %}"
-                        class="w-full bg-transparent text-auraBlack border border-auraBlack uppercase tracking-[0.22em] text-[11px] font-semibold py-4.5 transition-all duration-300 active:scale-[0.99] {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraBlack hover:text-auraIvory{% endif %}" style="padding-top: 1.125rem; padding-bottom: 1.125rem;" {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
-                        <span id="add-to-bag-label">{% if not is_unavailable and not selected_variant.stock %}Unavailable{% else %}Add to Bag{% endif %}</span>
+                        class="w-full rounded-full py-4 bg-transparent text-auraBlack border border-auraBlack uppercase tracking-[0.22em] text-[11px] font-semibold transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraBlack hover:text-auraIvory{% endif %}"
+                        {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
+                        <span id="add-to-bag-label">
+                            {% if not is_unavailable and not selected_variant.stock %}
+                            Unavailable
+                            {% else %}
+                            Add to Bag
+                            {% endif %}
+                        </span>
                     </button>
-                    <button
-                        type="button"
-                        id="add-to-wishlist-btn"
-                        data-variant-id="{{ selected_variant.id }}"
-                        data-product-name="{{ product.name }}"
-                        data-add-url="{% url 'wishlist:add_to_wishlist' %}"
+                    <button type="button" id="add-to-wishlist-btn" data-variant-id="{{ selected_variant.id }}"
+                        data-product-name="{{ product.name }}" data-add-url="{% url 'wishlist:add_to_wishlist' %}"
                         data-remove-url="{% url 'wishlist:remove_from_wishlist' %}"
                         data-wishlisted="{% if is_wishlisted %}true{% else %}false{% endif %}"
                         aria-label="{% if is_wishlisted %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}"
                         aria-pressed="{% if is_wishlisted %}true{% else %}false{% endif %}"
-                        class="w-full bg-transparent text-auraMuted border border-auraBorder uppercase tracking-[0.22em] text-[11px] font-semibold py-4.5 transition-all duration-300 active:scale-[0.99] {% if is_unavailable %}opacity-50 cursor-not-allowed{% else %}hover:border-auraBlack hover:text-auraBlack{% endif %}" style="padding-top: 1.125rem; padding-bottom: 1.125rem;" {% if is_unavailable %}disabled{% endif %}>
-                        <span id="add-to-wishlist-label">{% if is_wishlisted %}In Wishlist{% else %}Add to Wishlist{% endif %}</span>
+                        class="w-full rounded-full py-4 bg-auraCream/70 text-auraBlack border border-auraBorder uppercase tracking-[0.22em] text-[11px] font-semibold inline-flex items-center justify-center gap-2.5 transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable %}opacity-50 cursor-not-allowed{% else %}hover:border-auraBlack hover:bg-auraCream{% endif %}"
+                        {% if is_unavailable %}disabled{% endif %}>
+                        <svg class="pdp-wishlist-heart w-4 h-4 transition-colors duration-300" fill="none"
+                            stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                        </svg>
+                        <span id="add-to-wishlist-label">
+                            {% if is_wishlisted %}
+                            In Wishlist
+                            {% else %}
+                            Add to Wishlist
+                            {% endif %}
+                        </span>
                     </button>
                 </div>
-            {% else %}
-                <span class="self-start inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-500" role="status">
-                    <span class="w-2 h-2 rounded-full bg-gray-500" aria-hidden="true"></span>Unavailable
+                {% else %}
+                <span
+                    class="self-start inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
+                    role="status">
+                    <span class="w-2 h-2 rounded-full bg-auraMuted" aria-hidden="true"></span>Unavailable
                 </span>
-            {% endif %}
+                {% endif %}
+            </div>
         </div>
-    </div>
 
-    <!-- Related Products -->
-    {% if related_products %}
-    <div class="mt-32 pt-20 border-t border-auraBorder">
-        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-auraBlack tracking-tight mb-14 text-center">
-            You May Also Like
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14">
-            {% for rp in related_products %}
-            {% include "user_panel/includes/product_card.html" with product=rp %}
-            {% endfor %}
+        <!-- Related Products -->
+        {% if related_products %}
+        <div class="mt-20 sm:mt-28 pt-16 sm:pt-20 border-t border-auraBorder">
+            <div class="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+                <div class="text-center mb-12 sm:mb-14">
+                    <div class="inline-flex items-center justify-center gap-3 mb-3">
+                        <span class="h-px w-6 bg-auraChampagneDark/75" aria-hidden="true"></span>
+                        <span
+                            class="text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-medium text-auraChampagneText">
+                            Complete the Ritual
+                        </span>
+                        <span class="h-px w-6 bg-auraChampagneDark/75" aria-hidden="true"></span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-auraBlack tracking-tight">
+                        You May Also Like
+                    </h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-6 lg:gap-x-8 gap-y-10 sm:gap-y-14">
+                    {% for rp in related_products %}
+                    {% include "user_panel/includes/product_card.html" with product=rp %}
+                    {% endfor %}
+                </div>
+            </div>
         </div>
+        {% endif %}
     </div>
-    {% endif %}
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
+    function selectGalleryImage(button, url, altText) {
+        var mainImage = document.getElementById('main-product-image');
+        if (mainImage) {
+            mainImage.src = url;
+            if (altText) mainImage.alt = altText;
+        }
+        document.querySelectorAll('[data-gallery-thumb]').forEach(function (thumb) {
+            thumb.classList.remove('border-auraBlack', 'ring-1', 'ring-auraBlack');
+            thumb.classList.add('border-auraBorder/60');
+        });
+        if (button) {
+            button.classList.remove('border-auraBorder/60');
+            button.classList.add('border-auraBlack', 'ring-1', 'ring-auraBlack');
+        }
+    }
+
     function toggleAccordion(id) {
-        const content = document.getElementById('content-' + id);
-        const icon = document.getElementById('icon-' + id);
-        if (content.classList.contains('hidden')) {
-            content.classList.remove('hidden');
-            icon.textContent = '−';
+        var content = document.getElementById('content-' + id);
+        var icon = document.getElementById('icon-' + id);
+        var button = document.getElementById('btn-' + id);
+        if (!content) return;
+        var isClosed = content.classList.contains('grid-rows-[0fr]');
+        if (isClosed) {
+            content.classList.remove('grid-rows-[0fr]');
+            content.classList.add('grid-rows-[1fr]');
+            if (icon) icon.textContent = '−';
+            if (button) button.setAttribute('aria-expanded', 'true');
         } else {
-            content.classList.add('hidden');
-            icon.textContent = '+';
+            content.classList.remove('grid-rows-[1fr]');
+            content.classList.add('grid-rows-[0fr]');
+            if (icon) icon.textContent = '+';
+            if (button) button.setAttribute('aria-expanded', 'false');
         }
     }
 </script>
 <script>
-(function () {
-    'use strict';
+    (function () {
+        'use strict';
 
-    var btn = document.getElementById('add-to-bag-btn');
-    if (!btn) return;
+        var btn = document.getElementById('add-to-bag-btn');
+        if (!btn) return;
 
-    function getCookie(name) {
-        var cookies = document.cookie ? document.cookie.split(';') : [];
-        for (var i = 0; i < cookies.length; i++) {
-            var c = cookies[i].trim();
-            if (c.indexOf(name + '=') === 0) return decodeURIComponent(c.substring(name.length + 1));
+        function getCookie(name) {
+            var cookies = document.cookie ? document.cookie.split(';') : [];
+            for (var i = 0; i < cookies.length; i++) {
+                var c = cookies[i].trim();
+                if (c.indexOf(name + '=') === 0) return decodeURIComponent(c.substring(name.length + 1));
+            }
+            return null;
         }
-        return null;
-    }
-    var CSRF = getCookie('csrftoken');
+        var CSRF = getCookie('csrftoken');
 
-    function showToast(msg, type) {
-        type = type || 'success';
-        var container = document.getElementById('pdp-toast-container');
-        if (!container) return;
-        var el = document.createElement('div');
-        el.className = 'pdp-toast ' + (type === 'error' ? 'pdp-toast--error' : 'pdp-toast--success');
-        var icon = type === 'error'
-            ? '<svg class="pdp-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/></svg>'
-            : '<svg class="pdp-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>';
-        el.innerHTML = icon + '<span class="pdp-toast__text"></span>';
-        el.querySelector('.pdp-toast__text').textContent = msg;
-        container.appendChild(el);
-        setTimeout(function () {
-            el.classList.add('pdp-toast--dismissing');
-            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
-        }, 4000);
-    }
-
-    // Update every header badge from the server-returned total.
-    // Only called on success — a failed request never touches the badge.
-    function updateBagBadge(total) {
-        document.querySelectorAll('[data-bag-count]').forEach(function (badge) {
-            badge.textContent = total;
-            badge.hidden = Number(total) <= 0;
-        });
-    }
-
-    btn.addEventListener('click', function () {
-        if (btn.disabled || btn.dataset.busy === '1') return;
-        btn.dataset.busy = '1';
-        btn.disabled = true;
-        var label = document.getElementById('add-to-bag-label');
-        var original = label ? label.textContent : '';
-        if (label) label.textContent = 'Adding…';
-
-        function restore() {
-            btn.dataset.busy = '0';
-            btn.disabled = false;
-            if (label) label.textContent = original;
+        function showToast(msg, type) {
+            if (window.AURA && typeof window.AURA.toast === 'function') {
+                window.AURA.toast(msg, type || 'success');
+            }
         }
 
-        fetch(btn.dataset.addUrl, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRFToken': CSRF || '',
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams({ variant_id: btn.dataset.variantId, quantity: '1' })
-        })
-        .then(function (r) {
-            // Read as text first: an unauthenticated request follows the
-            // login redirect and returns HTML, not JSON.
-            return r.text().then(function (text) {
-                var data = null;
-                try { data = JSON.parse(text); } catch (e) { data = null; }
-                return { redirected: r.redirected, url: r.url, data: data };
+        // Update every header badge from the server-returned total.
+        // Only called on success — a failed request never touches the badge.
+        function updateBagBadge(total) {
+            document.querySelectorAll('[data-bag-count]').forEach(function (badge) {
+                badge.textContent = total;
+                badge.hidden = Number(total) <= 0;
             });
-        })
-        .then(function (res) {
-            if (res.data && res.data.success) {
-                if (res.data.total_quantity !== undefined && res.data.total_quantity !== null) {
-                    updateBagBadge(res.data.total_quantity);
-                }
-                showToast(res.data.message || 'Item added to your bag.', 'success');
-            } else if (res.redirected) {
-                // Session expired or not logged in — follow through to login,
-                // preserving Django's ?next= parameter.
-                window.location.href = res.url;
-                return;
-            } else if (res.data) {
-                showToast(res.data.message || 'Could not add to bag.', 'error');
+        }
+
+        btn.addEventListener('click', function () {
+            if (btn.disabled || btn.dataset.busy === '1') return;
+            btn.dataset.busy = '1';
+            btn.disabled = true;
+            var label = document.getElementById('add-to-bag-label');
+            var original = label ? label.textContent : '';
+            if (label) label.textContent = 'Adding…';
+
+            function restore() {
+                btn.dataset.busy = '0';
+                btn.disabled = false;
+                if (label) label.textContent = original;
+            }
+
+            fetch(btn.dataset.addUrl, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': CSRF || '',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({ variant_id: btn.dataset.variantId, quantity: '1' })
+            })
+                .then(function (r) {
+                    // Read as text first: an unauthenticated request follows the
+                    // login redirect and returns HTML, not JSON.
+                    return r.text().then(function (text) {
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (e) { data = null; }
+                        return { redirected: r.redirected, url: r.url, data: data };
+                    });
+                })
+                .then(function (res) {
+                    if (res.data && res.data.success) {
+                        if (res.data.total_quantity !== undefined && res.data.total_quantity !== null) {
+                            updateBagBadge(res.data.total_quantity);
+                        }
+                        showToast(res.data.message || 'Item added to your bag.', 'success');
+                    } else if (res.redirected) {
+                        // Session expired or not logged in — follow through to login,
+                        // preserving Django's ?next= parameter.
+                        window.location.href = res.url;
+                        return;
+                    } else if (res.data) {
+                        showToast(res.data.message || 'Could not add to bag.', 'error');
+                    } else {
+                        showToast('Something went wrong. Please try again.', 'error');
+                    }
+                    restore();
+                })
+                .catch(function () {
+                    showToast('Something went wrong. Please try again.', 'error');
+                    restore();
+                });
+        });
+    })();
+</script>
+<script>
+    (function () {
+        'use strict';
+
+        var btn = document.getElementById('add-to-wishlist-btn');
+        if (!btn) return;
+
+        var label = document.getElementById('add-to-wishlist-label');
+        var csrfField = document.querySelector('#pdp-wishlist-csrf-form input[name="csrfmiddlewaretoken"]');
+
+        function getCookie(name) {
+            var cookies = document.cookie ? document.cookie.split(';') : [];
+            for (var i = 0; i < cookies.length; i++) {
+                var c = cookies[i].trim();
+                if (c.indexOf(name + '=') === 0) return decodeURIComponent(c.substring(name.length + 1));
+            }
+            return null;
+        }
+
+        var CSRF = csrfField ? csrfField.value : getCookie('csrftoken');
+
+        function showToast(msg, type) {
+            if (window.AURA && typeof window.AURA.toast === 'function') {
+                window.AURA.toast(msg, type || 'success');
+            }
+        }
+
+        function updateWishlistBadge(count) {
+            var value = Number(count);
+            if (!isFinite(value)) return;
+
+            document.querySelectorAll('[data-wishlist-count]').forEach(function (badge) {
+                badge.textContent = value;
+                badge.hidden = value <= 0;
+            });
+        }
+
+        function setWishlistState(wishlisted) {
+            var active = wishlisted === true;
+            var productName = btn.dataset.productName || 'this product';
+            btn.dataset.wishlisted = active ? 'true' : 'false';
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.setAttribute('aria-label', active
+                ? 'Remove ' + productName + ' from wishlist'
+                : 'Add ' + productName + ' to wishlist');
+            if (label) label.textContent = active ? 'In Wishlist' : 'Add to Wishlist';
+        }
+
+        function setBusy(busy) {
+            btn.dataset.busy = busy ? '1' : '0';
+            btn.disabled = busy;
+            if (busy) {
+                btn.setAttribute('aria-busy', 'true');
             } else {
-                showToast('Something went wrong. Please try again.', 'error');
+                btn.removeAttribute('aria-busy');
             }
-            restore();
-        })
-        .catch(function () {
-            showToast('Something went wrong. Please try again.', 'error');
-            restore();
-        });
-    });
-})();
-</script>
-<script>
-(function () {
-    'use strict';
-
-    var btn = document.getElementById('add-to-wishlist-btn');
-    if (!btn) return;
-
-    var label = document.getElementById('add-to-wishlist-label');
-    var csrfField = document.querySelector('#pdp-wishlist-csrf-form input[name="csrfmiddlewaretoken"]');
-
-    function getCookie(name) {
-        var cookies = document.cookie ? document.cookie.split(';') : [];
-        for (var i = 0; i < cookies.length; i++) {
-            var c = cookies[i].trim();
-            if (c.indexOf(name + '=') === 0) return decodeURIComponent(c.substring(name.length + 1));
         }
-        return null;
-    }
 
-    var CSRF = csrfField ? csrfField.value : getCookie('csrftoken');
-
-    function showToast(msg, type) {
-        type = type || 'success';
-        var container = document.getElementById('pdp-toast-container');
-        if (!container) return;
-        var el = document.createElement('div');
-        el.className = 'pdp-toast ' + (type === 'error' ? 'pdp-toast--error' : 'pdp-toast--success');
-        var icon = type === 'error'
-            ? '<svg class="pdp-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/></svg>'
-            : '<svg class="pdp-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>';
-        el.innerHTML = icon + '<span class="pdp-toast__text"></span>';
-        el.querySelector('.pdp-toast__text').textContent = msg;
-        container.appendChild(el);
-        setTimeout(function () {
-            el.classList.add('pdp-toast--dismissing');
-            setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
-        }, 4000);
-    }
-
-    function updateWishlistBadge(count) {
-        var value = Number(count);
-        if (!isFinite(value)) return;
-
-        document.querySelectorAll('[data-wishlist-count]').forEach(function (badge) {
-            badge.textContent = value;
-            badge.hidden = value <= 0;
-        });
-    }
-
-    function setWishlistState(wishlisted) {
-        var active = wishlisted === true;
-        var productName = btn.dataset.productName || 'this product';
-        btn.dataset.wishlisted = active ? 'true' : 'false';
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        btn.setAttribute('aria-label', active
-            ? 'Remove ' + productName + ' from wishlist'
-            : 'Add ' + productName + ' to wishlist');
-        if (label) label.textContent = active ? 'In Wishlist' : 'Add to Wishlist';
-    }
-
-    function setBusy(busy) {
-        btn.dataset.busy = busy ? '1' : '0';
-        btn.disabled = busy;
-        if (busy) {
-            btn.setAttribute('aria-busy', 'true');
-        } else {
-            btn.removeAttribute('aria-busy');
+        function restore(wishlisted) {
+            setWishlistState(wishlisted);
+            setBusy(false);
         }
-    }
 
-    function restore(wishlisted) {
-        setWishlistState(wishlisted);
-        setBusy(false);
-    }
+        btn.addEventListener('click', function () {
+            if (btn.disabled || btn.dataset.busy === '1') return;
 
-    btn.addEventListener('click', function () {
-        if (btn.disabled || btn.dataset.busy === '1') return;
+            var variantId = btn.dataset.variantId;
+            var currentlyWishlisted = btn.dataset.wishlisted === 'true';
+            var endpoint = currentlyWishlisted ? btn.dataset.removeUrl : btn.dataset.addUrl;
+            if (!variantId || !endpoint) return;
 
-        var variantId = btn.dataset.variantId;
-        var currentlyWishlisted = btn.dataset.wishlisted === 'true';
-        var endpoint = currentlyWishlisted ? btn.dataset.removeUrl : btn.dataset.addUrl;
-        if (!variantId || !endpoint) return;
+            setBusy(true);
+            if (label) label.textContent = currentlyWishlisted ? 'Removing...' : 'Adding...';
 
-        setBusy(true);
-        if (label) label.textContent = currentlyWishlisted ? 'Removing...' : 'Adding...';
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': CSRF || '',
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams({ variant_id: String(variantId) })
+            })
+                .then(function (response) {
+                    return response.text().then(function (text) {
+                        var data = null;
+                        try { data = JSON.parse(text); } catch (error) { data = null; }
+                        return { redirected: response.redirected, url: response.url, data: data };
+                    });
+                })
+                .then(function (result) {
+                    if (result.redirected) {
+                        window.location.href = result.url;
+                        return;
+                    }
 
-        fetch(endpoint, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRFToken': CSRF || '',
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams({ variant_id: String(variantId) })
-        })
-        .then(function (response) {
-            return response.text().then(function (text) {
-                var data = null;
-                try { data = JSON.parse(text); } catch (error) { data = null; }
-                return { redirected: response.redirected, url: response.url, data: data };
-            });
-        })
-        .then(function (result) {
-            if (result.redirected) {
-                window.location.href = result.url;
-                return;
-            }
+                    if (result.data && result.data.success === true) {
+                        var wishlisted = result.data.wishlisted === true;
+                        setWishlistState(wishlisted);
+                        setBusy(false);
+                        updateWishlistBadge(result.data.wishlist_count);
+                        showToast(
+                            result.data.message || (wishlisted ? 'Added to your wishlist.' : 'Removed from your wishlist.'),
+                            'success'
+                        );
+                        return;
+                    }
 
-            if (result.data && result.data.success === true) {
-                var wishlisted = result.data.wishlisted === true;
-                setWishlistState(wishlisted);
-                setBusy(false);
-                updateWishlistBadge(result.data.wishlist_count);
-                showToast(
-                    result.data.message || (wishlisted ? 'Added to your wishlist.' : 'Removed from your wishlist.'),
-                    'success'
-                );
-                return;
-            }
-
-            showToast(
-                (result.data && result.data.message) || 'Something went wrong. Please try again.',
-                'error'
-            );
-            restore(currentlyWishlisted);
-        })
-        .catch(function () {
-            showToast('Something went wrong. Please try again.', 'error');
-            restore(currentlyWishlisted);
+                    showToast(
+                        (result.data && result.data.message) || 'Something went wrong. Please try again.',
+                        'error'
+                    );
+                    restore(currentlyWishlisted);
+                })
+                .catch(function () {
+                    showToast('Something went wrong. Please try again.', 'error');
+                    restore(currentlyWishlisted);
+                });
         });
-    });
-})();
+    })();
 </script>
 {% endblock %}

@@ -109,7 +109,11 @@ class CategoryCreateView(View):
         )
 
         # Attach success message for next page render (displayed as toast)
-        messages.success(request, f"Category '{name}' created successfully!")
+        messages.success(
+            request,
+            f"Category '{name}' created successfully!",
+            extra_tags="admin",
+        )
 
         return JsonResponse(
             {"success": True, "message": f"Category '{name}' created successfully!"},
@@ -169,7 +173,11 @@ class CategoryUpdateView(View):
         category.save()
 
         # Attach success message for next page render
-        messages.success(request, f"Category '{name}' updated successfully!")
+        messages.success(
+            request,
+            f"Category '{name}' updated successfully!",
+            extra_tags="admin",
+        )
 
         return JsonResponse(
             {"success": True, "message": f"Category '{name}' updated successfully!"},
@@ -204,6 +212,7 @@ class CategoryDeleteView(View):
         messages.success(
             request,
             f"Category '{category_name}' deleted successfully!",
+            extra_tags="admin",
         )
 
         return JsonResponse(

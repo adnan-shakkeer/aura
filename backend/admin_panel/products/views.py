@@ -704,6 +704,7 @@ class ProductCreateView(View):
                 f"Product '{product.name}' "
                 "created successfully!"
             ),
+            extra_tags="admin",
         )
 
         return JsonResponse(
@@ -1016,6 +1017,7 @@ class ProductUpdateView(View):
                 f"Product '{product.name}' "
                 "updated successfully!"
             ),
+            extra_tags="admin",
         )
 
         return JsonResponse(
@@ -1075,6 +1077,7 @@ class ProductDeleteView(View):
                 f"Product '{product.name}' "
                 "deleted successfully!"
             ),
+            extra_tags="admin",
         )
 
         return JsonResponse(

@@ -4,11 +4,14 @@
 
 {% block breadcrumb_active %}My Profile{% endblock %}
 
+{% block page_eyebrow %}Personal Details & Security{% endblock %}
+
 {% block page_title %}My Profile{% endblock %}
 
 {% block page_description %}View and manage your personal information.{% endblock %}
 
 {% block extra_css %}
+{{ block.super }}
 <style>
     /* =========================================================
        CHANGE EMAIL MODAL — AURA Custom Styles
@@ -104,17 +107,17 @@
     <!-- ========================================================= -->
     <!-- 1. PROFILE SUMMARY CARD -->
     <!-- ========================================================= -->
-    <div class="bg-white border border-auraBorder rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-subtle">
+    <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-card">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 lg:gap-8">
             <!-- Left: Avatar + Details Group -->
             <div class="flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-6 sm:gap-8 text-center sm:text-left">
                 <!-- Avatar -->
                 <div class="flex-shrink-0">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-auraBorder bg-[#F4F1EC] flex items-center justify-center shadow-inner">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-auraChampagne/60 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] flex items-center justify-center shadow-aura-subtle">
                         {% if profile.profile_image %}
                             <img src="{{ profile.profile_image.url }}" alt="{{ profile.full_name }}" class="w-full h-full object-cover">
                         {% else %}
-                            <span class="font-serif text-3xl sm:text-4xl text-auraMuted/80 select-none">{{ profile.full_name|first|upper }}</span>
+                            <span class="font-serif text-3xl sm:text-4xl text-auraChampagneText select-none">{{ profile.full_name|first|upper }}</span>
                         {% endif %}
                     </div>
                 </div>
@@ -129,7 +132,7 @@
                                 {% if profile.mobile_number %}+91 {{ profile.mobile_number }}{% else %}Not added{% endif %}
                             </span>
                         </div>
-                        <div class="hidden sm:block text-auraBorder select-none">•</div>
+                        <div class="hidden sm:block text-auraChampagneDark select-none">•</div>
                         <div>
                             <span class="text-auraMuted font-normal">MEMBER SINCE:</span>
                             <span class="text-auraBlack font-semibold ml-1.5">{{ user.date_joined|date:"F Y" }}</span>
@@ -139,7 +142,7 @@
             </div>
             <!-- Right: Edit Profile -->
             <div class="flex items-center justify-center sm:justify-start md:justify-end flex-shrink-0">
-                <a href="{% url 'edit_profile' %}" class="inline-flex items-center justify-center border border-auraBlack px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraBlack hover:bg-auraBlack hover:text-white transition-all duration-200 whitespace-nowrap">Edit Profile</a>
+                <a href="{% url 'edit_profile' %}" class="inline-flex items-center justify-center rounded-full border border-auraBlack px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-all duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">Edit Profile</a>
             </div>
         </div>
     </div>
@@ -152,25 +155,25 @@
         <h2 class="font-serif text-xl sm:text-2xl text-auraBlack font-normal mb-6 tracking-tight">Personal Information</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             <!-- Card 1: Full Name -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
-                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-3">Full Name</span>
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-3">Full Name</span>
                 <p class="font-serif text-lg sm:text-xl text-auraBlack font-normal leading-snug">{{ profile.full_name }}</p>
             </div>
             <!-- Card 2: Email Address -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
-                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-3">Email Address</span>
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-3">Email Address</span>
                 <p class="font-serif text-lg sm:text-xl text-auraBlack font-normal leading-snug break-all">{{ user.email }}</p>
             </div>
             <!-- Card 3: Mobile Number -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
-                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-3">Mobile Number</span>
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-3">Mobile Number</span>
                 <p class="font-serif text-lg sm:text-xl text-auraBlack font-normal leading-snug">
                     {% if profile.mobile_number %}+91 {{ profile.mobile_number }}{% else %}Not added{% endif %}
                 </p>
             </div>
             <!-- Card 4: Member Since -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
-                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-3">Member Since</span>
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-7 shadow-aura-subtle flex flex-col justify-between transition-shadow duration-200 hover:shadow-aura-card">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-3">Member Since</span>
                 <p class="font-serif text-lg sm:text-xl text-auraBlack font-normal leading-snug">{{ user.date_joined|date:"F Y" }}</p>
             </div>
         </div>
@@ -185,9 +188,9 @@
         <div class="space-y-4 sm:space-y-6">
 
             <!-- Card 1: Password -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-8 shadow-aura-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-shadow duration-200 hover:shadow-aura-card">
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 shadow-aura-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-shadow duration-200 hover:shadow-aura-card">
                 <div>
-                    <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2">Password</span>
+                    <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-2">Password</span>
                     <p class="text-xl sm:text-2xl tracking-[0.3em] text-auraBlack font-semibold mb-2 select-none">••••••••••••</p>
                     <p class="text-xs text-auraMuted font-light leading-relaxed">Keep your account secure by updating your password regularly.</p>
                 </div>
@@ -197,7 +200,7 @@
                         id="change-password-btn"
                         aria-haspopup="dialog"
                         aria-controls="change-password-modal"
-                        class="inline-flex items-center justify-center border border-auraBlack px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraBlack hover:bg-auraBlack hover:text-white transition-all duration-200 whitespace-nowrap self-start sm:self-center"
+                        class="inline-flex items-center justify-center rounded-full border border-auraBlack px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-all duration-200 whitespace-nowrap self-start sm:self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream"
                     >
                         Change Password
                     </button>
@@ -205,9 +208,9 @@
             </div>
 
             <!-- Card 2: Email Address -->
-            <div class="bg-white border border-auraBorder rounded-xl p-6 sm:p-8 shadow-aura-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-shadow duration-200 hover:shadow-aura-card">
+            <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 shadow-aura-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition-shadow duration-200 hover:shadow-aura-card">
                 <div>
-                    <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2">Email Address</span>
+                    <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-2">Email Address</span>
                     <p class="text-base sm:text-lg text-auraBlack font-medium mb-2 break-all">{{ user.email }}</p>
                     <p class="text-xs text-auraMuted font-light leading-relaxed">Update your email address securely using email verification.</p>
                 </div>
@@ -217,7 +220,7 @@
                         id="change-email-btn"
                         aria-haspopup="dialog"
                         aria-controls="change-email-modal"
-                        class="inline-flex items-center justify-center border border-auraBlack px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraBlack hover:bg-auraBlack hover:text-white transition-all duration-200 whitespace-nowrap self-start sm:self-center"
+                        class="inline-flex items-center justify-center rounded-full border border-auraBlack px-6 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-all duration-200 whitespace-nowrap self-start sm:self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream"
                     >
                         Change Email Address
                     </button>
@@ -239,18 +242,18 @@
         class="modal-hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 sm:px-6"
     >
         <!-- Backdrop -->
-        <div id="change-email-backdrop" class="absolute inset-0 bg-auraBlack/30 backdrop-blur-[2px]" aria-hidden="true"></div>
+        <div id="change-email-backdrop" class="absolute inset-0 bg-auraBlack/35 backdrop-blur-[2px]" aria-hidden="true"></div>
         <form id="ce-csrf-form" style="display:none;">{% csrf_token %}</form>
 
         <!-- Modal Panel -->
-        <div id="change-email-panel" class="relative w-full max-w-md bg-white border border-auraBorder rounded-2xl shadow-aura-card overflow-hidden">
+        <div id="change-email-panel" class="relative w-full max-w-md bg-auraCream border border-auraBorder rounded-2xl shadow-aura-card overflow-hidden">
 
             <!-- Close Button -->
             <button
                 type="button"
                 id="change-email-close-btn"
                 aria-label="Close modal"
-                class="absolute top-5 right-5 p-1.5 text-auraMuted hover:text-auraBlack transition-colors duration-200 focus:outline-none focus:ring-1 focus:ring-auraBorder rounded"
+                class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack hover:bg-auraBone transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack rounded-full"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/>
@@ -282,7 +285,7 @@
                     <!-- New Email Input -->
                     <div class="mb-5">
                         <label for="change-email-new-input" class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2.5">
-                            New Email Address <span class="text-[#A05A44]">*</span>
+                            New Email Address <span class="text-[#8C333A]">*</span>
                         </label>
                         <input
                             type="email"
@@ -291,7 +294,7 @@
                             placeholder="Enter your new email address"
                             autocomplete="email"
                             required
-                            class="w-full border border-auraBorder bg-white px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
+                            class="w-full border border-auraBorder bg-auraIvory/80 px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
                         >
                     </div>
 
@@ -299,8 +302,8 @@
 
                     <!-- Step 1 Actions -->
                     <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 sm:gap-4">
-                        <button type="button" id="change-email-cancel-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200">Cancel</button>
-                        <button type="button" id="change-email-continue-btn" class="inline-flex items-center justify-center bg-auraBlack text-white px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-black/80 active:scale-[0.99] transition-all duration-200">Continue</button>
+                        <button type="button" id="change-email-cancel-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">Cancel</button>
+                        <button type="button" id="change-email-continue-btn" class="inline-flex items-center justify-center rounded-full bg-auraBlack text-auraIvory px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-auraDark shadow-aura-subtle active:scale-[0.99] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">Continue</button>
                     </div>
 
                 </div>
@@ -358,13 +361,13 @@
                     <div class="text-center text-xs text-auraMuted mb-8">
                         <span>Didn't receive the code?</span>
                         <span id="ce-resend-timer-text" class="ml-1 text-auraBlack font-semibold">Resend in 02:00</span>
-                        <button type="button" id="ce-resend-btn" class="hidden ml-1 text-auraBlack font-semibold underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-colors duration-200">Resend OTP</button>
+                        <button type="button" id="ce-resend-btn" class="hidden ml-1 text-auraBlack font-semibold underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-colors duration-200 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">Resend OTP</button>
                     </div>
 
                     <!-- Step 2 Actions -->
                     <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 sm:gap-4">
-                        <button type="button" id="change-email-back-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200">Back</button>
-                        <button type="button" id="ce-verify-btn" class="inline-flex items-center justify-center bg-auraBlack text-white px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-black/80 active:scale-[0.99] transition-all duration-200">Verify &amp; Change</button>
+                        <button type="button" id="change-email-back-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">Back</button>
+                        <button type="button" id="ce-verify-btn" class="inline-flex items-center justify-center rounded-full bg-auraBlack text-auraIvory px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-auraDark shadow-aura-subtle active:scale-[0.99] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">Verify &amp; Change</button>
                     </div>
 
                 </div>
@@ -387,18 +390,18 @@
         class="modal-hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 sm:px-6"
     >
         <!-- Backdrop -->
-        <div id="change-password-backdrop" class="absolute inset-0 bg-auraBlack/30 backdrop-blur-[2px]" aria-hidden="true"></div>
+        <div id="change-password-backdrop" class="absolute inset-0 bg-auraBlack/35 backdrop-blur-[2px]" aria-hidden="true"></div>
         <form id="cp-csrf-form" style="display:none;">{% csrf_token %}</form>
 
         <!-- Modal Panel -->
-        <div id="change-password-panel" class="relative w-full max-w-md bg-white border border-auraBorder rounded-2xl shadow-aura-card overflow-hidden">
+        <div id="change-password-panel" class="relative w-full max-w-md bg-auraCream border border-auraBorder rounded-2xl shadow-aura-card overflow-hidden">
 
             <!-- Close Button -->
             <button
                 type="button"
                 id="change-password-close-btn"
                 aria-label="Close modal"
-                class="absolute top-5 right-5 p-1.5 text-auraMuted hover:text-auraBlack transition-colors duration-200 focus:outline-none focus:ring-1 focus:ring-auraBorder rounded"
+                class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack hover:bg-auraBone transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack rounded-full"
             >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/>
@@ -420,7 +423,7 @@
                 <!-- Current Password -->
                 <div class="mb-5">
                     <label for="cp-current-password" class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2.5">
-                        Current Password <span class="text-[#A05A44]">*</span>
+                        Current Password <span class="text-[#8C333A]">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -430,7 +433,7 @@
                             placeholder="Enter your current password"
                             autocomplete="current-password"
                             required
-                            class="w-full border border-auraBorder bg-white pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
+                            class="w-full border border-auraBorder bg-auraIvory/80 pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
                         >
                         <button type="button" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-auraMuted hover:text-auraBlack focus:outline-none transition-colors duration-200 password-toggle">
                             <!-- Eye Icon -->
@@ -448,7 +451,7 @@
                 <!-- New Password -->
                 <div class="mb-5">
                     <label for="cp-new-password" class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2.5">
-                        New Password <span class="text-[#A05A44]">*</span>
+                        New Password <span class="text-[#8C333A]">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -458,9 +461,9 @@
                             placeholder="Enter your new password"
                             autocomplete="new-password"
                             required
-                            class="w-full border border-auraBorder bg-white pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
+                            class="w-full border border-auraBorder bg-auraIvory/80 pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
                         >
-                        <button type="button" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-auraMuted hover:text-auraBlack focus:outline-none transition-colors duration-200 password-toggle">
+                        <button type="button" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-auraMuted hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack rounded-r-lg transition-colors duration-200 password-toggle">
                             <!-- Eye Icon -->
                             <svg class="w-4 h-4 hidden eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5s8.577 3.01 9.964 7.183a1.01 1.01 0 0 1 0 .639C20.577 16.49 16.64 19.5 12 19.5S3.423 16.49 2.036 12.322ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -476,7 +479,7 @@
                 <!-- Confirm New Password -->
                 <div class="mb-6">
                     <label for="cp-confirm-password" class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2.5">
-                        Confirm New Password <span class="text-[#A05A44]">*</span>
+                        Confirm New Password <span class="text-[#8C333A]">*</span>
                     </label>
                     <div class="relative">
                         <input
@@ -486,9 +489,9 @@
                             placeholder="Re-enter your new password"
                             autocomplete="new-password"
                             required
-                            class="w-full border border-auraBorder bg-white pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
+                            class="w-full border border-auraBorder bg-auraIvory/80 pl-4 pr-11 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-200"
                         >
-                        <button type="button" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-auraMuted hover:text-auraBlack focus:outline-none transition-colors duration-200 password-toggle">
+                        <button type="button" aria-label="Show password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-auraMuted hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack rounded-r-lg transition-colors duration-200 password-toggle">
                             <!-- Eye Icon -->
                             <svg class="w-4 h-4 hidden eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5s8.577 3.01 9.964 7.183a1.01 1.01 0 0 1 0 .639C20.577 16.49 16.64 19.5 12 19.5S3.423 16.49 2.036 12.322ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -505,8 +508,8 @@
 
                 <!-- Actions -->
                 <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 sm:gap-4">
-                    <button type="button" id="cp-cancel-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200">Cancel</button>
-                    <button type="button" id="cp-submit-btn" class="inline-flex items-center justify-center bg-auraBlack text-white px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-black/80 active:scale-[0.99] transition-all duration-200">Update Password</button>
+                    <button type="button" id="cp-cancel-btn" class="inline-flex items-center justify-center px-5 py-3 text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 decoration-auraBorder hover:decoration-auraBlack transition-all duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">Cancel</button>
+                    <button type="button" id="cp-submit-btn" class="inline-flex items-center justify-center rounded-full bg-auraBlack text-auraIvory px-7 py-3 text-[11px] uppercase tracking-[0.2em] font-semibold hover:bg-auraDark shadow-aura-subtle active:scale-[0.99] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">Update Password</button>
                 </div>
 
             </div>
@@ -980,7 +983,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (backdrop)  backdrop.addEventListener("click", closeModal);
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal && modal.classList.contains("modal-visible")) closeModal();
+        if (!modal || !modal.classList.contains("modal-visible")) return;
+        if (e.key === "Escape") { closeModal(); return; }
+        if (e.key === "Tab") {
+            const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), input:not([disabled]):not([type="hidden"]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
 
 });
@@ -1224,7 +1235,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (cpBackdrop)  cpBackdrop.addEventListener("click", closeCpModal);
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && cpModal && cpModal.classList.contains("modal-visible")) closeCpModal();
+        if (!cpModal || !cpModal.classList.contains("modal-visible")) return;
+        if (e.key === "Escape") { closeCpModal(); return; }
+        if (e.key === "Tab") {
+            const focusable = Array.from(cpModal.querySelectorAll('button:not([disabled]), input:not([disabled]):not([type="hidden"]), [tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+            if (!focusable.length) return;
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
     });
 
     // ── PASSWORD VISIBILITY TOGGLES ───────────────────────────

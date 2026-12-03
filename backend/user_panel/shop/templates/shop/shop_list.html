@@ -7,100 +7,148 @@
 {% include "user_panel/includes/wishlist_card_assets.html" %}
 
 <!-- ========================================================= -->
-<!-- SHOP HERO — full-bleed editorial banner.                   -->
-<!-- The supplied asset already contains its own "Shop"        -->
-<!-- heading and description baked into the artwork, so no     -->
-<!-- HTML overlay text is rendered (avoids duplication).       -->
-<!-- Primary: static/images/shop_hero.png, falling back to the -->
-<!-- supplied static/images/shop_hero.jpg; a typographic       -->
-<!-- fallback sits underneath in case neither file exists.     -->
+<!-- SHOP LISTING — Atelier Editorial Introduction              -->
+<!-- Warm champagne-lit canvas, couture double-hairline plaque, -->
+<!-- sculpted Playfair Display heading, and category discovery. -->
 <!-- ========================================================= -->
-<section aria-label="Shop" class="w-full bg-[#ECE4D3]">
-    <h1 class="sr-only">Shop premium fragrances</h1>
-    <div class="relative h-60 sm:h-72 lg:h-[380px] overflow-hidden">
-        <!-- Graceful fallback: visible only if the hero files are missing. -->
-        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 gap-3">
-            <span class="font-serif text-5xl sm:text-6xl font-medium text-auraBlack tracking-tight">Shop</span>
-            <span class="text-sm text-auraMuted font-light max-w-md">Explore our curated collection of premium fragrances.</span>
+<section aria-labelledby="shop-heading" class="relative overflow-hidden bg-gradient-to-b from-[#EFE6D5] via-[#F7F2E8] to-auraIvory border-b border-auraChampagne/50">
+    <!-- Ambient studio lighting -->
+    <div class="pointer-events-none absolute -top-28 left-1/4 h-80 w-80 rounded-full bg-auraChampagne/25 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#E6DAC5]/45 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(253,251,247,0.92)_0%,_transparent_72%)]" aria-hidden="true"></div>
+
+    <div class="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 lg:py-12">
+        <div class="relative mx-auto max-w-5xl bg-gradient-to-b from-auraCream/95 via-[#FAF6EE]/90 to-auraIvory/80 border border-auraChampagne/55 ring-1 ring-inset ring-auraChampagne/25 shadow-[0_12px_40px_-12px_rgba(26,26,26,0.06)] px-5 py-9 sm:px-12 sm:py-12 lg:px-16 lg:py-14 text-center">
+            <!-- Delicate couture corner hairlines -->
+            <span class="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 border-t border-l border-auraChampagneDark/75" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-3 right-3 h-3.5 w-3.5 border-t border-r border-auraChampagneDark/75" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-3 left-3 h-3.5 w-3.5 border-b border-l border-auraChampagneDark/75" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b border-r border-auraChampagneDark/75" aria-hidden="true"></span>
+
+            <!-- Eyebrow with fading champagne hairlines -->
+            <div class="inline-flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-5">
+                <span class="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-auraChampagneDark/80" aria-hidden="true"></span>
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.34em] font-medium text-auraChampagneText">
+                    CURATED FRAGRANCES
+                </span>
+                <span class="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-auraChampagneDark/80" aria-hidden="true"></span>
+            </div>
+
+            <!-- Sculpted Julius Sans One Editorial Heading -->
+            <h1 id="shop-heading" class="font-editorial text-4xl sm:text-5xl lg:text-[4rem] font-normal text-auraBlack tracking-[0.26em] pl-[0.26em] leading-none">
+                SHOP
+            </h1>
+
+            <!-- Champagne diamond lozenge divider -->
+            <div class="mt-5 sm:mt-6 flex items-center justify-center gap-3" aria-hidden="true">
+                <span class="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-auraChampagneDark/70"></span>
+                <span class="h-1.5 w-1.5 rotate-45 border border-auraChampagneDark/85 bg-auraCream"></span>
+                <span class="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-auraChampagneDark/70"></span>
+            </div>
+
+            <!-- Editorial Description -->
+            <p class="mt-5 sm:mt-6 text-sm sm:text-[15px] text-auraMuted font-light leading-[1.8] max-w-xl mx-auto">
+                Discover an exceptional collection of fragrances, thoughtfully selected for timeless elegance and individual expression.
+            </p>
+
+            <!-- Boutique Category Quick-Discovery Rail (uses existing categories) -->
+            {% if categories %}
+            <nav aria-label="Browse by category" class="mt-7 sm:mt-8 pt-6 border-t border-auraChampagne/35">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                    <a
+                        href="{% url 'shop:shop_list' %}{% if current_q %}?q={{ current_q|urlencode }}{% if current_sort and current_sort != 'newest' %}&sort={{ current_sort|urlencode }}{% endif %}{% elif current_sort and current_sort != 'newest' %}?sort={{ current_sort|urlencode }}{% endif %}#collection"
+                        class="rounded-full px-4 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack {% if not current_categories %}bg-auraBlack text-auraIvory border-auraBlack shadow-aura-subtle{% else %}bg-auraIvory/80 text-auraBlack border-auraChampagne/60 hover:border-auraBlack hover:bg-auraCream{% endif %}"
+                    >
+                        All Fragrances
+                    </a>
+                    {% for category in categories %}
+                    <a
+                        href="?category={{ category.slug|urlencode }}{% if current_q %}&q={{ current_q|urlencode }}{% endif %}{% if current_sort and current_sort != 'newest' %}&sort={{ current_sort|urlencode }}{% endif %}#collection"
+                        class="rounded-full px-4 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack {% if category.slug in current_categories and current_categories|length == 1 %}bg-auraBlack text-auraIvory border-auraBlack shadow-aura-subtle{% else %}bg-auraIvory/80 text-auraBlack border-auraChampagne/60 hover:border-auraBlack hover:bg-auraCream{% endif %}"
+                    >
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </nav>
+            {% endif %}
         </div>
-        <img
-            src="{% static 'images/shop_hero.png' %}"
-            data-fallback="{% static 'images/shop_hero.jpg' %}"
-            onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}else{this.remove();}"
-            alt="AURA fragrance collection — perfume bottle on natural stone"
-            class="absolute inset-0 h-full w-full object-cover object-[62%_center] sm:object-center"
-        >
     </div>
 </section>
 
 <!-- ========================================================= -->
-<!-- TOOLBAR — search, sort, filters trigger                    -->
+<!-- BOUTIQUE CONTROL BAR — search, sort, filters trigger       -->
 <!-- ========================================================= -->
-<section id="collection" class="bg-white border-b border-auraBorder scroll-mt-24">
+<section id="collection" class="bg-auraIvory/90 pt-5 pb-2 scroll-mt-24">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div class="flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
+        <div class="bg-auraCream border border-auraBorder/90 shadow-aura-subtle rounded-2xl px-4 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-3">
 
             <!-- Search (keeps active filters + sort via hidden fields) -->
-            <form method="get" action="{% url 'shop:shop_list' %}#collection" role="search" class="flex items-center gap-3 flex-1 min-w-[220px] order-1">
+            <form method="get" action="{% url 'shop:shop_list' %}#collection" role="search"
+                class="flex items-center gap-2.5 flex-1 min-w-full sm:min-w-[240px] order-1 bg-auraIvory/75 border border-auraBorder/80 rounded-full px-4 py-1.5 focus-within:border-auraBlack focus-within:bg-auraCream transition-all">
                 {% for slug in current_categories %}<input type="hidden" name="category" value="{{ slug }}">{% endfor %}
                 {% for slug in current_brands %}<input type="hidden" name="brand" value="{{ slug }}">{% endfor %}
                 {% for value in current_concentrations %}<input type="hidden" name="concentration" value="{{ value }}">{% endfor %}
                 {% if current_min_price %}<input type="hidden" name="min_price" value="{{ current_min_price }}">{% endif %}
                 {% if current_max_price %}<input type="hidden" name="max_price" value="{{ current_max_price }}">{% endif %}
                 <input type="hidden" name="sort" value="{{ current_sort }}">
-                <button type="submit" aria-label="Search perfumes" class="p-1 text-auraBlack hover:text-auraMuted transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                <button type="submit" aria-label="Search perfumes"
+                    class="p-1 text-auraMuted hover:text-auraBlack transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                     </svg>
                 </button>
-                <input
-                    type="search"
-                    name="q"
-                    value="{{ current_q }}"
-                    placeholder="SEARCH PERFUMES..."
-                    autocomplete="off"
-                    aria-label="Search perfumes"
-                    class="w-full bg-transparent text-xs tracking-[0.18em] font-medium text-auraBlack placeholder:text-auraMuted/80 placeholder:font-medium focus:outline-none py-2"
-                >
+                <input type="search" name="q" value="{{ current_q }}" placeholder="Search perfumes, notes, houses..."
+                    autocomplete="off" aria-label="Search perfumes"
+                    class="w-full bg-transparent text-xs tracking-[0.08em] font-normal text-auraBlack placeholder:text-auraMuted/75 focus:outline-none py-1">
             </form>
 
             <!-- Sort (keeps active search + filters via hidden fields) -->
-            <form method="get" action="{% url 'shop:shop_list' %}#collection" class="flex items-center gap-2 order-2 sm:order-2">
+            <form method="get" action="{% url 'shop:shop_list' %}#collection"
+                class="flex items-center gap-2 order-2 bg-auraIvory/75 border border-auraBorder/80 rounded-full px-3.5 py-2">
                 {% if current_q %}<input type="hidden" name="q" value="{{ current_q }}">{% endif %}
                 {% for slug in current_categories %}<input type="hidden" name="category" value="{{ slug }}">{% endfor %}
                 {% for slug in current_brands %}<input type="hidden" name="brand" value="{{ slug }}">{% endfor %}
                 {% for value in current_concentrations %}<input type="hidden" name="concentration" value="{{ value }}">{% endfor %}
                 {% if current_min_price %}<input type="hidden" name="min_price" value="{{ current_min_price }}">{% endif %}
                 {% if current_max_price %}<input type="hidden" name="max_price" value="{{ current_max_price }}">{% endif %}
-                <label for="shop-sort" class="text-xs tracking-[0.18em] font-semibold text-auraBlack whitespace-nowrap">SORT BY:</label>
-                <select
-                    id="shop-sort"
-                    name="sort"
-                    onchange="this.form.submit()"
-                    aria-label="Sort products"
-                    class="bg-transparent text-xs tracking-[0.18em] font-semibold text-auraBlack focus:outline-none cursor-pointer py-2 pr-1"
-                >
+                <label for="shop-sort"
+                    class="text-[10px] tracking-[0.2em] uppercase font-semibold text-auraMuted whitespace-nowrap">Sort:</label>
+                <select id="shop-sort" name="sort" onchange="this.form.submit()" aria-label="Sort products"
+                    class="bg-transparent text-[11px] tracking-[0.14em] uppercase font-semibold text-auraBlack focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack/50 rounded-sm cursor-pointer pr-1">
                     {% for value, label in sort_options %}
-                        <option value="{{ value }}" {% if value == current_sort %}selected{% endif %}>{{ label|upper }}</option>
+                    <option value="{{ value }}" class="bg-auraCream text-auraBlack" {% if value == current_sort %}selected{% endif %}>{{ label|upper }}</option>
                     {% endfor %}
                 </select>
             </form>
 
             <!-- Filters trigger -->
-            <div class="order-3 ml-auto">
-                <button
-                    type="button"
-                    id="filters-open-btn"
-                    aria-haspopup="dialog"
-                    aria-controls="filters-drawer"
+            <div class="order-3 ml-auto sm:ml-0">
+                {% with base_filter_count=current_brands|length|add:current_categories|length|add:current_concentrations|length %}
+                {% with active_filter_count=base_filter_count|add:0 %}
+                <button type="button" id="filters-open-btn" aria-haspopup="dialog" aria-controls="filters-drawer"
                     aria-expanded="false"
-                    class="flex items-center gap-2 text-xs tracking-[0.18em] font-semibold text-auraBlack hover:text-auraMuted transition-colors py-2"
-                >
-                    FILTERS
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+                    class="group flex items-center gap-2 rounded-full border border-auraBlack/80 bg-auraCream px-4 sm:px-5 py-2 text-[11px] tracking-[0.2em] uppercase font-semibold text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
+                    <span>Filters</span>
+                    {% if current_min_price or current_max_price %}
+                    <span
+                        class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-auraChampagne/45 text-[10px] font-semibold tracking-normal text-auraBlack group-hover:bg-auraChampagne group-hover:text-auraBlack transition-colors">
+                        {{ active_filter_count|add:1 }}
+                    </span>
+                    {% elif active_filter_count > 0 %}
+                    <span
+                        class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-auraChampagne/45 text-[10px] font-semibold tracking-normal text-auraBlack group-hover:bg-auraChampagne group-hover:text-auraBlack transition-colors">
+                        {{ active_filter_count }}
+                    </span>
+                    {% endif %}
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
                     </svg>
                 </button>
+                {% endwith %}
+                {% endwith %}
             </div>
 
         </div>
@@ -108,93 +156,150 @@
 </section>
 
 <!-- ========================================================= -->
-<!-- COUNT + GRID                                               -->
+<!-- COUNT + ACTIVE FILTER CHIPS + GRID                         -->
 <!-- ========================================================= -->
-<section class="bg-white" aria-label="Product listing">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-16 sm:pb-24">
+<section class="bg-gradient-to-b from-auraIvory via-[#F6F1E8] to-[#EFE7D9]/70" aria-label="Product listing">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-16 sm:pb-24">
 
-        <p class="text-[11px] tracking-[0.22em] font-medium text-auraMuted mb-6" aria-live="polite">
-            SHOWING {{ total_count }} PRODUCT{{ total_count|pluralize|upper }}
-        </p>
-
-        {% if products %}
-            <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10 sm:gap-y-14">
-                {% for product in products %}
-                    {% include "user_panel/includes/product_card.html" with product=product show_stock=True show_wishlist=True wishlisted_variant_ids=wishlisted_variant_ids %}
-                {% endfor %}
-            </div>
-
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-auraBorder/60">
+            <p class="inline-flex items-center gap-2.5 text-[11px] tracking-[0.24em] uppercase font-medium text-auraMuted" aria-live="polite">
+                <span class="h-1.5 w-1.5 rounded-full bg-auraChampagneDark" aria-hidden="true"></span>
+                <span>Showing {{ total_count }} Fragrance{{ total_count|pluralize }}</span>
+            </p>
             {% if page_obj.paginator.num_pages > 1 %}
-                <nav aria-label="Shop pages" class="mt-14 sm:mt-20 flex items-center justify-center gap-2 sm:gap-3">
-                    {% if page_obj.has_previous %}
-                        <a
-                            href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ page_obj.previous_page_number }}#collection"
-                            class="px-4 sm:px-5 py-3 border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:border-auraBlack transition-colors"
-                        >
-                            Previous
-                        </a>
-                    {% endif %}
+            <p class="text-[11px] tracking-[0.2em] uppercase text-auraMuted/80 font-light">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </p>
+            {% endif %}
+        </div>
 
-                    {% for number in page_obj.paginator.page_range %}
-                        {% if number == page_obj.number %}
-                            <span aria-current="page" class="px-4 sm:px-5 py-3 bg-auraBlack text-auraIvory text-[11px] uppercase tracking-[0.2em] font-semibold">
-                                {{ number }}
-                            </span>
-                        {% elif number >= page_obj.number|add:"-2" and number <= page_obj.number|add:"2" %}
-                            <a
-                                href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ number }}#collection"
-                                class="px-4 sm:px-5 py-3 border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack hover:border-auraBlack transition-colors"
-                            >
-                                {{ number }}
-                            </a>
-                        {% endif %}
-                    {% endfor %}
-
-                    {% if page_obj.has_next %}
-                        <a
-                            href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ page_obj.next_page_number }}#collection"
-                            class="px-4 sm:px-5 py-3 border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:border-auraBlack transition-colors"
-                        >
-                            Next
-                        </a>
-                    {% endif %}
-                </nav>
-                <p class="mt-6 text-center text-[11px] uppercase tracking-[0.2em] text-auraMuted font-light">
-                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-                </p>
+        {% if has_active_filters %}
+        <div class="flex flex-wrap items-center gap-2 mb-8" aria-label="Active filters">
+            {% if current_q %}
+            <button type="button" data-remove-filter="q" aria-label="Remove search filter {{ current_q }}"
+                class="inline-flex items-center gap-2 rounded-full bg-auraCream border border-auraBorder px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-auraBlack hover:border-auraBlack transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                <span>Search: &ldquo;{{ current_q }}&rdquo;</span>
+                <span aria-hidden="true" class="text-auraMuted text-xs leading-none">&times;</span>
+            </button>
             {% endif %}
 
+            {% for brand in brands %}
+            {% if brand.slug in current_brands %}
+            <button type="button" data-remove-filter="brand" data-filter-value="{{ brand.slug }}"
+                aria-label="Remove brand filter {{ brand.name }}"
+                class="inline-flex items-center gap-2 rounded-full bg-auraCream border border-auraBorder px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-auraBlack hover:border-auraBlack transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                <span>{{ brand.name }}</span>
+                <span aria-hidden="true" class="text-auraMuted text-xs leading-none">&times;</span>
+            </button>
+            {% endif %}
+            {% endfor %}
+
+            {% for category in categories %}
+            {% if category.slug in current_categories %}
+            <button type="button" data-remove-filter="category" data-filter-value="{{ category.slug }}"
+                aria-label="Remove category filter {{ category.name }}"
+                class="inline-flex items-center gap-2 rounded-full bg-auraCream border border-auraBorder px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-auraBlack hover:border-auraBlack transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                <span>{{ category.name }}</span>
+                <span aria-hidden="true" class="text-auraMuted text-xs leading-none">&times;</span>
+            </button>
+            {% endif %}
+            {% endfor %}
+
+            {% for value, label in concentration_choices %}
+            {% if value in current_concentrations %}
+            <button type="button" data-remove-filter="concentration" data-filter-value="{{ value }}"
+                aria-label="Remove concentration filter {{ label }}"
+                class="inline-flex items-center gap-2 rounded-full bg-auraCream border border-auraBorder px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-auraBlack hover:border-auraBlack transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                <span>{{ label }}</span>
+                <span aria-hidden="true" class="text-auraMuted text-xs leading-none">&times;</span>
+            </button>
+            {% endif %}
+            {% endfor %}
+
+            {% if current_min_price or current_max_price %}
+            <button type="button" data-remove-filter="price" aria-label="Remove price range filter"
+                class="inline-flex items-center gap-2 rounded-full bg-auraCream border border-auraBorder px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] font-medium text-auraBlack hover:border-auraBlack transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                <span>&#8377;{{ current_min_price|default:"0" }} &ndash; {% if current_max_price %}&#8377;{{ current_max_price }}{% else %}Any{% endif %}</span>
+                <span aria-hidden="true" class="text-auraMuted text-xs leading-none">&times;</span>
+            </button>
+            {% endif %}
+
+            <a href="{% url 'shop:shop_list' %}#collection"
+                class="inline-flex items-center px-2 py-1.5 text-[10px] uppercase tracking-[0.18em] font-medium text-auraChampagneText hover:text-auraBlack underline underline-offset-4 transition-colors">
+                Clear all
+            </a>
+        </div>
+        {% endif %}
+
+        {% if products %}
+        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10 sm:gap-y-14">
+            {% for product in products %}
+            {% include "user_panel/includes/product_card.html" with product=product show_stock=True show_wishlist=True wishlisted_variant_ids=wishlisted_variant_ids %}
+            {% endfor %}
+        </div>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav aria-label="Shop pages" class="mt-14 sm:mt-20 flex items-center justify-center gap-2 sm:gap-2.5">
+            {% if page_obj.has_previous %}
+            <a href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ page_obj.previous_page_number }}#collection"
+                class="rounded-full px-5 py-2.5 border border-auraBorder bg-auraCream/80 text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:border-auraBlack hover:bg-auraCream transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                Previous
+            </a>
+            {% endif %}
+
+            {% for number in page_obj.paginator.page_range %}
+            {% if number == page_obj.number %}
+            <span aria-current="page"
+                class="min-w-[40px] h-[40px] inline-flex items-center justify-center rounded-full px-3.5 bg-auraBlack text-auraIvory text-[11px] uppercase tracking-[0.18em] font-semibold shadow-aura-subtle">
+                {{ number }}
+            </span>
+            {% elif number >= page_obj.number|add:"-2" and number <= page_obj.number|add:"2" %}
+            <a href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ number }}#collection"
+                class="min-w-[40px] h-[40px] inline-flex items-center justify-center rounded-full px-3.5 border border-auraBorder bg-auraCream/80 text-[11px] uppercase tracking-[0.18em] font-medium text-auraMuted hover:text-auraBlack hover:border-auraBlack hover:bg-auraCream transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                {{ number }}
+            </a>
+            {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <a href="?{{ base_query }}{% if base_query %}&{% endif %}page={{ page_obj.next_page_number }}#collection"
+                class="rounded-full px-5 py-2.5 border border-auraBorder bg-auraCream/80 text-[11px] uppercase tracking-[0.2em] font-semibold text-auraBlack hover:border-auraBlack hover:bg-auraCream transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
+                Next
+            </a>
+            {% endif %}
+        </nav>
+        <p class="mt-5 text-center text-[11px] uppercase tracking-[0.2em] text-auraMuted font-light">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </p>
+        {% endif %}
+
         {% else %}
-            <div class="border border-auraBorder bg-auraIvory/60 px-6 py-16 sm:py-24 text-center">
-                <span class="text-[11px] uppercase tracking-[0.3em] text-auraMuted font-medium block mb-4">
-                    No Fragrances Found
-                </span>
-                <h2 class="font-serif text-2xl sm:text-3xl font-medium text-auraBlack tracking-tight mb-3">
-                    Nothing matches your selection
-                </h2>
-                <p class="text-sm text-auraMuted font-light leading-relaxed max-w-md mx-auto mb-8">
-                    {% if has_active_filters %}
-                        Try a different search term, or clear your filters to browse the full collection.
-                    {% else %}
-                        The collection is being curated. Please check back soon.
-                    {% endif %}
-                </p>
+        <div class="border border-auraBorder bg-auraCream/90 shadow-aura-subtle px-6 py-16 sm:py-24 text-center">
+            <span class="text-[11px] uppercase tracking-[0.3em] text-auraChampagneText font-medium block mb-4">
+                No Fragrances Found
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-auraBlack tracking-tight mb-3">
+                Nothing matches your selection
+            </h2>
+            <p class="text-sm text-auraMuted font-light leading-relaxed max-w-md mx-auto mb-8">
                 {% if has_active_filters %}
-                    <a
-                        href="{% url 'shop:shop_list' %}#collection"
-                        class="inline-flex items-center justify-center px-8 py-4 bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-black active:scale-[0.99] transition-all duration-300"
-                    >
-                        Clear Search &amp; Filters
-                    </a>
+                Try a different search term, or clear your filters to browse the full collection.
                 {% else %}
-                    <a
-                        href="{% url 'home' %}"
-                        class="inline-flex items-center justify-center px-8 py-4 bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-black active:scale-[0.99] transition-all duration-300"
-                    >
-                        Back to Home
-                    </a>
+                The collection is being curated. Please check back soon.
                 {% endif %}
-            </div>
+            </p>
+            {% if has_active_filters %}
+            <a href="{% url 'shop:shop_list' %}#collection"
+                class="inline-flex items-center justify-center rounded-full px-8 py-4 bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-auraDark active:scale-[0.99] transition-all duration-300 shadow-aura-subtle hover:shadow-aura-button">
+                Clear Search &amp; Filters
+            </a>
+            {% else %}
+            <a href="{% url 'home' %}"
+                class="inline-flex items-center justify-center rounded-full px-8 py-4 bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.22em] font-semibold hover:bg-auraDark active:scale-[0.99] transition-all duration-300 shadow-aura-subtle hover:shadow-aura-button">
+                Back to Home
+            </a>
+            {% endif %}
+        </div>
         {% endif %}
 
     </div>
@@ -205,35 +310,21 @@
 <!-- Only attributes the models support: Brand, Category and    -->
 <!-- Fragrance Concentration (stored choice values).            -->
 <!-- ========================================================= -->
-<div
-    id="filters-overlay"
-    class="fixed inset-0 z-[60] bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300"
-    aria-hidden="true"
-></div>
+<div id="filters-overlay"
+    class="fixed inset-0 z-[60] bg-auraBlack/35 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
+    aria-hidden="true"></div>
 
-<aside
-    id="filters-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="filters-heading"
-    aria-hidden="true"
-    class="fixed top-0 right-0 z-[70] h-full w-[86vw] max-w-sm bg-white shadow-2xl translate-x-full invisible transition-transform duration-300 ease-out flex flex-col"
->
+<aside id="filters-drawer" role="dialog" aria-modal="true" aria-labelledby="filters-heading" aria-hidden="true"
+    class="fixed top-0 right-0 z-[70] h-full w-[86vw] max-w-sm bg-auraCream border-l border-auraBorder shadow-[-12px_0_40px_-8px_rgba(26,26,26,0.12)] translate-x-full invisible transition-all duration-300 ease-out flex flex-col">
     <div class="flex items-center justify-between px-6 py-5 border-b border-auraBorder shrink-0">
         <h2 id="filters-heading" class="font-serif text-xl tracking-[0.14em] text-auraBlack">FILTERS</h2>
         <div class="flex items-center gap-5">
-            <a
-                href="{% url 'shop:shop_list' %}#collection"
-                class="text-[11px] tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack transition-colors"
-            >
+            <a href="{% url 'shop:shop_list' %}{% if current_q %}?q={{ current_q|urlencode }}{% if current_sort and current_sort != 'newest' %}&sort={{ current_sort|urlencode }}{% endif %}{% elif current_sort and current_sort != 'newest' %}?sort={{ current_sort|urlencode }}{% endif %}#collection"
+                class="text-[11px] tracking-[0.2em] font-medium text-auraMuted hover:text-auraBlack transition-colors">
                 CLEAR ALL
             </a>
-            <button
-                type="button"
-                id="filters-close-btn"
-                aria-label="Close filters"
-                class="p-1.5 text-auraBlack hover:text-auraMuted transition-colors"
-            >
+            <button type="button" id="filters-close-btn" aria-label="Close filters"
+                class="p-1.5 text-auraBlack hover:text-auraChampagneText transition-colors rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6M6 6l12 12" />
                 </svg>
@@ -249,133 +340,118 @@
 
             <!-- Brands (dynamic, never hardcoded) -->
             <details class="group py-5" open>
-                <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none">
+                <summary
+                    class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
                     BRANDS
-                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </summary>
                 <div class="pt-4 space-y-3">
                     {% for brand in brands %}
-                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1">
-                            <input
-                                type="checkbox"
-                                name="brand"
-                                value="{{ brand.slug }}"
-                                {% if brand.slug in current_brands %}checked{% endif %}
-                                class="h-4 w-4 shrink-0 accent-black cursor-pointer"
-                            >
-                            {{ brand.name }}
-                        </label>
+                    <label
+                        class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1 hover:text-auraChampagneText transition-colors">
+                        <input type="checkbox" name="brand" value="{{ brand.slug }}" {% if brand.slug in current_brands %}checked{% endif %} class="h-4 w-4 shrink-0 accent-[#1A1A1A] cursor-pointer">
+                        {{ brand.name }}
+                    </label>
                     {% empty %}
-                        <p class="text-sm font-light text-auraMuted">No brands available.</p>
+                    <p class="text-sm font-light text-auraMuted">No brands available.</p>
                     {% endfor %}
                 </div>
             </details>
 
             <!-- Categories (dynamic, never hardcoded) -->
             <details class="group py-5" open>
-                <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none">
+                <summary
+                    class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
                     CATEGORIES
-                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </summary>
                 <div class="pt-4 space-y-3">
                     {% for category in categories %}
-                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1">
-                            <input
-                                type="checkbox"
-                                name="category"
-                                value="{{ category.slug }}"
-                                {% if category.slug in current_categories %}checked{% endif %}
-                                class="h-4 w-4 shrink-0 accent-black cursor-pointer"
-                            >
-                            {{ category.name }}
-                        </label>
+                    <label
+                        class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1 hover:text-auraChampagneText transition-colors">
+                        <input type="checkbox" name="category" value="{{ category.slug }}" {% if category.slug in current_categories %}checked{% endif %}
+                            class="h-4 w-4 shrink-0 accent-[#1A1A1A] cursor-pointer">
+                        {{ category.name }}
+                    </label>
                     {% empty %}
-                        <p class="text-sm font-light text-auraMuted">No categories available.</p>
+                    <p class="text-sm font-light text-auraMuted">No categories available.</p>
                     {% endfor %}
                 </div>
             </details>
 
             <!-- Fragrance concentration (real model choices, stored values) -->
             <details class="group py-5" open>
-                <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none">
+                <summary
+                    class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
                     FRAGRANCE CONCENTRATION
-                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </summary>
                 <div class="pt-4 space-y-3">
                     {% for value, label in concentration_choices %}
-                        <label class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1">
-                            <input
-                                type="checkbox"
-                                name="concentration"
-                                value="{{ value }}"
-                                {% if value in current_concentrations %}checked{% endif %}
-                                class="h-4 w-4 shrink-0 accent-black cursor-pointer"
-                            >
-                            {{ label }}
-                        </label>
+                    <label
+                        class="flex items-center gap-3 cursor-pointer text-sm font-light text-auraBlack py-1 hover:text-auraChampagneText transition-colors">
+                        <input type="checkbox" name="concentration" value="{{ value }}" {% if value in current_concentrations %}checked{% endif %}
+                            class="h-4 w-4 shrink-0 accent-[#1A1A1A] cursor-pointer">
+                        {{ label }}
+                    </label>
                     {% endfor %}
                 </div>
             </details>
 
             <!-- Price range (matches against eligible variant prices) -->
             <details class="group py-5" open>
-                <summary class="flex items-center justify-between cursor-pointer list-none text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none">
+                <summary
+                    class="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[11px] tracking-[0.22em] font-semibold text-auraBlack py-1 select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
                     PRICE RANGE
-                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    <svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                     </svg>
                 </summary>
                 <div class="pt-4">
                     <div class="flex items-end gap-3">
                         <div class="flex-1 min-w-0">
-                            <label for="shop-min-price" class="block text-[10px] uppercase tracking-[0.18em] text-auraMuted font-medium mb-2">Min (₹)</label>
-                            <input
-                                type="number"
-                                id="shop-min-price"
-                                name="min_price"
-                                value="{{ current_min_price }}"
-                                min="0"
-                                step="0.01"
-                                inputmode="decimal"
-                                placeholder="0"
-                                aria-label="Minimum price"
-                                class="w-full border border-auraBorder bg-white px-3 py-2.5 text-sm font-light text-auraBlack placeholder:text-auraMuted/60 focus:outline-none focus:border-auraBlack"
-                            >
+                            <label for="shop-min-price"
+                                class="block text-[10px] uppercase tracking-[0.18em] text-auraMuted font-medium mb-2">Min
+                                (₹)</label>
+                            <input type="number" id="shop-min-price" name="min_price" value="{{ current_min_price }}"
+                                min="0" step="0.01" inputmode="decimal" placeholder="0" aria-label="Minimum price"
+                                class="w-full border border-auraBorder bg-auraIvory/60 px-3 py-2.5 text-sm font-light text-auraBlack placeholder:text-auraMuted/60 focus:bg-auraCream focus:outline-none focus:border-auraBlack focus-visible:ring-1 focus-visible:ring-auraBlack">
                         </div>
                         <span aria-hidden="true" class="pb-2.5 text-auraMuted font-light">–</span>
                         <div class="flex-1 min-w-0">
-                            <label for="shop-max-price" class="block text-[10px] uppercase tracking-[0.18em] text-auraMuted font-medium mb-2">Max (₹)</label>
-                            <input
-                                type="number"
-                                id="shop-max-price"
-                                name="max_price"
-                                value="{{ current_max_price }}"
-                                min="0"
-                                step="0.01"
-                                inputmode="decimal"
-                                placeholder="No limit"
+                            <label for="shop-max-price"
+                                class="block text-[10px] uppercase tracking-[0.18em] text-auraMuted font-medium mb-2">Max
+                                (₹)</label>
+                            <input type="number" id="shop-max-price" name="max_price" value="{{ current_max_price }}"
+                                min="0" step="0.01" inputmode="decimal" placeholder="No limit"
                                 aria-label="Maximum price"
-                                class="w-full border border-auraBorder bg-white px-3 py-2.5 text-sm font-light text-auraBlack placeholder:text-auraMuted/60 focus:outline-none focus:border-auraBlack"
-                            >
+                                class="w-full border border-auraBorder bg-auraIvory/60 px-3 py-2.5 text-sm font-light text-auraBlack placeholder:text-auraMuted/60 focus:bg-auraCream focus:outline-none focus:border-auraBlack focus-visible:ring-1 focus-visible:ring-auraBlack">
                         </div>
                     </div>
-                    <p class="pt-3 text-xs font-light text-auraMuted leading-relaxed">Shows products with a variant priced in this range.</p>
+                    <p class="pt-3 text-xs font-light text-auraMuted leading-relaxed">Shows products with a variant
+                        priced in this range.</p>
                 </div>
             </details>
 
         </div>
 
-        <div class="shrink-0 p-4 sm:p-5 border-t border-auraBorder bg-white">
-            <button
-                type="submit"
-                class="w-full bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.24em] font-semibold py-4 hover:bg-black active:scale-[0.99] transition-all"
-            >
+        <div class="shrink-0 p-4 sm:p-5 border-t border-auraBorder bg-auraCream">
+            <button type="submit"
+                class="w-full rounded-full bg-auraBlack text-auraIvory text-xs uppercase tracking-[0.24em] font-semibold py-4 hover:bg-auraDark active:scale-[0.99] transition-all shadow-aura-subtle hover:shadow-aura-button">
                 Apply
             </button>
         </div>
@@ -391,33 +467,85 @@
         var closeBtn = document.getElementById('filters-close-btn');
         var drawer = document.getElementById('filters-drawer');
         var overlay = document.getElementById('filters-overlay');
-        if (!openBtn || !closeBtn || !drawer || !overlay) return;
+        if (openBtn && closeBtn && drawer && overlay) {
+            var focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
-        function openDrawer() {
-            drawer.classList.remove('translate-x-full', 'invisible');
-            overlay.classList.remove('opacity-0', 'pointer-events-none');
-            document.body.style.overflow = 'hidden';
-            openBtn.setAttribute('aria-expanded', 'true');
-            drawer.setAttribute('aria-hidden', 'false');
-            closeBtn.focus();
-        }
-
-        function closeDrawer(returnFocus) {
-            drawer.classList.add('translate-x-full', 'invisible');
-            overlay.classList.add('opacity-0', 'pointer-events-none');
-            document.body.style.overflow = '';
-            openBtn.setAttribute('aria-expanded', 'false');
-            drawer.setAttribute('aria-hidden', 'true');
-            if (returnFocus !== false) openBtn.focus();
-        }
-
-        openBtn.addEventListener('click', openDrawer);
-        closeBtn.addEventListener('click', function () { closeDrawer(); });
-        overlay.addEventListener('click', function () { closeDrawer(); });
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && openBtn.getAttribute('aria-expanded') === 'true') {
-                closeDrawer();
+            function getFocusable() {
+                return Array.prototype.slice.call(drawer.querySelectorAll(focusableSelector)).filter(function (el) {
+                    return el.offsetParent !== null;
+                });
             }
+
+            function openDrawer() {
+                drawer.classList.remove('translate-x-full', 'invisible');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+                openBtn.setAttribute('aria-expanded', 'true');
+                drawer.setAttribute('aria-hidden', 'false');
+                closeBtn.focus();
+            }
+
+            function closeDrawer(returnFocus) {
+                drawer.classList.add('translate-x-full', 'invisible');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = '';
+                openBtn.setAttribute('aria-expanded', 'false');
+                drawer.setAttribute('aria-hidden', 'true');
+                if (returnFocus !== false) openBtn.focus();
+            }
+
+            openBtn.addEventListener('click', openDrawer);
+            closeBtn.addEventListener('click', function () { closeDrawer(); });
+            overlay.addEventListener('click', function () { closeDrawer(); });
+
+            document.addEventListener('keydown', function (event) {
+                if (openBtn.getAttribute('aria-expanded') !== 'true') return;
+                if (event.key === 'Escape') {
+                    closeDrawer();
+                    return;
+                }
+                if (event.key === 'Tab') {
+                    var focusable = getFocusable();
+                    if (!focusable.length) return;
+                    var first = focusable[0];
+                    var last = focusable[focusable.length - 1];
+                    if (event.shiftKey && document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    } else if (!event.shiftKey && document.activeElement === last) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+        }
+
+        // Dismissible active-filter chips (preserves all other active query params)
+        document.querySelectorAll('[data-remove-filter]').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var key = chip.getAttribute('data-remove-filter');
+                var value = chip.getAttribute('data-filter-value');
+                var params = new URLSearchParams(window.location.search);
+                params.delete('page');
+
+                if (key === 'price') {
+                    params.delete('min_price');
+                    params.delete('max_price');
+                } else if (value !== null) {
+                    var remaining = params.getAll(key).filter(function (item) {
+                        return item !== value;
+                    });
+                    params.delete(key);
+                    remaining.forEach(function (item) {
+                        params.append(key, item);
+                    });
+                } else {
+                    params.delete(key);
+                }
+
+                var query = params.toString();
+                window.location.href = window.location.pathname + (query ? '?' + query : '') + '#collection';
+            });
         });
     })();
 </script>

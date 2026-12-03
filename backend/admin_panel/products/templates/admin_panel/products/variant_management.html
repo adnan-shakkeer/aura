@@ -7,9 +7,9 @@
 
 <!-- Product Summary Header -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
-        <div class="flex items-center gap-5">
-            <div class="relative w-16 h-16 shrink-0">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6">
+        <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+            <div class="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0">
                 <div class="absolute inset-0 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center">
                     <i data-lucide="package" class="w-6 h-6 text-[#A8A29A]"></i>
                 </div>
@@ -17,24 +17,24 @@
                     {% if not variant.is_deleted %}
                         {% for vimg in variant.images.all %}
                             {% if forloop.first %}
-                            <img src="{{ vimg.image.url }}" alt="{{ product.name }}" class="absolute inset-0 w-16 h-16 rounded-sm object-cover border border-[#E8E5DF]">
+                            <img src="{{ vimg.image.url }}" alt="{{ product.name }}" class="absolute inset-0 w-14 h-14 sm:w-16 sm:h-16 rounded-sm object-cover border border-[#E8E5DF]">
                             {% endif %}
                         {% endfor %}
                     {% endif %}
                 {% endfor %}
             </div>
-            <div>
+            <div class="min-w-0">
                 <p class="text-[10px] uppercase tracking-[0.2em] text-[#A8842C] font-semibold mb-1">{{ product.brand.name }} · {{ product.brand.category.name }}</p>
-                <h2 class="font-serif text-4xl tracking-wide text-[#141414]">{{ product.name }}</h2>
+                <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] break-words">{{ product.name }}</h2>
                 <p class="text-sm text-[#6E6A63] mt-1">Manage Variants · {{ product.fragrance_concentration }}</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-4">
-            <a href="{% url 'products:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <a href="{% url 'products:list' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm whitespace-nowrap">
                 <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Products
             </a>
-            <button type="button" onclick="openAddVariant()" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+            <button type="button" onclick="openAddVariant()" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] whitespace-nowrap">
                 <i data-lucide="plus" class="w-4 h-4"></i> Add Variant
             </button>
         </div>
@@ -42,7 +42,7 @@
 
     <!-- Search -->
     <div class="flex justify-between items-center">
-        <form method="GET" class="relative flex items-center w-80">
+        <form method="GET" class="relative flex items-center w-full sm:w-80">
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <i data-lucide="search" class="w-4 h-4 text-[#141414]"></i>
             </div>
@@ -58,8 +58,8 @@
 </div>
 
 <!-- Variant Table -->
-<div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-    <div class="overflow-x-auto">
+<div id="variants-container" class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
+    <div class="hidden lg:block overflow-x-auto">
         <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="border-b border-[#E8E5DF] bg-[#F7F5F0]">
@@ -74,7 +74,7 @@
             </thead>
             <tbody class="divide-y divide-[#EFECE6]" id="variant-tbody">
                 {% for variant in variants %}
-                <tr class="hover:bg-[#FAF8F4] transition-colors duration-300 ease-in-out group" id="variant-row-{{ variant.id }}">
+                <tr class="hover:bg-[#FAF8F4] transition-colors duration-300 ease-in-out group" data-variant-row="{{ variant.id }}">
                     <td class="py-5 px-8 align-middle">
                         {% with primary=variant.images.all.0 %}
                             {% if primary %}
@@ -143,21 +143,87 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Mobile / Tablet Card View -->
+    <div id="variant-mobile-list" class="lg:hidden divide-y divide-[#EFECE6]">
+        {% for variant in variants %}
+        <div data-variant-row="{{ variant.id }}" class="p-5 space-y-4">
+            <div class="flex items-start gap-3.5">
+                {% with primary=variant.images.all.0 %}
+                    {% if primary %}
+                    <img src="{{ primary.image.url }}" alt="{{ product.name }} {{ variant.size }} front image" class="w-14 h-14 rounded-sm object-cover border border-[#E8E5DF] shrink-0">
+                    {% else %}
+                    <div class="w-14 h-14 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center shrink-0">
+                        <i data-lucide="image" class="w-5 h-5 text-[#A8A29A]"></i>
+                    </div>
+                    {% endif %}
+                {% endwith %}
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-serif text-xl text-[#141414] leading-snug">{{ variant.size }}</h3>
+                            <p class="text-xs font-medium text-[#141414] mt-0.5 tabular-nums">₹{{ variant.price }}</p>
+                        </div>
+                        {% if variant.is_listed %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 text-[9px] uppercase tracking-widest bg-[#1E7E4D]/10 text-[#1E7E4D] border border-[#1E7E4D]/25 rounded-sm shrink-0">Active</span>
+                        {% else %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 text-[9px] uppercase tracking-widest bg-[#6E6A63]/10 text-[#6E6A63] border border-[#6E6A63]/25 rounded-sm shrink-0">Inactive</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs text-[#6E6A63] mt-1">
+                        Stock: <strong class="text-[#141414] tabular-nums">{{ variant.stock }}</strong>
+                        <span class="mx-1.5">&middot;</span>
+                        <span class="font-mono text-[#141414]">{{ variant.sku }}</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#F5F3EE]">
+                <button type="button" data-edit-variant data-variant-id="{{ variant.id }}" data-variant-size="{{ variant.size|escape }}" data-variant-sku="{{ variant.sku|escape }}" data-variant-price="{{ variant.price }}" data-variant-stock="{{ variant.stock }}" data-variant-listed="{{ variant.is_listed|yesno:'true,false' }}" data-variant-images='[{% for im in variant.images.all %}{"id": {{ im.id }}, "url": "{{ im.image.url|escapejs }}"}{% if not forloop.last %}, {% endif %}{% endfor %}]' class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#141414] transition-colors">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </button>
+                <button type="button" onclick="openDeleteVariantModal('{{ variant.id }}', '{{ variant.size|escapejs }}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="py-16 px-6 text-center">
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center mb-4">
+                    <i data-lucide="layers" class="w-6 h-6 text-[#6E6A63]"></i>
+                </div>
+                {% if search_query %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Variants Found</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">No variants matching your search.</p>
+                <a href="?" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#A8842C] text-[#A8842C] text-[10px] uppercase tracking-widest font-medium hover:bg-[#FAF3E3] transition-colors rounded-sm">
+                    Clear Search <i data-lucide="x" class="w-3 h-3"></i>
+                </a>
+                {% else %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Variants Yet</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">Add the first purchasable variant for this product.</p>
+                <button type="button" onclick="openAddVariant()" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Add Variant
+                </button>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 
 {% include "admin_panel/products/partials/variant_modal.html" %}
 {% include "admin_panel/products/partials/image_editor.html" %}
 
 <!-- Delete Variant Confirmation Modal -->
-<div id="delete-variant-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+<div id="delete-variant-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-variant-modal-title">
     <div class="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm delete-variant-backdrop"></div>
-    <div class="relative bg-white backdrop-blur-md border border-[#B42318]/25 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-md p-8 transform scale-95 opacity-0 transition-all duration-300 delete-variant-panel">
+    <div class="relative bg-white backdrop-blur-md border border-[#B42318]/25 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 delete-variant-panel">
 
         <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full border border-[#B42318]/20 bg-[#B42318]/10 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-full border border-[#B42318]/20 bg-[#B42318]/10 flex items-center justify-center shrink-0">
                 <i data-lucide="trash-2" class="w-5 h-5 text-[#B42318]"></i>
             </div>
-            <h3 class="font-serif text-2xl text-[#141414] tracking-wide">Delete Variant</h3>
+            <h3 id="delete-variant-modal-title" class="font-serif text-2xl text-[#141414] tracking-wide">Delete Variant</h3>
         </div>
 
         <p class="text-sm text-[#6E6A63] leading-relaxed mb-8">
@@ -167,11 +233,11 @@
         <form id="delete-variant-form" method="POST">
             {% csrf_token %}
             <input type="hidden" id="delete_variant_id" value="">
-            <div class="flex justify-end gap-4">
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4">
                 <button type="button" class="close-delete-variant-modal px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
                     Cancel
                 </button>
-                <button type="submit" id="confirm-delete-variant-btn" class="px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm flex items-center gap-2">
+                <button type="submit" id="confirm-delete-variant-btn" class="px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm flex items-center justify-center gap-2">
                     <span id="delete-variant-submit-text">Delete Variant</span>
                     <i data-lucide="loader-2" class="w-3 h-3 animate-spin hidden" id="delete-variant-submit-spinner"></i>
                 </button>
@@ -348,7 +414,7 @@
             openModal();
         };
 
-        document.getElementById('variant-tbody').addEventListener('click', (e) => {
+        document.getElementById('variants-container').addEventListener('click', (e) => {
             const editBtn = e.target.closest('[data-edit-variant]');
             if (!editBtn) return;
             let images = [];
@@ -589,8 +655,7 @@
                 }
 
                 if (response.ok && data && data.success) {
-                    const row = document.getElementById(`variant-row-${variantId}`);
-                    if (row) row.remove();
+                    document.querySelectorAll(`[data-variant-row="${variantId}"]`).forEach(el => el.remove());
                     deletePanel.classList.remove('scale-100', 'opacity-100');
                     deletePanel.classList.add('scale-95', 'opacity-0');
                     setTimeout(() => deleteModal.classList.add('hidden'), 300);

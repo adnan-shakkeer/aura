@@ -5,99 +5,109 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}AURA | Haute Parfumerie & Bespoke Fragrances{% endblock %}</title>
-    
-    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        auraIvory: '#F8F5F0',
-                        auraCream: '#FDFBF7',
-                        auraBlack: '#1A1A1A',
-                        auraDark: '#111111',
-                        auraChampagne: '#D4C5B0',
-                        auraChampagneDark: '#BFA98F',
-                        auraBorder: '#E5E0D8',
-                        auraMuted: '#6B6A65',
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                    },
-                    letterSpacing: {
-                        luxury: '0.22em',
-                        widest: '0.28em',
-                    },
-                    boxShadow: {
-                        'aura-subtle': '0 4px 20px -2px rgba(26, 26, 26, 0.04)',
-                        'aura-card': '0 10px 30px -4px rgba(26, 26, 26, 0.06)',
-                        'aura-button': '0 4px 14px 0 rgba(26, 26, 26, 0.15)',
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        ::selection {
-            background-color: #1A1A1A;
-            color: #F8F5F0;
-        }
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F8F5F0;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4C5B0;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #BFA98F;
-        }
-    </style>
+    {% include "user_panel/includes/theme_head.html" %}
     {% block extra_css %}{% endblock %}
 </head>
-<body class="bg-auraIvory font-sans text-auraBlack antialiased flex flex-col min-h-screen selection:bg-auraBlack selection:text-white">
+<body class="bg-auraIvory font-sans text-auraBlack antialiased flex flex-col min-h-screen">
+
+    {% include "user_panel/includes/toast_system.html" %}
+
+    <!-- ========================================================= -->
+    <!-- GLOBAL AURA TOAST CONTAINER (Server Messages + JS API)    -->
+    <!-- ========================================================= -->
+    <div id="aura-toast-container" role="status" aria-live="polite" aria-atomic="false">
+        {% block global_messages %}
+            {% if messages %}
+                {% for message in messages %}
+                    {% if 'admin' not in message.tags %}
+                        {% if 'error' in message.tags %}
+                            <div class="aura-toast aura-toast--error" data-toast-type="error" role="alert">
+                                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/>
+                                </svg>
+                                <span class="aura-toast__text">{{ message }}</span>
+                                <button type="button" class="aura-toast__close" aria-label="Close notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        {% elif 'warning' in message.tags %}
+                            <div class="aura-toast aura-toast--warning" data-toast-type="warning" role="alert">
+                                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+                                </svg>
+                                <span class="aura-toast__text">{{ message }}</span>
+                                <button type="button" class="aura-toast__close" aria-label="Close notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        {% elif 'info' in message.tags %}
+                            <div class="aura-toast aura-toast--info" data-toast-type="info">
+                                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" d="M12 11v5m0-8.5h.01"/>
+                                </svg>
+                                <span class="aura-toast__text">{{ message }}</span>
+                                <button type="button" class="aura-toast__close" aria-label="Close notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        {% else %}
+                            <div class="aura-toast aura-toast--success" data-toast-type="success">
+                                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
+                                </svg>
+                                <span class="aura-toast__text">{{ message }}</span>
+                                <button type="button" class="aura-toast__close" aria-label="Close notification">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endblock %}
+    </div>
 
     <!-- ========================================================= -->
     <!-- GLOBAL AURA HEADER / NAVIGATION -->
     <!-- ========================================================= -->
-    <header class="sticky top-0 z-50 bg-[#F8F5F0]/95 backdrop-blur-md border-b border-auraBorder transition-all duration-300">
+    <header class="sticky top-0 z-50 bg-auraBlack/95 backdrop-blur-md border-b border-auraChampagne/20 transition-all duration-300">
         <!--
-            Full-viewport-width header using a CSS-grid approach:
-            Three columns — left (nav), center (wordmark), right (icons).
-            The center column uses position:absolute to guarantee true
-            viewport-centred placement regardless of left/right widths.
+            Three columns — left (nav), center (wordmark), right (icons) —
+            aligned to the shared max-w-[1400px] storefront container.
         -->
-        <div class="relative w-full h-20 sm:h-24 flex items-center justify-between px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div class="relative max-w-[1400px] mx-auto h-20 sm:h-24 flex items-center justify-between px-4 sm:px-6 lg:px-10">
 
             <!-- LEFT: Desktop Navigation Links -->
-            <nav class="hidden md:flex items-center gap-8 lg:gap-10 z-10">
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-10 z-10">
                 <a
                     href="{% url 'home' %}"
-                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-auraBlack transition-all {% if request.resolver_match.url_name == 'home' %}font-medium text-auraBlack{% else %}font-light text-auraMuted hover:text-auraBlack{% endif %}"
+                    {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}
+                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:transition-transform after:duration-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.url_name == 'home' %}font-medium text-white after:scale-x-100{% else %}font-light text-white hover:text-white/80 after:scale-x-0 hover:after:scale-x-100{% endif %}"
                 >
                     Home
                 </a>
                 <a
                     href="{% url 'shop:shop_list' %}"
-                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-auraBlack transition-all {% if request.resolver_match.namespace == 'shop' %}font-medium text-auraBlack{% else %}font-light text-auraMuted hover:text-auraBlack{% endif %}"
+                    {% if request.resolver_match.namespace == 'shop' %}aria-current="page"{% endif %}
+                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:transition-transform after:duration-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.namespace == 'shop' %}font-medium text-white after:scale-x-100{% else %}font-light text-white hover:text-white/80 after:scale-x-0 hover:after:scale-x-100{% endif %}"
                 >
                     Shop
                 </a>
                 <a
                     href="{% url 'user_brands:brand_list' %}"
-                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-auraBlack transition-all {% if request.resolver_match.namespace == 'user_brands' %}font-medium text-auraBlack{% else %}font-light text-auraMuted hover:text-auraBlack{% endif %}"
+                    {% if request.resolver_match.namespace == 'user_brands' %}aria-current="page"{% endif %}
+                    class="text-xs uppercase tracking-[0.18em] py-2 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1px] after:bg-white after:origin-left after:transition-transform after:duration-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.namespace == 'user_brands' %}font-medium text-white after:scale-x-100{% else %}font-light text-white hover:text-white/80 after:scale-x-0 hover:after:scale-x-100{% endif %}"
                 >
                     Brands
                 </a>
@@ -109,9 +119,11 @@
                     type="button" 
                     id="mobileMenuBtn"
                     aria-label="Open Navigation Menu"
-                    class="p-2 text-auraBlack hover:text-auraMuted focus:outline-none transition-colors"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu"
+                    class="p-2 text-white hover:text-white/80 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-[250ms] ease-out"
                 >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                     </svg>
                 </button>
@@ -121,7 +133,7 @@
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <a 
                     href="{% url 'home' %}" 
-                    class="font-serif text-2xl sm:text-3xl lg:text-[1.9rem] font-normal tracking-[0.32em] pl-[0.32em] text-auraBlack uppercase select-none hover:opacity-70 transition-opacity pointer-events-auto"
+                    class="font-serif text-2xl sm:text-3xl lg:text-[1.9rem] font-normal tracking-[0.32em] pl-[0.32em] text-white hover:text-white/80 focus-visible:text-white uppercase select-none transition-colors duration-[250ms] ease-out pointer-events-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm"
                     aria-label="AURA Home"
                 >
                     AURA
@@ -138,9 +150,9 @@
                         aria-label="Search Fragrances"
                         aria-expanded="false"
                         aria-controls="globalSearchPanel"
-                        class="p-1.5 text-auraBlack hover:text-auraMuted transition-colors duration-200"
+                        class="group p-1.5 text-white hover:text-white/80 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-[250ms] ease-out"
                     >
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-5 h-5 transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                         </svg>
                     </button>
@@ -148,7 +160,9 @@
                     <!-- Expanding search panel: full-page search submits to Shop; typing shows live suggestions -->
                     <div
                         id="globalSearchPanel"
-                        class="hidden absolute right-0 top-full mt-4 w-[min(92vw,24rem)] bg-white border border-auraBorder shadow-aura-card z-50"
+                        data-open="false"
+                        aria-hidden="true"
+                        class="invisible opacity-0 -translate-y-1.5 pointer-events-none transition-all duration-200 ease-out absolute right-0 top-full mt-4 w-[min(92vw,24rem)] bg-auraCream border border-auraBorder shadow-aura-card z-50"
                         role="dialog"
                         aria-label="Site search"
                     >
@@ -157,7 +171,7 @@
                             method="get"
                             action="{% url 'shop:shop_list' %}"
                             role="search"
-                            class="flex items-center gap-2 px-4 border-b border-auraBorder"
+                            class="flex items-center gap-2 px-4 border-b border-auraBorder focus-within:bg-white/60 focus-within:ring-1 focus-within:ring-inset focus-within:ring-auraBlack/30 transition-colors"
                         >
                             <svg class="w-4 h-4 shrink-0 text-auraMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -170,6 +184,8 @@
                                 placeholder="SEARCH PERFUMES, BRANDS..."
                                 autocomplete="off"
                                 maxlength="100"
+                                role="combobox"
+                                aria-autocomplete="list"
                                 aria-label="Search fragrances"
                                 aria-controls="globalSearchResults"
                                 aria-expanded="false"
@@ -180,7 +196,7 @@
                                 Go
                             </button>
                         </form>
-                        <div id="globalSearchResults" aria-live="polite" class="max-h-[60vh] overflow-y-auto"></div>
+                        <div id="globalSearchResults" role="listbox" aria-label="Search suggestions" aria-live="polite" class="max-h-[60vh] overflow-y-auto"></div>
                     </div>
                 </div>
 
@@ -188,33 +204,36 @@
                 <a 
                     href="{% url 'wishlist:wishlist_page' %}"
                     aria-label="Wishlist"
-                    class="p-1.5 text-auraBlack hover:text-auraMuted transition-colors duration-200 relative"
+                    {% if request.resolver_match.namespace == 'wishlist' %}aria-current="page"{% endif %}
+                    class="group p-1.5 text-white hover:text-white/80 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-[250ms] ease-out relative"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                     </svg>
-                    <span data-wishlist-count{% if not wishlist_count %} hidden{% endif %} class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-auraBlack text-auraIvory text-[10px] font-semibold leading-[18px] text-center select-none">{{ wishlist_count|default:0 }}</span>
+                    <span data-wishlist-count{% if not wishlist_count %} hidden{% endif %} class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-auraBlack ring-2 ring-auraBlack text-[10px] font-semibold leading-[18px] text-center select-none transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]">{{ wishlist_count|default:0 }}</span>
                 </a>
 
                 <!-- Shopping Bag Action -->
                 <a 
                     href="{% url 'cart:cart_view' %}" 
                     aria-label="Shopping Bag"
-                    class="p-1.5 text-auraBlack hover:text-auraMuted transition-colors duration-200 relative"
+                    {% if request.resolver_match.namespace == 'cart' %}aria-current="page"{% endif %}
+                    class="group p-1.5 text-white hover:text-white/80 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-[250ms] ease-out relative"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                     </svg>
-                    <span data-bag-count{% if not cart_bag_count %} hidden{% endif %} class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-auraBlack text-auraIvory text-[10px] font-semibold leading-[18px] text-center select-none">{{ cart_bag_count|default:0 }}</span>
+                    <span data-bag-count{% if not cart_bag_count %} hidden{% endif %} class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-white text-auraBlack ring-2 ring-auraBlack text-[10px] font-semibold leading-[18px] text-center select-none transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]">{{ cart_bag_count|default:0 }}</span>
                 </a>
 
                 <!-- Account / Profile Action -->
                 <a 
                     href="{% if user.is_authenticated %}{% url 'profile' %}{% else %}{% url 'user_auth:login' %}{% endif %}" 
                     aria-label="Account"
-                    class="p-1.5 text-auraBlack hover:text-auraMuted transition-colors duration-200"
+                    {% if request.resolver_match.url_name == 'profile' or request.resolver_match.url_name == 'account_dashboard' or request.resolver_match.namespace == 'orders' or request.resolver_match.namespace == 'wallet' %}aria-current="page"{% endif %}
+                    class="group p-1.5 text-white hover:text-white/80 focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-[250ms] ease-out"
                 >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 transition-transform duration-[250ms] ease-out motion-safe:group-hover:-translate-y-[6px] motion-safe:group-focus-visible:-translate-y-[6px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                     </svg>
                 </a>
@@ -222,34 +241,45 @@
         </div>
 
         <!-- Mobile Drawer Navigation -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-auraBorder bg-[#F8F5F0] px-6 py-6 space-y-4">
-            <form method="get" action="{% url 'shop:shop_list' %}" role="search" class="flex items-center gap-3 border border-auraBorder bg-white px-4 py-3">
-                <button type="submit" aria-label="Search perfumes" class="text-auraBlack">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                    </svg>
-                </button>
-                <input
-                    type="search"
-                    name="q"
-                    value="{{ request.GET.q|default:'' }}"
-                    placeholder="SEARCH PERFUMES..."
-                    autocomplete="off"
-                    maxlength="100"
-                    aria-label="Search perfumes"
-                    class="w-full bg-transparent text-xs tracking-[0.18em] font-medium text-auraBlack placeholder:text-auraMuted/80 focus:outline-none"
-                >
-            </form>
-            <a href="{% url 'home' %}" class="block text-xs uppercase tracking-[0.2em] font-medium text-auraBlack py-1">Home</a>
-            <a href="{% url 'shop:shop_list' %}" class="block text-xs uppercase tracking-[0.2em] font-light text-auraMuted hover:text-auraBlack py-1">Shop</a>
-            <a href="{% url 'user_brands:brand_list' %}" class="block text-xs uppercase tracking-[0.2em] font-light text-auraMuted hover:text-auraBlack py-1">Brands</a>
-            <div class="pt-4 border-t border-auraBorder flex items-center justify-between text-xs text-auraMuted">
-                {% if user.is_authenticated %}
-                <a href="{% url 'profile' %}" class="hover:text-auraBlack font-medium">My Account</a>
-                {% else %}
-                <a href="{% url 'user_auth:login' %}" class="hover:text-auraBlack">Sign In / Register</a>
-                {% endif %}
-                <a href="{% url 'wishlist:wishlist_page' %}" class="hover:text-auraBlack">Wishlist</a>
+        <div
+            id="mobileMenu"
+            data-open="false"
+            aria-hidden="true"
+            class="md:hidden grid grid-rows-[0fr] opacity-0 invisible pointer-events-none transition-all duration-200 ease-out border-t border-transparent bg-auraBlack"
+        >
+            <div class="overflow-hidden">
+                <div class="px-6 py-6 space-y-4">
+                    <form method="get" action="{% url 'shop:shop_list' %}" role="search" class="flex items-center gap-3 border border-white/25 bg-[#242424] px-4 py-3 focus-within:border-white transition-colors">
+                        <button type="submit" aria-label="Search perfumes" class="text-white hover:text-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                        </button>
+                        <input
+                            type="search"
+                            name="q"
+                            value="{{ request.GET.q|default:'' }}"
+                            placeholder="SEARCH PERFUMES..."
+                            autocomplete="off"
+                            maxlength="100"
+                            aria-label="Search perfumes"
+                            class="w-full bg-transparent text-xs tracking-[0.18em] font-medium text-white placeholder:text-white/55 focus:outline-none"
+                        >
+                    </form>
+                    <nav aria-label="Mobile Navigation" class="space-y-2">
+                        <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %} class="block text-xs uppercase tracking-[0.2em] py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.url_name == 'home' %}font-medium text-white{% else %}font-light text-white/85 hover:text-white{% endif %}">Home</a>
+                        <a href="{% url 'shop:shop_list' %}" {% if request.resolver_match.namespace == 'shop' %}aria-current="page"{% endif %} class="block text-xs uppercase tracking-[0.2em] py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.namespace == 'shop' %}font-medium text-white{% else %}font-light text-white/85 hover:text-white{% endif %}">Shop</a>
+                        <a href="{% url 'user_brands:brand_list' %}" {% if request.resolver_match.namespace == 'user_brands' %}aria-current="page"{% endif %} class="block text-xs uppercase tracking-[0.2em] py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm {% if request.resolver_match.namespace == 'user_brands' %}font-medium text-white{% else %}font-light text-white/85 hover:text-white{% endif %}">Brands</a>
+                    </nav>
+                    <div class="pt-4 border-t border-white/15 flex items-center justify-between text-xs text-white/85">
+                        {% if user.is_authenticated %}
+                        <a href="{% url 'profile' %}" class="hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm font-medium transition-colors">My Account</a>
+                        {% else %}
+                        <a href="{% url 'user_auth:login' %}" class="hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors">Sign In / Register</a>
+                        {% endif %}
+                        <a href="{% url 'wishlist:wishlist_page' %}" class="hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors">Wishlist</a>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -264,99 +294,105 @@
     <!-- ========================================================= -->
     <!-- GLOBAL AURA FOOTER -->
     <!-- ========================================================= -->
-    <footer class="bg-white border-t border-auraBorder pt-16 sm:pt-20 pb-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 mb-16">
+    <footer class="bg-auraBlack border-t border-auraChampagne/25 pt-16 sm:pt-20 pb-10 sm:pb-12">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-y-12 md:gap-x-8 lg:gap-10 pb-14">
                 
-                <!-- Column 1: Brand & Philosophy (2 cols on large) -->
-                <div class="lg:col-span-2 space-y-4">
-                    <span class="font-serif text-2xl font-normal tracking-[0.28em] text-auraBlack uppercase select-none">
+                <!-- Column 1: Brand & Philosophy (5 cols on large, full row on md) -->
+                <div class="md:col-span-3 lg:col-span-5 lg:pr-12">
+                    <a
+                        href="{% url 'home' %}"
+                        class="inline-block font-serif text-[1.65rem] sm:text-[1.85rem] font-normal leading-none tracking-[0.32em] text-auraChampagneDark hover:text-auraIvory focus-visible:text-auraIvory uppercase select-none transition-colors duration-[250ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm"
+                        aria-label="AURA Home"
+                    >
                         AURA
-                    </span>
-                    <p class="text-xs sm:text-[13px] text-auraMuted font-light leading-relaxed max-w-sm">
+                    </a>
+                    <div class="mt-4 flex items-center gap-3">
+                        <span class="h-px w-7 bg-auraChampagneDark/55" aria-hidden="true"></span>
+                        <span class="text-[10px] uppercase tracking-[0.26em] text-auraChampagneDark font-medium">
+                            Haute Parfumerie
+                        </span>
+                    </div>
+                    <p class="mt-4 text-xs sm:text-[13px] text-auraIvory/70 font-light leading-7 max-w-[21rem]">
                         The intersection of olfactory art and modern minimalism. Experience scents that resonate with the soul.
                     </p>
                 </div>
 
                 <!-- Column 2: EXPLORE -->
-                <div>
-                    <h3 class="text-[11px] uppercase tracking-[0.22em] font-semibold text-auraBlack mb-5">
+                <div class="lg:col-span-2 lg:pt-1">
+                    <h3 class="text-[10.5px] uppercase tracking-[0.24em] font-semibold text-auraChampagne mb-5">
                         Explore
                     </h3>
-                    <ul class="space-y-3">
+                    <ul class="space-y-3.5">
                         <li>
-                            <a href="{% url 'shop:shop_list' %}" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
+                            <a href="{% url 'shop:shop_list' %}" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
                                 Shop
                             </a>
                         </li>
                         <li>
-                            <a href="{% url 'user_brands:brand_list' %}" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
+                            <a href="{% url 'user_brands:brand_list' %}" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
                                 Brands
                             </a>
                         </li>
                         <li>
-                            <a href="#collections" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Collections
+                            <a href="{% url 'shop:shop_list' %}" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                                All Collections
                             </a>
                         </li>
                         <li>
-                            <a href="#gift-sets" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Gift Sets
+                            <a href="{% if user.is_authenticated %}{% url 'wishlist:wishlist_page' %}{% else %}{% url 'user_auth:login' %}{% endif %}" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                                Saved Wishlist
                             </a>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Column 3: CLIENT SERVICE -->
-                <div>
-                    <h3 class="text-[11px] uppercase tracking-[0.22em] font-semibold text-auraBlack mb-5">
+                <div class="lg:col-span-3 lg:pt-1">
+                    <h3 class="text-[10.5px] uppercase tracking-[0.24em] font-semibold text-auraChampagne mb-5">
                         Client Service
                     </h3>
-                    <ul class="space-y-3">
+                    <ul class="space-y-3.5">
                         <li>
-                            <a href="#shipping" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Shipping & Returns
+                            <a href="{% if user.is_authenticated %}{% url 'orders:my_orders' %}{% else %}{% url 'user_auth:login' %}{% endif %}" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                                Orders &amp; Returns
                             </a>
                         </li>
                         <li>
-                            <a href="#privacy" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Privacy Policy
-                            </a>
+                            <span class="text-xs text-auraIvory/70 font-light">Complimentary Delivery</span>
                         </li>
                         <li>
-                            <a href="#terms" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Terms of Service
-                            </a>
+                            <span class="text-xs text-auraIvory/70 font-light">Authenticity Guarantee</span>
                         </li>
                         <li>
-                            <a href="#contact" class="text-xs text-auraMuted font-light hover:text-auraBlack transition-colors duration-200">
-                                Contact Us
+                            <a href="mailto:concierge@auraperfumes.com" class="text-xs text-auraIvory/80 font-light hover:text-auraChampagne focus-visible:text-auraChampagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                                Maison Concierge
                             </a>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Column 4: FOLLOW -->
-                <div>
-                    <h3 class="text-[11px] uppercase tracking-[0.22em] font-semibold text-auraBlack mb-5">
+                <div class="lg:col-span-2 lg:pt-1">
+                    <h3 class="text-[10.5px] uppercase tracking-[0.24em] font-semibold text-auraChampagne mb-5">
                         Follow
                     </h3>
-                    <div class="flex items-center gap-4 text-auraBlack">
+                    <div class="flex items-center gap-5 text-auraChampagneDark">
                         <!-- Instagram -->
-                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-auraChampagneDark transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-auraIvory focus-visible:text-auraIvory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                             </svg>
                         </a>
                         <!-- X (Twitter) -->
-                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="hover:text-auraChampagneDark transition-colors">
-                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="hover:text-auraIvory focus-visible:text-auraIvory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                             </svg>
                         </a>
                         <!-- Pinterest -->
-                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="hover:text-auraChampagneDark transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="hover:text-auraIvory focus-visible:text-auraIvory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne focus-visible:ring-offset-2 focus-visible:ring-offset-auraBlack rounded-sm transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.291 1.199-.334 1.357-.056.208-.182.254-.419.154-1.564-.728-2.543-3.012-2.543-4.848 0-3.946 2.868-7.57 8.268-7.57 4.341 0 7.714 3.094 7.714 7.228 0 4.313-2.72 7.784-6.495 7.784-1.268 0-2.46-.659-2.868-1.439l-.779 2.966c-.282 1.083-1.045 2.441-1.558 3.271 1.139.351 2.348.543 3.606.543 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/>
                             </svg>
                         </a>
@@ -365,13 +401,13 @@
             </div>
 
             <!-- Bottom Row Divider & Provenance -->
-            <div class="border-t border-auraBorder pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-                <p class="text-[10px] uppercase tracking-[0.18em] text-auraMuted font-light">
+            <div class="border-t border-auraChampagne/15 pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                <p class="text-[10px] uppercase tracking-[0.18em] text-auraIvory/55 font-light">
                     &copy; {% now "Y" %} AURA PERFUMERY. ALL RIGHTS RESERVED.
                 </p>
-                <div class="flex items-center gap-6 text-[10px] uppercase tracking-[0.22em] text-auraMuted font-medium">
+                <div class="flex items-center gap-6 text-[10px] uppercase tracking-[0.22em] text-auraIvory/65 font-medium">
                     <span>Designed in Paris</span>
-                    <span class="text-auraBorder">•</span>
+                    <span class="text-auraChampagne/40">•</span>
                     <span>Crafted in Grasse</span>
                 </div>
             </div>
@@ -385,7 +421,20 @@
             const mobileMenu = document.getElementById("mobileMenu");
             if (mobileMenuBtn && mobileMenu) {
                 mobileMenuBtn.addEventListener("click", function () {
-                    mobileMenu.classList.toggle("hidden");
+                    const isOpen = mobileMenu.dataset.open === "true";
+                    const nextOpen = !isOpen;
+                    mobileMenu.dataset.open = nextOpen ? "true" : "false";
+                    mobileMenu.setAttribute("aria-hidden", nextOpen ? "false" : "true");
+                    mobileMenuBtn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
+                    mobileMenu.classList.toggle("grid-rows-[1fr]", nextOpen);
+                    mobileMenu.classList.toggle("grid-rows-[0fr]", !nextOpen);
+                    mobileMenu.classList.toggle("opacity-100", nextOpen);
+                    mobileMenu.classList.toggle("opacity-0", !nextOpen);
+                    mobileMenu.classList.toggle("visible", nextOpen);
+                    mobileMenu.classList.toggle("invisible", !nextOpen);
+                    mobileMenu.classList.toggle("pointer-events-none", !nextOpen);
+                    mobileMenu.classList.toggle("border-auraChampagne/20", nextOpen);
+                    mobileMenu.classList.toggle("border-transparent", !nextOpen);
                 });
             }
         });
@@ -420,20 +469,28 @@
             let debounceTimer = null;
             let aborter = null;
             let activeIndex = -1;
+            let optionSeq = 0;
 
             function openPanel() {
-                panel.classList.remove("hidden");
+                panel.dataset.open = "true";
+                panel.setAttribute("aria-hidden", "false");
+                panel.classList.remove("invisible", "opacity-0", "-translate-y-1.5", "pointer-events-none");
+                panel.classList.add("visible", "opacity-100", "translate-y-0");
                 toggle.setAttribute("aria-expanded", "true");
                 input.setAttribute("aria-expanded", "true");
                 input.focus();
             }
             function closePanel() {
-                panel.classList.add("hidden");
+                panel.dataset.open = "false";
+                panel.setAttribute("aria-hidden", "true");
+                panel.classList.add("invisible", "opacity-0", "-translate-y-1.5", "pointer-events-none");
+                panel.classList.remove("visible", "opacity-100", "translate-y-0");
                 toggle.setAttribute("aria-expanded", "false");
                 input.setAttribute("aria-expanded", "false");
+                input.removeAttribute("aria-activedescendant");
                 activeIndex = -1;
             }
-            function isOpen() { return !panel.classList.contains("hidden"); }
+            function isOpen() { return panel.dataset.open === "true"; }
 
             toggle.addEventListener("click", function (e) {
                 e.stopPropagation();
@@ -446,10 +503,19 @@
                 if (e.key === "Escape" && isOpen()) { closePanel(); toggle.focus(); }
             });
 
-            function clearResults() { resultsBox.innerHTML = ""; activeIndex = -1; }
+            function clearResults() {
+                resultsBox.innerHTML = "";
+                activeIndex = -1;
+                input.removeAttribute("aria-activedescendant");
+            }
 
             function rowLink() {
-                return document.createElement("a");
+                const a = document.createElement("a");
+                optionSeq += 1;
+                a.id = "global-search-option-" + optionSeq;
+                a.setAttribute("role", "option");
+                a.setAttribute("aria-selected", "false");
+                return a;
             }
 
             function renderSkeleton() {
@@ -541,7 +607,7 @@
                 if (data.all_results_url) {
                     const footer = document.createElement("div");
                     footer.className = "border-t border-auraBorder mt-2";
-                    const all = document.createElement("a");
+                    const all = rowLink();
                     all.href = data.all_results_url;
                     all.className = "global-search-option block px-4 py-3.5 text-center text-[11px] uppercase tracking-[0.22em] font-semibold text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-colors";
                     all.textContent = 'View all results for "' + q + '"';
@@ -570,19 +636,29 @@
                 debounceTimer = setTimeout(function () { fetchSuggest(q); }, 250);
             });
 
-            // Keyboard navigation across suggestion links.
+            // Keyboard navigation across suggestion links via aria-activedescendant.
             input.addEventListener("keydown", function (e) {
                 const options = resultsBox.querySelectorAll(".global-search-option");
                 if (!options.length) return;
                 if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                     e.preventDefault();
-                    activeIndex = e.key === "ArrowDown"
-                        ? Math.min(activeIndex + 1, options.length - 1)
-                        : Math.max(activeIndex - 1, 0);
+                    if (e.key === "ArrowDown") {
+                        activeIndex = activeIndex < options.length - 1 ? activeIndex + 1 : 0;
+                    } else {
+                        activeIndex = activeIndex > 0 ? activeIndex - 1 : options.length - 1;
+                    }
                     options.forEach(function (el, i) {
-                        if (i === activeIndex) { el.focus(); el.classList.add("bg-auraIvory"); }
-                        else { el.classList.remove("bg-auraIvory"); }
+                        const isActive = i === activeIndex;
+                        el.classList.toggle("bg-auraIvory", isActive);
+                        el.setAttribute("aria-selected", isActive ? "true" : "false");
+                        if (isActive) {
+                            input.setAttribute("aria-activedescendant", el.id);
+                            el.scrollIntoView({ block: "nearest" });
+                        }
                     });
+                } else if (e.key === "Enter" && activeIndex >= 0 && options[activeIndex]) {
+                    e.preventDefault();
+                    window.location.href = options[activeIndex].href;
                 }
             });
         });

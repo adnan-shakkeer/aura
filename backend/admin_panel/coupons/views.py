@@ -287,6 +287,7 @@ def coupon_create(request):
             messages.success(
                 request,
                 f"Coupon '{coupon.code}' created successfully!",
+                extra_tags="admin",
             )
             return redirect("coupons:list")
     else:
@@ -326,6 +327,7 @@ def coupon_edit(request, coupon_id):
             messages.success(
                 request,
                 f"Coupon '{updated.code}' updated successfully!",
+                extra_tags="admin",
             )
             return redirect("coupons:list")
     else:
@@ -368,16 +370,19 @@ def coupon_toggle(request, coupon_id):
                     f"Coupon '{coupon.code}' enabled. It will become "
                     f"available on {local_start:%d %b %Y, %I:%M %p} IST."
                 ),
+                extra_tags="admin",
             )
         else:
             messages.success(
                 request,
                 f"Coupon '{coupon.code}' activated.",
+                extra_tags="admin",
             )
     else:
         messages.success(
             request,
             f"Coupon '{coupon.code}' deactivated.",
+            extra_tags="admin",
         )
 
     return redirect("coupons:list")
@@ -398,5 +403,6 @@ def coupon_delete(request, coupon_id):
     messages.success(
         request,
         f"Coupon '{coupon.code}' deleted successfully!",
+        extra_tags="admin",
     )
     return redirect("coupons:list")

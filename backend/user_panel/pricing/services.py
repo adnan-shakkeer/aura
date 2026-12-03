@@ -86,16 +86,14 @@ def is_variant_offer_eligible(variant):
     )
 
 
-def resolve_product_offer(product):
-    """Return ``(source, percentage)`` for a product's winning offer.
+def _resolve_product_offer_record(product):
+    """Return ``(source, percentage, name)`` for a product's winning offer.
 
     Product/brand/category eligibility is enforced here. Only active,
     non-deleted offers whose inclusive IST validity window contains today are
-    considered. The highest percentage wins; a product offer wins an equal
-    tie against a category offer.
-
-    Callers that price a variant must still use ``resolve_offer()`` so variant
-    listing eligibility is included as well.
+    considered. The highest percentage wins (with lower ``id`` breaking equal
+    intra-target ties deterministically, matching ``_active_offer_percentage_subquery``);
+    a product offer wins an equal tie against a category offer.
     """
     brand = product.brand
     category = brand.category
@@ -108,7 +106,7 @@ def resolve_product_offer(product):
         or category.is_deleted
         or not category.is_listed
     ):
-        return OFFER_SOURCE_NONE, ZERO
+        return OFFER_SOURCE_NONE, ZERO, ""
 
     today = offer_today()
     offers = list(
@@ -129,36 +127,46 @@ def resolve_product_offer(product):
                 category=category,
             )
         )
-        .values_list("target_type", "percentage")
+        .order_by("-percentage", "id")
+        .values_list("target_type", "percentage", "name")
     )
 
-    product_percentage = max(
+    product_offer = next(
         (
-            percentage
-            for target_type, percentage in offers
+            (percentage, name)
+            for target_type, percentage, name in offers
             if target_type == Offer.TargetType.PRODUCT
         ),
-        default=None,
+        None,
     )
-    category_percentage = max(
+    category_offer = next(
         (
-            percentage
-            for target_type, percentage in offers
+            (percentage, name)
+            for target_type, percentage, name in offers
             if target_type == Offer.TargetType.CATEGORY
         ),
-        default=None,
+        None,
     )
 
-    if product_percentage is not None and (
-        category_percentage is None
-        or product_percentage >= category_percentage
+    if product_offer is not None and (
+        category_offer is None or product_offer[0] >= category_offer[0]
     ):
-        return OFFER_SOURCE_PRODUCT, _decimal(product_percentage)
+        return OFFER_SOURCE_PRODUCT, _decimal(product_offer[0]), product_offer[1]
 
-    if category_percentage is not None:
-        return OFFER_SOURCE_CATEGORY, _decimal(category_percentage)
+    if category_offer is not None:
+        return OFFER_SOURCE_CATEGORY, _decimal(category_offer[0]), category_offer[1]
 
-    return OFFER_SOURCE_NONE, ZERO
+    return OFFER_SOURCE_NONE, ZERO, ""
+
+
+def resolve_product_offer(product):
+    """Return ``(source, percentage)`` for a product's winning offer.
+
+    Callers that price a variant must still use ``resolve_offer()`` so variant
+    listing eligibility is included as well.
+    """
+    source, percentage, _name = _resolve_product_offer_record(product)
+    return source, percentage
 
 
 def _active_offer_percentage_subquery(
@@ -245,6 +253,27 @@ def resolve_offer(variant):
         return OFFER_SOURCE_NONE, ZERO
 
     return resolve_product_offer(variant.product)
+
+
+def resolve_offer_details(variant):
+    """Return read-only details for ``variant``'s winning eligible offer.
+
+    Reuses ``is_variant_offer_eligible()`` and ``_resolve_product_offer_record()``
+    so storefront offer name display stays locked to ``resolve_offer()`` without
+    duplicating selection rules. Returns ``None`` when no active offer applies.
+    """
+    if not is_variant_offer_eligible(variant):
+        return None
+
+    source, percentage, name = _resolve_product_offer_record(variant.product)
+    if source == OFFER_SOURCE_NONE or percentage <= ZERO or not name:
+        return None
+
+    return {
+        "source": source,
+        "percentage": percentage,
+        "name": name,
+    }
 
 
 def calculate_offer_discount(amount, percentage):

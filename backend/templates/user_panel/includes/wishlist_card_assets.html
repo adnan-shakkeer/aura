@@ -1,44 +1,4 @@
 <style>
-    #wishlist-toast-container {
-        position: fixed;
-        top: 5.5rem;
-        right: 1rem;
-        z-index: 80;
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        max-width: 22rem;
-        width: calc(100% - 2rem);
-    }
-    @media (min-width: 640px) {
-        #wishlist-toast-container { right: 1.5rem; }
-    }
-    @keyframes wishlist-toast-in {
-        from { opacity: 0; transform: translateY(-8px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes wishlist-toast-out {
-        from { opacity: 1; transform: translateY(0); }
-        to { opacity: 0; transform: translateY(-8px); }
-    }
-    .wishlist-toast {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.6rem;
-        padding: 0.8rem 1rem;
-        border-radius: 0.4rem;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        line-height: 1.6;
-        animation: wishlist-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-        box-shadow: 0 10px 30px -4px rgba(26, 26, 26, 0.18);
-    }
-    .wishlist-toast--dismissing { animation: wishlist-toast-out 0.3s ease both; }
-    .wishlist-toast--success { background-color: #0F172A; border: 1px solid #1E293B; border-left: 2px solid #FBBF24; color: #F1F5F9; }
-    .wishlist-toast--success .wishlist-toast__icon { color: #FBBF24; flex-shrink: 0; margin-top: 1px; }
-    .wishlist-toast--error { background-color: #1a0f12; border: 1px solid #4c1d24; border-left: 2px solid #9f1239; color: #fecdd3; }
-    .wishlist-toast--error .wishlist-toast__icon { color: #fb7185; flex-shrink: 0; margin-top: 1px; }
-    .wishlist-toast__text { flex: 1; font-weight: 300; }
     .wishlist-card-toggle[data-wishlisted="true"] .wishlist-card-toggle__icon {
         fill: currentColor;
         color: #B8475A;
@@ -47,7 +7,6 @@
 <form id="wishlist-card-csrf-form" class="hidden" aria-hidden="true">
     {% csrf_token %}
 </form>
-<div id="wishlist-toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>
 (function () {
     'use strict';
@@ -69,25 +28,9 @@
     var CSRF = csrfField ? csrfField.value : getCookie('csrftoken');
 
     function showToast(message, type) {
-        var container = document.getElementById('wishlist-toast-container');
-        if (!container) return;
-
-        type = type || 'success';
-        var el = document.createElement('div');
-        el.className = 'wishlist-toast ' + (type === 'error' ? 'wishlist-toast--error' : 'wishlist-toast--success');
-        var icon = type === 'error'
-            ? '<svg class="wishlist-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/></svg>'
-            : '<svg class="wishlist-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>';
-        el.innerHTML = icon + '<span class="wishlist-toast__text"></span>';
-        el.querySelector('.wishlist-toast__text').textContent = message;
-        container.appendChild(el);
-
-        setTimeout(function () {
-            el.classList.add('wishlist-toast--dismissing');
-            setTimeout(function () {
-                if (el.parentNode) el.parentNode.removeChild(el);
-            }, 320);
-        }, 4000);
+        if (window.AURA && typeof window.AURA.toast === 'function') {
+            window.AURA.toast(message, type || 'success');
+        }
     }
 
     function updateWishlistBadge(count) {

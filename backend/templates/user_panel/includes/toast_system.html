@@ -1,0 +1,295 @@
+<style>
+    /* =============================================================
+       AURA UNIFIED TOAST SYSTEM
+       Warm Obsidian / Champagne / Mineral Palette
+       Supports: success | error | warning | info
+    ============================================================= */
+    #aura-toast-container {
+        position: fixed;
+        top: 5.5rem;
+        right: 1.5rem;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        max-width: 23.5rem;
+        width: calc(100vw - 2rem);
+        pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+        #aura-toast-container {
+            top: 5.25rem;
+            right: 1rem;
+            left: 1rem;
+            width: auto;
+            max-width: none;
+        }
+    }
+
+    @keyframes aura-toast-in {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes aura-toast-out {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateY(-8px);
+        }
+    }
+
+    .aura-toast {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        padding: 0.8125rem 0.9375rem;
+        border-radius: 0.5rem;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+        line-height: 1.55;
+        pointer-events: auto;
+        box-shadow: 0 12px 32px -6px rgba(26, 26, 26, 0.24),
+                    0 2px 8px -2px rgba(26, 26, 26, 0.12);
+        animation: aura-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .aura-toast--dismissing {
+        animation: aura-toast-out 0.28s cubic-bezier(0.4, 0, 0.8, 0.6) both;
+    }
+
+    /* SUCCESS — Obsidian frosted glass with warm Champagne accent */
+    .aura-toast--success {
+        background-color: rgba(26, 26, 26, 0.96);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(212, 197, 176, 0.28);
+        border-left: 2px solid #D4C5B0;
+        color: #F8F5F0;
+    }
+    .aura-toast--success .aura-toast__icon {
+        color: #D4C5B0;
+    }
+
+    /* INFO — Obsidian frosted glass with muted Champagne-Taupe accent */
+    .aura-toast--info {
+        background-color: rgba(26, 26, 26, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(229, 224, 216, 0.24);
+        border-left: 2px solid #BFA98F;
+        color: #F8F5F0;
+    }
+    .aura-toast--info .aura-toast__icon {
+        color: #BFA98F;
+    }
+
+    /* WARNING — Warm Espresso Umber with Burnished Amber accent */
+    .aura-toast--warning {
+        background-color: #231C14;
+        border: 1px solid #4A3823;
+        border-left: 2px solid #C8943A;
+        color: #F7EBDC;
+    }
+    .aura-toast--warning .aura-toast__icon {
+        color: #D4A359;
+    }
+
+    /* ERROR — Deep Burgundy-Espresso with Soft Rosewood accent (persistent until dismissed) */
+    .aura-toast--error {
+        background-color: #241417;
+        border: 1px solid #4F262D;
+        border-left: 2px solid #B85C67;
+        color: #F7E6E8;
+    }
+    .aura-toast--error .aura-toast__icon {
+        color: #D98A92;
+    }
+
+    .aura-toast__icon {
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .aura-toast__text {
+        flex: 1;
+        min-width: 0;
+        word-break: break-word;
+    }
+
+    .aura-toast__close {
+        flex-shrink: 0;
+        margin-top: -1px;
+        margin-right: -4px;
+        padding: 2px 4px;
+        border-radius: 0.25rem;
+        color: currentColor;
+        opacity: 0.6;
+        transition: opacity 0.2s ease, background-color 0.2s ease;
+        line-height: 1;
+    }
+    .aura-toast__close:hover,
+    .aura-toast__close:focus-visible {
+        opacity: 1;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+</style>
+
+<script>
+(function () {
+    'use strict';
+
+    window.AURA = window.AURA || {};
+
+    var ICONS = {
+        error: '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/></svg>',
+        warning: '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>',
+        info: '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8.5h.01"/></svg>',
+        success: '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    var DEFAULT_DURATIONS = {
+        success: 4200,
+        info: 4200,
+        warning: 5500,
+        error: null
+    };
+
+    function getContainer() {
+        return document.getElementById('aura-toast-container');
+    }
+
+    function dismissToast(toast) {
+        if (!toast || toast.classList.contains('aura-toast--dismissing')) return;
+        if (toast._auraTimer) {
+            clearTimeout(toast._auraTimer);
+            toast._auraTimer = null;
+        }
+        toast.classList.add('aura-toast--dismissing');
+        setTimeout(function () {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        }, 300);
+    }
+
+    function bindToastLifecycle(toast, durationMs) {
+        if (!toast || toast.dataset.toastBound === '1') return;
+        toast.dataset.toastBound = '1';
+
+        var closeBtn = toast.querySelector('.aura-toast__close');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function () {
+                dismissToast(toast);
+            });
+        }
+
+        if (typeof durationMs !== 'number' || durationMs <= 0) {
+            return;
+        }
+
+        var remaining = durationMs;
+        var startedAt = Date.now();
+        var paused = false;
+
+        function schedule(delay) {
+            if (toast._auraTimer) clearTimeout(toast._auraTimer);
+            startedAt = Date.now();
+            toast._auraTimer = setTimeout(function () {
+                dismissToast(toast);
+            }, delay);
+        }
+
+        function pause() {
+            if (paused) return;
+            paused = true;
+            if (toast._auraTimer) {
+                clearTimeout(toast._auraTimer);
+                toast._auraTimer = null;
+            }
+            remaining = Math.max(0, remaining - (Date.now() - startedAt));
+        }
+
+        function resume() {
+            if (!paused || toast.classList.contains('aura-toast--dismissing')) return;
+            paused = false;
+            schedule(Math.max(remaining, 800));
+        }
+
+        toast.addEventListener('mouseenter', pause);
+        toast.addEventListener('mouseleave', resume);
+        toast.addEventListener('focusin', pause);
+        toast.addEventListener('focusout', resume);
+
+        schedule(remaining);
+    }
+
+    function normalizeType(type) {
+        if (type === 'error' || type === 'warning' || type === 'info' || type === 'success') {
+            return type;
+        }
+        return 'success';
+    }
+
+    function showToast(message, type, options) {
+        var container = getContainer();
+        if (!container || !message) return null;
+
+        var kind = normalizeType(type);
+        var opts = options || {};
+        var duration = opts.duration !== undefined ? opts.duration : DEFAULT_DURATIONS[kind];
+
+        var el = document.createElement('div');
+        el.className = 'aura-toast aura-toast--' + kind;
+        el.dataset.toastType = kind;
+        if (kind === 'error' || kind === 'warning') {
+            el.setAttribute('role', 'alert');
+        }
+
+        el.innerHTML =
+            ICONS[kind] +
+            '<span class="aura-toast__text"></span>' +
+            '<button type="button" class="aura-toast__close" aria-label="Close notification">' +
+                '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">' +
+                    '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />' +
+                '</svg>' +
+            '</button>';
+        el.querySelector('.aura-toast__text').textContent = String(message);
+
+        container.appendChild(el);
+        bindToastLifecycle(el, duration);
+        return el;
+    }
+
+    function initServerToasts() {
+        var container = getContainer();
+        if (!container) return;
+        var serverToasts = container.querySelectorAll('.aura-toast');
+        serverToasts.forEach(function (toast, index) {
+            var kind = normalizeType(toast.dataset.toastType || 'info');
+            var baseDuration = DEFAULT_DURATIONS[kind];
+            var duration = baseDuration ? baseDuration + (index * 200) : null;
+            bindToastLifecycle(toast, duration);
+        });
+    }
+
+    window.AURA.toast = showToast;
+    window.AURA.dismissToast = dismissToast;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initServerToasts);
+    } else {
+        initServerToasts();
+    }
+})();
+</script>

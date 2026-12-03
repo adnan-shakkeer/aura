@@ -33,7 +33,7 @@
     </div>
 
     {# Export buttons — CSV and PDF #}
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
         <a href="{% url 'reports:sales_report_pdf' %}?{{ current_query_string }}"
            class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#141414] text-[#141414] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#141414] hover:text-white transition-colors rounded-sm">
             <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
@@ -99,12 +99,12 @@
     </div>
 
     {# B2 — Additional filters row #}
-    <div class="px-6 py-4 flex flex-wrap items-center gap-3">
+    <div class="px-4 sm:px-6 py-4 flex flex-wrap items-center gap-3">
         <span class="text-[9px] uppercase tracking-widest text-auraMuted font-semibold">Filter:</span>
 
         <select id="sel-payment-method"
                 onchange="updateSelectFilter('payment_method', this.value)"
-                class="bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
+                class="w-full sm:w-auto bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
             <option value="">All Payment Methods</option>
             {% for code, label in payment_method_choices %}
             <option value="{{ code }}" {% if payment_method == code %}selected{% endif %}>{{ label }}</option>
@@ -113,7 +113,7 @@
 
         <select id="sel-order-status"
                 onchange="updateSelectFilter('order_status', this.value)"
-                class="bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
+                class="w-full sm:w-auto bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
             <option value="">All Order Statuses</option>
             {% for code, label in order_status_choices %}
             <option value="{{ code }}" {% if order_status == code %}selected{% endif %}>{{ label }}</option>
@@ -122,7 +122,7 @@
 
         <select id="sel-payment-status"
                 onchange="updateSelectFilter('payment_status', this.value)"
-                class="bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
+                class="w-full sm:w-auto bg-white border border-auraBorder rounded-sm py-1.5 px-3 text-xs text-[#141414] focus:outline-none focus:border-auraGold">
             <option value="">All Payment Statuses</option>
             {% for code, label in payment_status_choices %}
             <option value="{{ code }}" {% if payment_status == code %}selected{% endif %}>{{ label }}</option>
@@ -130,7 +130,7 @@
         </select>
 
         <button type="button" onclick="submitReport()"
-                class="px-4 py-1.5 bg-[#141414] text-white text-[10px] uppercase tracking-widest font-semibold rounded-sm hover:bg-black transition-colors">
+                class="w-full sm:w-auto px-4 py-1.5 bg-[#141414] text-white text-[10px] uppercase tracking-widest font-semibold rounded-sm hover:bg-black transition-colors">
             Apply
         </button>
     </div>
@@ -139,10 +139,10 @@
 {# ================================================================== #}
 {# C. SALES OVERVIEW — 7 KPI CARDS                                    #}
 {# ================================================================== #}
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-6">
 
     {# Gross Sales — featured #}
-    <div class="col-span-2 md:col-span-1 bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
+    <div class="bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-6 sm:p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
         <div class="absolute -right-10 -top-10 w-32 h-32 bg-auraGold/5 rounded-full blur-2xl group-hover:bg-auraGold/10 transition-all duration-500"></div>
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4 relative z-10">Gross Sales</p>
         <h3 class="font-serif text-3xl text-[#141414] tracking-wide mb-6 relative z-10">₹{{ metrics.gross_sales|floatformat:2 }}</h3>
@@ -150,14 +150,14 @@
     </div>
 
     {# Discounts #}
-    <div class="bg-auraSurface border border-auraBorder rounded-sm p-8 hover:border-auraGold/50 transition-all duration-300">
+    <div class="bg-auraSurface border border-auraBorder rounded-sm p-6 sm:p-8 hover:border-auraGold/50 transition-all duration-300">
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4">Discounts</p>
         <h3 class="font-serif text-3xl text-[#141414] tracking-wide mb-6">₹{{ metrics.discounts|floatformat:2 }}</h3>
         <p class="text-[9px] uppercase tracking-widest text-auraMuted font-medium">Offers + Coupons</p>
     </div>
 
     {# Net Sales — featured #}
-    <div class="bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
+    <div class="bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-6 sm:p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
         <div class="absolute -right-10 -top-10 w-32 h-32 bg-auraGold/5 rounded-full blur-2xl group-hover:bg-auraGold/10 transition-all duration-500"></div>
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4 relative z-10">Net Sales</p>
         <h3 class="font-serif text-3xl text-[#141414] tracking-wide mb-6 relative z-10">₹{{ metrics.net_sales|floatformat:2 }}</h3>
@@ -165,7 +165,7 @@
     </div>
 
     {# Collected Revenue — white #}
-    <div class="bg-auraSurface border border-auraBorder rounded-sm p-8 hover:border-auraGold/50 transition-all duration-300">
+    <div class="bg-auraSurface border border-auraBorder rounded-sm p-6 sm:p-8 hover:border-auraGold/50 transition-all duration-300">
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4">Collected Revenue</p>
         <h3 class="font-serif text-3xl text-[#141414] tracking-wide mb-6">₹{{ metrics.collected_revenue|floatformat:2 }}</h3>
         <p class="text-[9px] uppercase tracking-widest text-auraMuted font-medium">After completed refunds</p>
@@ -173,17 +173,17 @@
 
 </div>
 
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mb-10">
 
     {# Total Orders #}
-    <div class="bg-auraSurface border border-auraBorder rounded-sm p-8 hover:border-auraGold/50 transition-all duration-300">
+    <div class="bg-auraSurface border border-auraBorder rounded-sm p-6 sm:p-8 hover:border-auraGold/50 transition-all duration-300">
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4">Total Orders</p>
         <h3 class="font-serif text-4xl text-[#141414] tracking-wide mb-6">{{ metrics.total_orders }}</h3>
         <p class="text-[9px] uppercase tracking-widest text-auraMuted font-medium">All orders in range</p>
     </div>
 
     {# Paid Orders — featured #}
-    <div class="bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
+    <div class="bg-[#FDFBF6] border border-auraGold/30 rounded-sm p-6 sm:p-8 shadow-lg relative overflow-hidden group hover:border-auraGold transition-all duration-300">
         <div class="absolute -right-10 -top-10 w-32 h-32 bg-auraGold/5 rounded-full blur-2xl group-hover:bg-auraGold/10 transition-all duration-500"></div>
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4 relative z-10">Paid Orders</p>
         <h3 class="font-serif text-4xl text-[#141414] tracking-wide mb-6 relative z-10">{{ metrics.paid_orders }}</h3>
@@ -191,7 +191,7 @@
     </div>
 
     {# Avg Collected / Paid Order — white #}
-    <div class="bg-auraSurface border border-auraBorder rounded-sm p-8 hover:border-auraGold/50 transition-all duration-300">
+    <div class="bg-auraSurface border border-auraBorder rounded-sm p-6 sm:p-8 hover:border-auraGold/50 transition-all duration-300">
         <p class="text-[10px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-4">Avg. per Paid Order</p>
         <h3 class="font-serif text-3xl text-[#141414] tracking-wide mb-6">₹{{ metrics.average_collected_per_paid_order|floatformat:2 }}</h3>
         <p class="text-[9px] uppercase tracking-widest text-auraMuted font-medium">Collected ÷ Paid Orders</p>
@@ -205,10 +205,10 @@
 <div class="bg-auraSurface border border-auraBorder rounded-sm mb-10 overflow-hidden">
 
     {# Chart header #}
-    <div class="px-8 py-6 border-b border-auraBorder flex flex-wrap items-center justify-between gap-4">
+    <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-auraBorder flex flex-wrap items-center justify-between gap-4">
         <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Sales Performance</h3>
 
-        <div class="flex items-center gap-6">
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
             {# Granularity toggle #}
             <div class="flex items-center border border-auraBorder rounded-sm bg-white overflow-hidden">
                 <button type="button" data-gran="daily"
@@ -240,7 +240,7 @@
     </div>
 
     {# Chart canvas #}
-    <div class="p-8">
+    <div class="p-4 sm:p-8">
         <div id="chart-empty-revenue" class="hidden py-16 text-center text-auraMuted text-xs tracking-widest uppercase tracking-widest">
             No revenue data available for this period.
         </div>
@@ -253,7 +253,7 @@
     </div>
 
     {# Chart footnote #}
-    <div class="px-8 pb-5 text-[9px] uppercase tracking-widest text-auraMuted">
+    <div class="px-5 sm:px-8 pb-5 text-[9px] uppercase tracking-widest text-auraMuted">
         Revenue = Collected (PAID, net of completed refunds).&nbsp;
         Units = Non-cancelled, non-returned items.&nbsp;
         Date = Order creation date (Asia/Kolkata).

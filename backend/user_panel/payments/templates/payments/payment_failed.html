@@ -1,76 +1,273 @@
 {% extends "user_panel/base.html" %}
 {% load static %}
 
-{% block title %}Payment Failed | AURA{% endblock %}
+{% block title %}Payment Not Completed | AURA{% endblock %}
+
+{% block extra_css %}
+{% include "user_panel/includes/result_page_fonts.html" %}
+<style>
+    .order-fail-stage {
+        background:
+            radial-gradient(ellipse 55% 65% at 10% 10%, rgba(212, 197, 176, 0.30) 0%, rgba(212, 197, 176, 0) 68%),
+            radial-gradient(ellipse 60% 70% at 92% 92%, rgba(235, 214, 212, 0.45) 0%, rgba(235, 214, 212, 0) 72%),
+            #F8F5F0;
+    }
+
+    .order-fail-card {
+        background:
+            radial-gradient(ellipse 75% 42% at 50% -6%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 64%),
+            #FDFBF7;
+        box-shadow:
+            0 32px 90px -38px rgba(72, 42, 42, 0.24),
+            0 2px 12px rgba(66, 51, 32, 0.04);
+    }
+
+    @keyframes fail-card-rise {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .order-fail-enter {
+        animation: fail-card-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .fail-seal {
+        position: relative;
+        display: grid;
+        place-items: center;
+        height: 6.75rem;
+        width: 6.75rem;
+    }
+
+    .fail-seal__halo {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        background: radial-gradient(circle, rgba(251, 242, 242, 0.95) 0%, rgba(235, 210, 210, 0.58) 50%, rgba(231, 201, 201, 0) 74%);
+        animation: fail-halo-in 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .fail-seal__arc {
+        position: absolute;
+        inset: 0.45rem;
+        height: calc(100% - 0.9rem);
+        width: calc(100% - 0.9rem);
+        transform: rotate(-118deg);
+    }
+
+    .fail-seal__arc-path {
+        stroke-dasharray: 0.82 0.18;
+        stroke-dashoffset: 0.82;
+        animation: fail-arc-draw 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s forwards;
+    }
+
+    .fail-seal__core {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 4.5rem;
+        width: 4.5rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(231, 201, 201, 0.92);
+        background: linear-gradient(155deg, #FFFDFC 0%, #FBF2F2 100%);
+        box-shadow:
+            0 12px 26px -14px rgba(140, 51, 58, 0.28),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        transform: scale(0.84);
+        animation: fail-core-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+    }
+
+    .fail-seal__glyph {
+        height: 1.55rem;
+        width: 1.55rem;
+        color: #8C333A;
+    }
+
+    .fail-seal__stroke-a,
+    .fail-seal__stroke-b {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+    }
+
+    .fail-seal__stroke-a {
+        animation: fail-stroke-draw 0.38s ease-out 0.35s forwards;
+    }
+
+    .fail-seal__stroke-b {
+        animation: fail-stroke-draw 0.38s ease-out 0.50s forwards;
+    }
+
+    @keyframes fail-halo-in {
+        from { opacity: 0; transform: scale(0.76); }
+        to { opacity: 0.92; transform: scale(1); }
+    }
+
+    @keyframes fail-arc-draw {
+        from { stroke-dashoffset: 0.82; }
+        to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fail-core-in {
+        from { opacity: 0; transform: scale(0.84); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fail-stroke-draw {
+        from { stroke-dashoffset: 1; }
+        to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .order-fail-enter,
+        .fail-seal__halo,
+        .fail-seal__arc-path,
+        .fail-seal__core,
+        .fail-seal__stroke-a,
+        .fail-seal__stroke-b {
+            animation: none;
+            opacity: 1;
+            transform: none;
+            stroke-dashoffset: 0;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<main class="relative isolate overflow-hidden bg-auraIvory py-12 sm:py-16 lg:py-20">
+<section class="order-fail-stage relative isolate overflow-hidden py-12 sm:py-16 lg:py-20 min-h-[calc(100vh-80px)] flex items-center">
     <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div class="absolute -left-40 top-8 h-96 w-96 rounded-full bg-[#E7DBC9]/40 blur-3xl"></div>
         <div class="absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#F3E4E1]/50 blur-3xl"></div>
         <div class="absolute left-1/3 top-0 h-64 w-64 rounded-full bg-white/70 blur-3xl"></div>
     </div>
 
-    <div class="mx-auto max-w-2xl px-4 sm:px-6">
-        <article class="relative overflow-hidden rounded-[26px] border border-white/90 bg-[#FEFCF8] px-5 py-10 shadow-[0_32px_90px_-38px_rgba(66,51,32,0.42)] sm:rounded-[32px] sm:px-10 sm:py-12">
-            <div class="flex flex-col items-center text-center">
-                <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[#E7C9C4] bg-[#FBEDEB] text-[#B04A3F]" aria-hidden="true">
-                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5m0 3.5h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                </span>
+    <div class="mx-auto w-full max-w-2xl px-4 sm:px-6">
+        <article class="order-fail-card order-fail-enter relative overflow-hidden rounded-[26px] border border-auraBorder px-5 py-10 sm:rounded-[32px] sm:px-10 sm:py-12">
+            <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#CFA2A5]/60 to-transparent" aria-hidden="true"></div>
 
-                <p class="mt-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneDark sm:text-[11px]">
-                    Online Payment
-                </p>
-                <h1 class="mt-3 font-serif text-[1.9rem] font-normal uppercase leading-[1.12] tracking-[0.06em] text-auraBlack sm:text-4xl">
-                    Payment Failed
+            <div class="flex flex-col items-center text-center">
+                <div class="fail-seal" aria-hidden="true">
+                    <span class="fail-seal__halo"></span>
+                    <svg class="fail-seal__arc" viewBox="0 0 100 100" fill="none">
+                        <circle cx="50" cy="50" r="46" stroke="rgba(191, 169, 143, 0.25)" stroke-width="0.9" stroke-dasharray="2 3" />
+                        <circle class="fail-seal__arc-path" cx="50" cy="50" r="46" stroke="#9E3B42" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round" pathLength="1" />
+                    </svg>
+                    <span class="fail-seal__core">
+                        {% if can_retry and order.payment_status == 'PENDING' %}
+                        <svg class="fail-seal__glyph" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path class="fail-seal__stroke-a" pathLength="1" stroke-linecap="round" d="M12 7.5v5.25" />
+                            <path class="fail-seal__stroke-b" pathLength="1" stroke-linecap="round" d="M12 16.5h.01" />
+                        </svg>
+                        {% else %}
+                        <svg class="fail-seal__glyph" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                            <path class="fail-seal__stroke-a" pathLength="1" stroke-linecap="round" d="m8.25 8.25 7.5 7.5" />
+                            <path class="fail-seal__stroke-b" pathLength="1" stroke-linecap="round" d="m15.75 8.25-7.5 7.5" />
+                        </svg>
+                        {% endif %}
+                    </span>
+                </div>
+
+                {% if can_retry and order.payment_status == 'PENDING' %}
+                <div class="mt-6 inline-flex items-center gap-3">
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneText sm:text-[11px]">
+                        Payment Verification
+                    </p>
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                </div>
+                <h1 class="mt-3 font-result-display text-[2.15rem] font-normal leading-[1.1] tracking-[-0.015em] text-auraBlack sm:text-[2.85rem]">
+                    Payment hasn't been confirmed yet
                 </h1>
-                <p class="mx-auto mt-4 max-w-md text-[13px] leading-7 text-auraMuted sm:text-sm">
-                    {% if can_retry %}
-                        We couldn't complete the online payment for Order #{{ order.order_number }}. Your order is saved and its items are reserved for a limited time. You can retry the secure payment below, subject to the reservation window.
-                    {% else %}
-                        We couldn't complete the online payment for Order #{{ order.order_number }}. This payment window is no longer available. If a payment was deducted, AURA will verify it and process any eligible refund manually.
-                    {% endif %}
+                <p class="font-result-body mx-auto mt-4 max-w-md text-[13.5px] font-light leading-7 text-auraMuted sm:text-[14.5px]">
+                    We have not received final confirmation for Order #{{ order.order_number }}. Your order remains saved and items stay reserved for a limited time while you retry or complete payment below.
                 </p>
+                {% elif can_retry %}
+                <div class="mt-6 inline-flex items-center gap-3">
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneText sm:text-[11px]">
+                        Online Payment
+                    </p>
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                </div>
+                <h1 class="mt-3 font-result-display text-[2.15rem] font-normal leading-[1.1] tracking-[-0.015em] text-auraBlack sm:text-[2.85rem]">
+                    We couldn't complete this payment
+                </h1>
+                <p class="font-result-body mx-auto mt-4 max-w-md text-[13.5px] font-light leading-7 text-auraMuted sm:text-[14.5px]">
+                    Your recent payment attempt for Order #{{ order.order_number }} did not go through. Your order is saved with items reserved for a limited time, so you can safely retry below.
+                </p>
+                {% else %}
+                <div class="mt-6 inline-flex items-center gap-3">
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneText sm:text-[11px]">
+                        Payment Window
+                    </p>
+                    <span class="h-px w-5 bg-auraChampagne" aria-hidden="true"></span>
+                </div>
+                <h1 class="mt-3 font-result-display text-[2.15rem] font-normal leading-[1.1] tracking-[-0.015em] text-auraBlack sm:text-[2.85rem]">
+                    This payment could not be completed
+                </h1>
+                <p class="font-result-body mx-auto mt-4 max-w-md text-[13.5px] font-light leading-7 text-auraMuted sm:text-[14.5px]">
+                    We couldn't complete the online payment for Order #{{ order.order_number }}, and this payment window is no longer active. If an amount was debited, AURA will verify it and process any eligible refund.
+                </p>
+                {% endif %}
             </div>
 
-            <dl class="mx-auto mt-8 grid max-w-md grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#EDE4D8] bg-[#E9E0D3] sm:grid-cols-2">
-                <div class="min-w-0 bg-[#FBF8F2] px-5 py-4">
-                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A]">Order Number</dt>
-                    <dd class="mt-1.5 max-w-full whitespace-normal break-words text-[13px] font-semibold tracking-[0.015em] text-auraBlack [overflow-wrap:anywhere]">{{ order.order_number }}</dd>
+            <dl class="mx-auto mt-8 grid max-w-lg grid-cols-1 gap-px overflow-hidden rounded-2xl border border-auraBorder bg-auraBorder sm:grid-cols-3">
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Order Number</dt>
+                    <dd class="mt-1.5 max-w-full whitespace-normal break-words text-[12.5px] font-semibold tracking-[0.015em] text-auraBlack [overflow-wrap:anywhere]">{{ order.order_number }}</dd>
                 </div>
-                <div class="min-w-0 bg-[#FBF8F2] px-5 py-4">
-                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9A948A]">Amount</dt>
-                    <dd class="mt-1.5 text-[13px] font-semibold text-auraBlack">₹{{ order.total|floatformat:2 }}</dd>
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Order Amount</dt>
+                    <dd class="mt-1 font-result-figures text-xl font-medium text-auraBlack">&#8377;{{ order.total|floatformat:2 }}</dd>
+                </div>
+                <div class="min-w-0 bg-auraIvory/90 px-4 py-4">
+                    <dt class="text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Payment Status</dt>
+                    <dd class="mt-1.5">
+                        <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] {% if order.payment_status == 'PENDING' %}border-[#E3C9A8] bg-[#FDF6EA] text-auraWarning{% else %}border-[#E7C9C9] bg-[#FBF2F2] text-[#8C333A]{% endif %}">
+                            {{ order.get_payment_status_display }}
+                        </span>
+                    </dd>
                 </div>
             </dl>
 
-            {% if latest_attempt and latest_attempt.failure_description %}
-            <p class="mx-auto mt-4 max-w-md text-center text-[11px] leading-relaxed text-auraMuted">
-                {{ latest_attempt.failure_description }}
-            </p>
-            {% endif %}
-
-            {% if refunds %}
-            <div class="mx-auto mt-6 max-w-md rounded-xl border border-[#E3C9A8] bg-[#FDF6EA] p-4 text-xs leading-relaxed text-[#8A5A22]">
-                A refund is being tracked for this order. Refunds are processed manually by AURA through Razorpay and may take 5–7 business days after approval.
+            {% if latest_attempt and latest_attempt.status == 'FAILED' and latest_attempt.failure_description %}
+            <div class="mx-auto mt-5 max-w-lg rounded-xl border border-auraBorder/90 bg-auraIvory/80 px-4 py-3 text-center">
+                <p class="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-auraChampagneText">Payment Note</p>
+                <p class="font-result-body mt-1 text-xs leading-relaxed text-auraMuted">
+                    {% if latest_attempt.failure_code == 'order_creation_failed' or latest_attempt.failure_code == 'order_creation_invalid_response' %}
+                        Our payment partner was temporarily unable to start this session. No amount was captured for this attempt.
+                    {% elif ' ' in latest_attempt.failure_description and ':' not in latest_attempt.failure_description and 'exception' not in latest_attempt.failure_description|lower and 'http' not in latest_attempt.failure_description|lower %}
+                        {{ latest_attempt.failure_description }}
+                    {% else %}
+                        The transaction was interrupted or declined by your bank or payment provider. You may try again with the same or another payment method.
+                    {% endif %}
+                </p>
             </div>
             {% endif %}
 
-            <div class="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
+            {% if refunds %}
+            <div class="mx-auto mt-5 max-w-lg rounded-2xl border border-[#E3C9A8] bg-[#FDF6EA] p-4 text-xs leading-relaxed text-auraWarning">
+                A refund is being tracked for this order. Refunds are verified and processed by AURA through Razorpay and typically reflect within 5&ndash;7 business days after approval.
+            </div>
+            {% endif %}
+
+            <div class="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row">
                 {% if can_retry and razorpay_enabled %}
                 <button
                     type="button"
                     id="retry-payment-btn"
-                    class="inline-flex h-14 flex-1 items-center justify-center rounded-md bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white transition-colors duration-300 hover:bg-auraDark disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
+                    class="inline-flex h-13 flex-1 items-center justify-center rounded-full bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraIvory shadow-aura-subtle transition-all duration-300 hover:bg-auraDark hover:shadow-aura-button disabled:cursor-not-allowed disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14"
                 >
                     Retry Payment
                 </button>
                 {% endif %}
                 <a
                     href="{{ back_url }}"
-                    class="inline-flex h-14 flex-1 items-center justify-center rounded-md border border-auraBlack/25 bg-transparent px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-colors duration-300 hover:border-auraBlack/50 hover:bg-auraBlack/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
+                    class="inline-flex h-13 flex-1 items-center justify-center rounded-full border border-auraBlack/75 bg-transparent px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-auraBlack transition-all duration-300 hover:bg-auraBlack hover:text-auraIvory focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream sm:h-14"
                 >
                     {{ back_label }}
                 </a>
@@ -78,16 +275,16 @@
 
             <p
                 id="retry-payment-error"
-                class="mx-auto mt-4 hidden max-w-md text-center text-xs leading-relaxed text-[#B04A3F]"
+                class="mx-auto mt-4 hidden max-w-lg text-center text-xs leading-relaxed text-[#8C333A]"
                 role="alert"
             ></p>
 
-            <p class="mx-auto mt-6 max-w-md text-center text-[11px] leading-relaxed text-auraMuted">
-                Need help? Contact AURA support with your order number. Never share your card, UPI PIN, OTP, or payment credentials.
+            <p class="font-result-body mx-auto mt-6 max-w-md text-center text-[11px] font-light leading-relaxed text-auraMuted">
+                Need help? Contact AURA support with your order number. Never share your card details, UPI PIN, OTP, or payment credentials.
             </p>
         </article>
     </div>
-</main>
+</section>
 {% endblock %}
 
 {% block extra_js %}

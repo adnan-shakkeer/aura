@@ -9,6 +9,8 @@
     <span class="text-auraBlack font-semibold">Edit Profile</span>
 {% endblock %}
 
+{% block page_eyebrow %}Profile Settings{% endblock %}
+
 {% block page_title %}Edit Profile{% endblock %}
 
 {% block page_description %}Update your personal information and profile image.{% endblock %}
@@ -34,9 +36,9 @@
     <!-- ========================================================= -->
     <!-- 1. PROFILE IMAGE EDITOR CARD -->
     <!-- ========================================================= -->
-    <div class="bg-white border border-auraBorder rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-subtle">
+    <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-card">
         
-        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-6">
+        <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-semibold mb-6">
             Profile Image
         </span>
 
@@ -44,7 +46,7 @@
 
             <!-- Profile Image / Avatar Preview Container -->
             <div class="flex-shrink-0">
-                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-auraBorder bg-[#F4F1EC] flex items-center justify-center shadow-inner relative">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-auraChampagne/60 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] flex items-center justify-center shadow-aura-subtle relative">
                     
                     <!-- Saved / Selected Profile Image -->
                     <img
@@ -61,7 +63,7 @@
                         id="profile-image-placeholder"
                         class="w-full h-full items-center justify-center {% if profile.profile_image %}hidden{% else %}flex{% endif %}"
                     >
-                        <span class="font-serif text-3xl sm:text-4xl text-auraMuted/80 select-none">
+                        <span class="font-serif text-3xl sm:text-4xl text-auraChampagneText select-none">
                             {{ full_name|default:profile.full_name|first|upper }}
                         </span>
                     </div>
@@ -82,7 +84,8 @@
                         class="block w-full text-xs text-auraMuted
                                file:mr-4
                                file:py-2.5
-                               file:px-5
+                               file:px-6
+                               file:rounded-full
                                file:border
                                file:border-auraBlack
                                file:bg-transparent
@@ -90,9 +93,9 @@
                                file:text-[11px]
                                file:uppercase
                                file:tracking-[0.18em]
-                               file:font-medium
+                               file:font-semibold
                                hover:file:bg-auraBlack
-                               hover:file:text-white
+                               hover:file:text-auraIvory
                                file:transition-all
                                file:duration-200
                                file:cursor-pointer
@@ -106,8 +109,8 @@
 
                 <!-- Profile Image Validation Error -->
                 {% if errors.profile_image %}
-                    <p class="text-xs text-[#A05A44] font-medium flex items-center gap-1.5 pt-1">
-                        <svg class="w-4 h-4 text-[#A05A44] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <p class="text-xs text-[#8C333A] font-medium flex items-center gap-1.5 pt-1">
+                        <svg class="w-4 h-4 text-[#8C333A] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
                         </svg>
                         {{ errors.profile_image }}
@@ -121,7 +124,7 @@
                     <button
                         type="button"
                         id="clear-image-selection"
-                        class="hidden inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-auraMuted hover:text-auraBlack transition-colors duration-200"
+                        class="hidden inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-auraMuted hover:text-auraBlack transition-colors duration-200 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                     >
                         <svg class="w-3.5 h-3.5 stroke-[1.8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -134,7 +137,7 @@
                         <button
                             type="button"
                             id="remove-profile-image"
-                            class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-[#A05A44] hover:text-auraBlack transition-colors duration-200"
+                            class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-medium text-[#8C333A] hover:text-auraBlack transition-colors duration-200 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                         >
                             <svg class="w-3.5 h-3.5 stroke-[1.8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0"/>
@@ -155,7 +158,7 @@
     <!-- ========================================================= -->
     <!-- 2. PERSONAL DETAILS FORM CARD -->
     <!-- ========================================================= -->
-    <div class="bg-white border border-auraBorder rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-subtle space-y-8">
+    <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 lg:p-10 shadow-aura-card space-y-8">
         
         <h2 class="font-serif text-xl sm:text-2xl text-auraBlack font-normal tracking-tight">
             Personal Details
@@ -167,7 +170,7 @@
                 for="full_name"
                 class="block text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-auraMuted font-semibold mb-2.5"
             >
-                Full Name <span class="text-[#A05A44]">*</span>
+                Full Name <span class="text-[#8C333A]">*</span>
             </label>
 
             <input
@@ -178,12 +181,12 @@
                 placeholder="Enter your full name"
                 maxlength="100"
                 required
-                class="w-full border border-auraBorder bg-white px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 focus:outline-none focus:border-auraBlack transition-all duration-200 rounded-lg {% if errors.full_name %}border-[#A05A44] focus:border-[#A05A44]{% endif %}"
+                class="w-full border border-auraBorder bg-auraIvory/80 px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 focus:outline-none focus:border-auraBlack transition-all duration-200 rounded-lg {% if errors.full_name %}border-[#8C333A] focus:border-[#8C333A]{% endif %}"
             >
 
             {% if errors.full_name %}
-                <p class="mt-2 text-xs text-[#A05A44] font-medium flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-[#A05A44] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <p class="mt-2 text-xs text-[#8C333A] font-medium flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-[#8C333A] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
                     </svg>
                     {{ errors.full_name }}
@@ -212,12 +215,12 @@
                 placeholder="Enter your 10-digit mobile number"
                 maxlength="10"
                 inputmode="numeric"
-                class="w-full border border-auraBorder bg-white px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 focus:outline-none focus:border-auraBlack transition-all duration-200 rounded-lg {% if errors.mobile_number %}border-[#A05A44] focus:border-[#A05A44]{% endif %}"
+                class="w-full border border-auraBorder bg-auraIvory/80 px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 focus:outline-none focus:border-auraBlack transition-all duration-200 rounded-lg {% if errors.mobile_number %}border-[#8C333A] focus:border-[#8C333A]{% endif %}"
             >
 
             {% if errors.mobile_number %}
-                <p class="mt-2 text-xs text-[#A05A44] font-medium flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-[#A05A44] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <p class="mt-2 text-xs text-[#8C333A] font-medium flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-[#8C333A] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z"/>
                     </svg>
                     {{ errors.mobile_number }}
@@ -238,9 +241,9 @@
                 type="email"
                 value="{{ user.email }}"
                 disabled
-                class="w-full border border-auraBorder/60 bg-[#F9F7F4] px-4 py-3.5 text-sm text-auraMuted cursor-not-allowed rounded-lg"
+                class="w-full border border-auraBorder/60 bg-auraBone/70 px-4 py-3.5 text-sm text-auraMuted cursor-not-allowed rounded-lg"
             >
-            <p class="mt-2 text-xs text-auraMuted/70 font-light">
+            <p class="mt-2 text-xs text-auraMuted/80 font-light">
                 Email address cannot be changed from profile settings.
             </p>
         </div>
@@ -255,14 +258,14 @@
         
         <button
             type="submit"
-            class="inline-flex items-center justify-center bg-auraBlack text-white px-8 py-3.5 text-[11px] uppercase tracking-[0.2em] font-medium hover:bg-black/80 transition-all duration-200 shadow-aura-button"
+            class="inline-flex items-center justify-center rounded-full bg-auraBlack text-auraIvory px-9 py-3.5 text-[11px] uppercase tracking-[0.22em] font-semibold hover:bg-auraDark transition-all duration-200 shadow-aura-subtle hover:shadow-aura-button active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory"
         >
             Save Changes
         </button>
 
         <a
             href="{% url 'profile' %}"
-            class="inline-flex items-center justify-center text-xs uppercase tracking-[0.18em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 transition-colors py-2"
+            class="inline-flex items-center justify-center text-xs uppercase tracking-[0.18em] font-medium text-auraMuted hover:text-auraBlack underline underline-offset-4 transition-colors py-2 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
         >
             Cancel
         </a>

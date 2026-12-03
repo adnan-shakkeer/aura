@@ -7,12 +7,12 @@
 
 <!-- Page Header -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6 max-w-4xl">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">Add Product</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">Add Product</h2>
             <p class="text-sm text-[#6E6A63]">Create a new fragrance product with its first purchasable variant.</p>
         </div>
-        <a href="{% url 'products:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+        <a href="{% url 'products:list' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm whitespace-nowrap">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Products
         </a>
     </div>
@@ -24,10 +24,10 @@
 
     <!-- SECTION A: Product Information -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Product Information</h3>
         </div>
-        <div class="p-8 space-y-6">
+        <div class="p-5 sm:p-8 space-y-6">
             <!-- Product Name -->
             <div>
                 <label for="name" class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Product Name <span class="text-[#B42318]">*</span></label>
@@ -117,13 +117,13 @@
 
     <!-- SECTION B: Variations Setup -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0] flex items-center justify-between">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0] flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Variations Setup</h3>
             <span class="text-[10px] uppercase tracking-widest text-[#A8A29A] font-medium">First variant required</span>
         </div>
-        <div class="p-8">
+        <div class="p-5 sm:p-8">
             <!-- Empty state -->
-            <div id="variant-empty" class="flex flex-col items-center justify-center py-8">
+            <div id="variant-empty" class="flex flex-col items-center justify-center py-6 sm:py-8 text-center">
                 <div class="w-16 h-16 rounded-full bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center mb-4">
                     <i data-lucide="layers" class="w-6 h-6 text-[#6E6A63]"></i>
                 </div>
@@ -136,14 +136,14 @@
 
             <!-- Variant summary (shown after modal confirm) -->
             <div id="variant-summary" class="hidden">
-                <div class="flex items-center gap-5 border border-[#E8E5DF] rounded-sm p-5">
-                    <img id="summary-image" src="" alt="Variant primary image" class="w-20 h-20 rounded-sm object-cover border border-[#E8E5DF] shrink-0">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 border border-[#E8E5DF] rounded-sm p-4 sm:p-5">
+                    <img id="summary-image" src="" alt="Variant primary image" class="w-16 h-16 sm:w-20 sm:h-20 rounded-sm object-cover border border-[#E8E5DF] shrink-0">
                     <div class="min-w-0 flex-1">
                         <p class="font-serif text-xl text-[#141414]"><span id="summary-size">—</span></p>
                         <p class="text-xs text-[#6E6A63] mt-1">SKU: <span id="summary-sku" class="text-[#141414] font-medium">—</span></p>
                         <p class="text-xs text-[#6E6A63] mt-0.5"><span id="summary-price">—</span> · Stock: <span id="summary-stock">—</span> · <span id="summary-status">—</span> · <span id="summary-count">—</span></p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-2 shrink-0 ml-auto">
                         <button type="button" onclick="openVariantModal()" title="Edit variant" aria-label="Edit variant" class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors">
                             <i data-lucide="pencil" class="w-4 h-4"></i>
                         </button>
@@ -158,20 +158,20 @@
     </div>
 
     <!-- Bottom Actions -->
-    <div class="flex justify-end gap-4 mb-10">
-        <a href="{% url 'products:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+    <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4 mb-10">
+        <a href="{% url 'products:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm text-center">
             Cancel
         </a>
-        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center gap-2 disabled:opacity-60">
+        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center justify-center gap-2 disabled:opacity-60">
             <span id="submit-text">Create Product</span>
             <i data-lucide="loader-2" class="w-3 h-3 animate-spin hidden" id="submit-spinner"></i>
         </button>
     </div>
 
     <!-- First Variant Modal (fields belong to #product-form; submitted together) -->
-    <div id="variant-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div id="variant-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="variant-modal-title">
         <div class="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm modal-backdrop"></div>
-        <div class="relative bg-white backdrop-blur-md border border-[#E8E5DF] shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-2xl p-8 transform scale-95 opacity-0 transition-all duration-300 modal-panel max-h-[90vh] overflow-y-auto">
+        <div class="relative bg-white backdrop-blur-md border border-[#E8E5DF] shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-2xl p-5 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 modal-panel max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="font-serif text-2xl text-[#141414] tracking-wide" id="variant-modal-title">Add First Variant</h3>
                 <button type="button" class="close-variant-modal text-[#6E6A63] hover:text-[#141414] transition-colors" aria-label="Close variant modal">
@@ -217,13 +217,13 @@
                 <div class="md:col-span-2">
                     <label for="variant_images" class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Product Images (3–5) <span class="text-[#B42318]">*</span></label>
                     <div id="variant-images-list" class="flex flex-wrap gap-3 mb-3 min-h-[5rem]"></div>
-                    <label for="variant_images" id="dropzone_variant_images" class="block border border-dashed border-[#C9C4BB] rounded-sm p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
+                    <label for="variant_images" id="dropzone_variant_images" class="block border border-dashed border-[#C9C4BB] rounded-sm p-4 sm:p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
                         <input type="file" id="variant_images" name="variant_images" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" aria-label="Select variant images">
-                        <div id="placeholder_variant_images" class="flex items-center gap-4">
+                        <div id="placeholder_variant_images" class="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
                             <div class="w-16 h-16 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center shrink-0">
                                 <i data-lucide="image" class="w-5 h-5 text-[#A8A29A]"></i>
                             </div>
-                            <div>
+                            <div class="min-w-0">
                                 <p class="text-sm text-[#141414] font-medium">Click to select 3–5 images</p>
                                 <p class="text-xs text-[#6E6A63] mt-1">JPEG, PNG or WebP · Each new image opens in the Image Editor · Drag to reorder, first image is primary</p>
                             </div>
@@ -233,7 +233,7 @@
                 </div>
             </div>
 
-            <div class="mt-8 flex justify-end gap-4">
+            <div class="mt-8 flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4">
                 <button type="button" class="close-variant-modal px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
                     Cancel
                 </button>
@@ -513,10 +513,7 @@
                 }
 
                 if (response.ok && data && data.success) {
-                    showAdminToast(data.message || 'Product created successfully!', 'success');
-                    setTimeout(() => {
-                        window.location.href = "{% url 'products:list' %}";
-                    }, 1200);
+                    window.location.href = "{% url 'products:list' %}";
                 } else if (data && data.errors) {
                     Object.entries(data.errors).forEach(([field, msg]) => {
                         showError(field, msg);

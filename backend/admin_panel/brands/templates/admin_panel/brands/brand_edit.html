@@ -7,12 +7,12 @@
 
 <!-- Page Header -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6 max-w-4xl">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">Edit Brand</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">Edit Brand</h2>
             <p class="text-sm text-[#6E6A63]">Update the brand information and presentation details.</p>
         </div>
-        <a href="{% url 'brands:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+        <a href="{% url 'brands:list' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm whitespace-nowrap">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Brands
         </a>
     </div>
@@ -24,10 +24,10 @@
 
     <!-- SECTION A: Basic Information -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Basic Information</h3>
         </div>
-        <div class="p-8 space-y-6">
+        <div class="p-5 sm:p-8 space-y-6">
             <!-- Brand Name -->
             <div>
                 <label for="name" class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Brand Name <span class="text-[#B42318]">*</span></label>
@@ -61,14 +61,14 @@
 
     <!-- SECTION B: Brand Listing Content -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Brand Listing Content</h3>
         </div>
-        <div class="p-8 space-y-6">
+        <div class="p-5 sm:p-8 space-y-6">
             <!-- Listing Image -->
             <div>
                 <span class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Current Listing Image</span>
-                <div class="flex items-center gap-5 mb-4">
+                <div class="flex items-center gap-4 sm:gap-5 mb-4">
                     {% if brand.listing_image %}
                     <img id="current_listing_image" src="{{ brand.listing_image.url }}" alt="{{ brand.name }} listing image" class="w-20 h-20 rounded-sm object-cover border border-[#E8E5DF] shrink-0">
                     {% else %}
@@ -78,7 +78,7 @@
                     {% endif %}
                     <p class="text-xs text-[#6E6A63]">This image is currently saved. Choosing a file below will replace it on save.</p>
                 </div>
-                <label for="listing_image" id="dropzone_listing_image" class="flex items-center gap-5 border border-dashed border-[#C9C4BB] rounded-sm p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
+                <label for="listing_image" id="dropzone_listing_image" class="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 border border-dashed border-[#C9C4BB] rounded-sm p-4 sm:p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
                     <input type="file" id="listing_image" name="listing_image" accept="image/jpeg,image/png,image/webp" class="sr-only" aria-label="Replace listing image">
                     <img id="preview_listing_image" src="" alt="New listing image preview" class="hidden w-20 h-20 rounded-sm object-cover border border-[#A8842C]/50 shrink-0">
                     <div id="placeholder_listing_image" class="w-20 h-20 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center shrink-0">
@@ -108,14 +108,14 @@
 
     <!-- SECTION C: Brand Hero Content -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Brand Hero Content</h3>
         </div>
-        <div class="p-8 space-y-6">
+        <div class="p-5 sm:p-8 space-y-6">
             <!-- Hero Image -->
             <div>
                 <span class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">Current Hero Image</span>
-                <div class="flex items-center gap-5 mb-4">
+                <div class="flex items-center gap-4 sm:gap-5 mb-4">
                     {% if brand.hero_image %}
                     <img id="current_hero_image" src="{{ brand.hero_image.url }}" alt="{{ brand.name }} hero image" class="w-20 h-20 rounded-sm object-cover border border-[#E8E5DF] shrink-0">
                     {% else %}
@@ -125,7 +125,7 @@
                     {% endif %}
                     <p class="text-xs text-[#6E6A63]">This image is currently saved. Choosing a file below will replace it on save.</p>
                 </div>
-                <label for="hero_image" id="dropzone_hero_image" class="flex items-center gap-5 border border-dashed border-[#C9C4BB] rounded-sm p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
+                <label for="hero_image" id="dropzone_hero_image" class="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 border border-dashed border-[#C9C4BB] rounded-sm p-4 sm:p-5 cursor-pointer hover:border-[#A8842C]/60 transition-colors bg-white">
                     <input type="file" id="hero_image" name="hero_image" accept="image/jpeg,image/png,image/webp" class="sr-only" aria-label="Replace hero image">
                     <img id="preview_hero_image" src="" alt="New hero image preview" class="hidden w-20 h-20 rounded-sm object-cover border border-[#A8842C]/50 shrink-0">
                     <div id="placeholder_hero_image" class="w-20 h-20 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center shrink-0">
@@ -152,10 +152,10 @@
 
     <!-- SECTION D: Visibility -->
     <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-        <div class="px-8 py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
+        <div class="px-5 sm:px-8 py-5 sm:py-6 border-b border-[#E8E5DF] bg-[#F7F5F0]">
             <h3 class="text-[11px] uppercase tracking-[0.2em] text-[#141414] font-semibold">Visibility</h3>
         </div>
-        <div class="p-8">
+        <div class="p-5 sm:p-8">
             <label class="flex items-center gap-3 cursor-pointer group w-fit">
                 <span class="relative flex items-center">
                     <input type="checkbox" id="is_listed" name="is_listed" class="peer sr-only" {% if brand.is_listed %}checked{% endif %}>
@@ -168,11 +168,11 @@
     </div>
 
     <!-- SECTION E: Form Actions -->
-    <div class="flex justify-end gap-4 mb-10">
-        <a href="{% url 'brands:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+    <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4 mb-10">
+        <a href="{% url 'brands:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm text-center">
             Cancel
         </a>
-        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center gap-2 disabled:opacity-60">
+        <button type="submit" id="submit-btn" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center justify-center gap-2 disabled:opacity-60">
             <span id="submit-text">Save Changes</span>
             <i data-lucide="loader-2" class="w-3 h-3 animate-spin hidden" id="submit-spinner"></i>
         </button>
@@ -303,20 +303,18 @@
                     }
                 });
 
-                const data = await response.json();
+                const contentType = response.headers.get('content-type') || '';
+                const data = contentType.includes('application/json') ? await response.json() : null;
 
-                if (response.ok && data.success) {
-                    showAdminToast(data.message || 'Brand updated successfully!', 'success');
-                    setTimeout(() => {
-                        window.location.href = "{% url 'brands:list' %}";
-                    }, 1200);
-                } else if (data.errors) {
+                if (response.ok && data && data.success) {
+                    window.location.href = "{% url 'brands:list' %}";
+                } else if (data && data.errors) {
                     Object.entries(data.errors).forEach(([field, msg]) => {
                         showError(field, msg);
                     });
                     showAdminToast('Please fix the highlighted errors.', 'error');
                 } else {
-                    showAdminToast(data.message || 'Could not update brand.', 'error');
+                    showAdminToast((data && data.message) || 'Could not update brand.', 'error');
                 }
             } catch (error) {
                 console.error('Error updating brand:', error);

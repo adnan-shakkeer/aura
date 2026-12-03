@@ -66,28 +66,18 @@
             -webkit-text-fill-color: #141414 !important;
             transition: background-color 5000s ease-in-out 0s;
         }
-
-        /* Glassmorphism for Toast */
-        .glass-toast {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
     </style>
 </head>
-<body class="bg-auraDark font-sans text-auraText min-h-screen flex items-center justify-center relative overflow-hidden selection:bg-auraGold selection:text-auraDark">
+<body class="bg-auraDark font-sans text-auraText min-h-screen flex items-center justify-center relative overflow-x-hidden overflow-y-auto py-8 selection:bg-auraGold selection:text-auraDark">
 
     <!-- Ambient Glow Background -->
     <div class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none opacity-20">
         <div class="w-[600px] h-[600px] bg-auraGold rounded-full blur-[120px] mix-blend-screen transform -translate-y-1/4"></div>
     </div>
 
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 flex flex-col gap-3 w-full max-w-sm px-4"></div>
-
     <!-- Main Login Card -->
     <main class="relative z-10 w-full max-w-md mx-4">
-        <div class="bg-auraSurface/90 backdrop-blur-md border border-auraBorder rounded-2xl shadow-2xl p-10 sm:p-12">
+        <div class="bg-auraSurface/90 backdrop-blur-md border border-auraBorder rounded-2xl shadow-2xl p-7 sm:p-12">
             
             <!-- Logo & Header -->
             <div class="text-center mb-10">
@@ -165,7 +155,11 @@
             const submitBtn = document.getElementById('submit-btn');
             const btnText = document.getElementById('btn-text');
             const btnSpinner = document.getElementById('btn-spinner');
-            const toastContainer = document.getElementById('toast-container');
+            const notify = (msg, type) => {
+                if (typeof window.showAdminToast === 'function') {
+                    window.showAdminToast(msg, type);
+                }
+            };
             
             // Generate CSRF token from Django's hidden input
             const getCSRFToken = () => {
@@ -194,61 +188,6 @@
                 });
             }
 
-            // Luxury Toast Notification System
-            const showToast = (message, type = 'success') => {
-                const toast = document.createElement('div');
-                
-                // Styling based on type
-                let borderColor = type === 'success' ? 'border-auraGold' : (type === 'error' ? 'border-[#B42318]' : 'border-[#B54708]');
-                let iconHtml = '';
-                
-                if (type === 'success') {
-                    iconHtml = `<svg class="w-4 h-4 text-auraGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
-                } else if (type === 'error') {
-                    iconHtml = `<svg class="w-4 h-4 text-[#B42318]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
-                } else {
-                    iconHtml = `<svg class="w-4 h-4 text-[#B54708]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
-                }
-
-                toast.className = `glass-toast border-l-2 ${borderColor} rounded shadow-lg p-4 flex items-start gap-3 animate-slide-in`;
-                toast.innerHTML = `
-                    <div class="mt-0.5">${iconHtml}</div>
-                    <p class="text-xs text-[#141414] font-medium tracking-wide leading-relaxed">${message}</p>
-                `;
-
-                toastContainer.appendChild(toast);
-
-                // Auto-dismiss exactly after 2.5 seconds (2500ms)
-                setTimeout(() => {
-                    toast.classList.remove('animate-slide-in');
-                    toast.classList.add('animate-slide-out');
-                    
-                    // Remove from DOM after animation completes
-                    setTimeout(() => {
-                        if (toastContainer.contains(toast)) {
-                            toastContainer.removeChild(toast);
-                        }
-                    }, 400); // Matches the CSS animation duration (0.4s)
-                }, 2500);
-            };
-
-            // Render Server-Side Django Messages targeted for Admin
-            {% if messages %}
-                {% for message in messages %}
-                    {% if 'admin' in message.tags %}
-                        // Map Django message tags to toast types
-                        let type = 'success';
-                        {% if 'error' in message.tags %} type = 'error'; {% endif %}
-                        {% if 'warning' in message.tags %} type = 'warning'; {% endif %}
-                        
-                        // Use setTimeout to ensure DOM is fully ready and to stagger animations if multiple
-                        setTimeout(() => {
-                            showToast("{{ message|escapejs }}", type);
-                        }, {{ forloop.counter0 }} * 400 + 100);
-                    {% endif %}
-                {% endfor %}
-            {% endif %}
-
             // Loading state toggle
             const setLoadingState = (isLoading) => {
                 if (isLoading) {
@@ -273,7 +212,7 @@
                 const password = form.password.value.trim();
                 
                 if (!username || !password) {
-                    showToast('Please provide both username and password.', 'error');
+                    notify('Please provide both username and password.', 'error');
                     return;
                 }
 
@@ -290,10 +229,11 @@
                         body: formData
                     });
 
-                    const data = await response.json();
+                    const contentType = response.headers.get('content-type') || '';
+                    const data = contentType.includes('application/json') ? await response.json() : null;
 
-                    if (response.ok && data.success) {
-                        showToast(data.message || 'Authentication successful. Redirecting...', 'success');
+                    if (response.ok && data && data.success) {
+                        notify(data.message || 'Authentication successful. Redirecting...', 'success');
                         
                         // Wait for the toast to be visible before redirecting
                         setTimeout(() => {
@@ -301,17 +241,18 @@
                         }, 1000);
                     } else {
                         // Error from backend (e.g. invalid credentials)
-                        showToast(data.message || 'Authentication failed. Please verify credentials.', 'error');
+                        notify((data && data.message) || 'Authentication failed. Please verify credentials.', 'error');
                         setLoadingState(false);
                         form.password.value = ''; // clear password on fail
                     }
                 } catch (error) {
                     console.error('Login Error:', error);
-                    showToast('A network error occurred. Please try again.', 'error');
+                    notify('A network error occurred. Please try again.', 'error');
                     setLoadingState(false);
                 }
             });
         });
     </script>
+    {% include "dashboard/partials/admin_toasts.html" %}
 </body>
 </html>

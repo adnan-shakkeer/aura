@@ -7,18 +7,18 @@
 
 <!-- Page Header & Controls Section -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">Products</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">Products</h2>
             <p class="text-sm text-[#6E6A63] mb-3">Manage AURA's fragrance products and their purchasable variants.</p>
             <div class="inline-flex items-center justify-center px-4 py-1 border border-[#A8842C]/50 bg-[#FAF3E3] rounded-full">
                 <span class="text-[10px] uppercase tracking-widest text-[#A8842C] font-semibold">{{ total_count|default:"0" }} Products</span>
             </div>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <!-- Search Bar UI -->
-            <form method="GET" class="relative flex items-center w-80">
+            <form method="GET" class="relative flex items-center w-full sm:w-72 lg:w-80">
                 <input type="hidden" name="status" value="{{ status_filter|default:'all' }}">
                 <input type="hidden" name="category" value="{{ category_filter|default:'' }}">
                 <input type="hidden" name="brand" value="{{ brand_filter|default:'' }}">
@@ -37,7 +37,7 @@
                 {% endif %}
             </form>
 
-            <a href="{% url 'products:add' %}" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+            <a href="{% url 'products:add' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] whitespace-nowrap">
                 <i data-lucide="plus" class="w-4 h-4"></i> Add Product
             </a>
         </div>
@@ -46,7 +46,7 @@
     <!-- Filter & Sort -->
     <div class="flex justify-between items-center flex-wrap gap-4">
         <!-- Status Filter Tabs -->
-        <div class="flex gap-8">
+        <div class="flex flex-wrap gap-x-6 sm:gap-x-8 gap-y-2">
             <a href="?status=all&search={{ search_query|default:'' }}&category={{ category_filter|default:'' }}&brand={{ brand_filter|default:'' }}&fragrance_concentration={{ fragrance_filter|default:'' }}&sort={{ sort_by|default:'newest' }}"
                class="text-[11px] uppercase tracking-widest font-semibold pb-2 border-b-2 transition-colors duration-300 {% if status_filter == 'all' or not status_filter %}text-[#A8842C] border-[#A8842C]{% else %}text-[#6E6A63] border-transparent hover:text-[#141414] hover:border-[#141414]/30{% endif %}">
                 All Status
@@ -62,7 +62,7 @@
         </div>
 
         <!-- Right-side controls -->
-        <div class="flex items-center gap-6 flex-wrap">
+        <div class="flex items-center gap-3 sm:gap-5 flex-wrap w-full xl:w-auto">
             <!-- Category Filter -->
             <form method="GET" class="flex items-center gap-2">
                 <input type="hidden" name="status" value="{{ status_filter|default:'all' }}">
@@ -71,7 +71,7 @@
                 <input type="hidden" name="fragrance_concentration" value="{{ fragrance_filter|default:'' }}">
                 <input type="hidden" name="sort" value="{{ sort_by|default:'newest' }}">
                 <label for="category-filter" class="text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold">Category:</label>
-                <select id="category-filter" name="category" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-56">
+                <select id="category-filter" name="category" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-[180px] sm:max-w-56">
                     <option value="" {% if not category_filter %}selected{% endif %}>All Categories</option>
                     {% for cat in categories %}
                     <option value="{{ cat.id }}" {% if category_filter == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
@@ -87,7 +87,7 @@
                 <input type="hidden" name="fragrance_concentration" value="{{ fragrance_filter|default:'' }}">
                 <input type="hidden" name="sort" value="{{ sort_by|default:'newest' }}">
                 <label for="brand-filter" class="text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold">Brand:</label>
-                <select id="brand-filter" name="brand" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-56">
+                <select id="brand-filter" name="brand" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-[180px] sm:max-w-56">
                     <option value="" {% if not brand_filter %}selected{% endif %}>All Brands</option>
                     {% for brand in brands %}
                     <option value="{{ brand.id }}" {% if brand_filter == brand.id|stringformat:"s" %}selected{% endif %}>{{ brand.name }}</option>
@@ -103,7 +103,7 @@
                 <input type="hidden" name="brand" value="{{ brand_filter|default:'' }}">
                 <input type="hidden" name="sort" value="{{ sort_by|default:'newest' }}">
                 <label for="fragrance-filter" class="text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold">Concentration:</label>
-                <select id="fragrance-filter" name="fragrance_concentration" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-56">
+                <select id="fragrance-filter" name="fragrance_concentration" onchange="this.form.submit()" class="bg-white border border-[#E8E5DF] rounded-sm py-1.5 px-3 text-[11px] uppercase tracking-widest text-[#141414] focus:outline-none focus:border-[#A8842C]/60 max-w-[180px] sm:max-w-56">
                     <option value="" {% if not fragrance_filter %}selected{% endif %}>All Concentrations</option>
                     {% for value, label in fragrance_concentrations %}
                     <option value="{{ value }}" {% if fragrance_filter == value %}selected{% endif %}>{{ label }}</option>
@@ -132,7 +132,7 @@
 
 <!-- Table Structure -->
 <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-    <div class="overflow-x-auto">
+    <div class="hidden lg:block overflow-x-auto">
         <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="border-b border-[#E8E5DF] bg-[#F7F5F0]">
@@ -220,6 +220,77 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Mobile / Tablet Card View -->
+    <div class="lg:hidden divide-y divide-[#EFECE6]">
+        {% for product in products %}
+        <div class="p-5 space-y-4">
+            <div class="flex items-start gap-3.5">
+                <div class="relative w-14 h-14 shrink-0">
+                    <div class="absolute inset-0 rounded-sm bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center">
+                        <i data-lucide="package" class="w-5 h-5 text-[#A8A29A]"></i>
+                    </div>
+                    {% for variant in product.variants.all %}
+                        {% if not variant.is_deleted %}
+                            {% for vimg in variant.images.all %}
+                                {% if forloop.first %}
+                                <img src="{{ vimg.image.url }}" alt="{{ product.name }}" class="absolute inset-0 w-14 h-14 rounded-sm object-cover border border-[#E8E5DF]">
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                        <h3 class="font-serif text-xl text-[#141414] leading-snug break-words">{{ product.name }}</h3>
+                        {% if product.is_listed %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 text-[9px] uppercase tracking-widest bg-[#1E7E4D]/10 text-[#1E7E4D] border border-[#1E7E4D]/25 rounded-sm shrink-0">Active</span>
+                        {% else %}
+                            <span class="inline-flex items-center px-2.5 py-0.5 text-[9px] uppercase tracking-widest bg-[#6E6A63]/10 text-[#6E6A63] border border-[#6E6A63]/25 rounded-sm shrink-0">Inactive</span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs text-[#6E6A63] mt-1">
+                        <span class="text-[#141414] font-medium">{{ product.brand.name }}</span>
+                        <span class="mx-1.5">&middot;</span>
+                        <span>{{ product.brand.category.name }}</span>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#F5F3EE]">
+                <a href="{% url 'products:edit' product.id %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#141414] transition-colors">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </a>
+                <a href="{% url 'products:variants' product.id %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#A8842C] hover:border-[#A8842C]/50 transition-colors">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i> Variants
+                </a>
+                <button type="button" onclick="openDeleteModal('{{ product.id }}', '{{ product.name|escapejs }}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="py-16 px-6 text-center">
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center mb-4">
+                    <i data-lucide="package" class="w-6 h-6 text-[#6E6A63]"></i>
+                </div>
+                {% if search_query or status_filter != 'all' and status_filter or category_filter or brand_filter or fragrance_filter %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Products Found</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">No products matching your current search or filters.</p>
+                <a href="?status=all" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#A8842C] text-[#A8842C] text-[10px] uppercase tracking-widest font-medium hover:bg-[#FAF3E3] transition-colors rounded-sm">
+                    Clear Filters <i data-lucide="x" class="w-3 h-3"></i>
+                </a>
+                {% else %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Products Yet</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">Get started by adding your first fragrance product.</p>
+                <a href="{% url 'products:add' %}" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Add Product
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 
 <!-- Pagination Controls -->
@@ -229,7 +300,7 @@
         Page <span class="text-[#141414]">{{ products.number }}</span> of <span class="text-[#141414]">{{ products.paginator.num_pages }}</span>
     </p>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         {% if products.has_previous %}
         <a href="?page={{ products.previous_page_number }}&search={{ search_query|default:'' }}&status={{ status_filter|default:'all' }}&category={{ category_filter|default:'' }}&brand={{ brand_filter|default:'' }}&fragrance_concentration={{ fragrance_filter|default:'' }}&sort={{ sort_by|default:'newest' }}" class="px-4 py-2 bg-white border border-[#E8E5DF] rounded-sm text-[10px] uppercase tracking-widest text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors flex items-center gap-2" aria-label="Previous page">
             <i data-lucide="chevron-left" class="w-3 h-3"></i> Prev
@@ -264,15 +335,15 @@
 {% endif %}
 
 <!-- Delete Confirmation Modal -->
-<div id="delete-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+<div id="delete-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-product-modal-title">
     <div class="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm delete-backdrop"></div>
-    <div class="relative bg-white backdrop-blur-md border border-[#B42318]/25 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-md p-8 transform scale-95 opacity-0 transition-all duration-300 delete-panel">
+    <div class="relative bg-white backdrop-blur-md border border-[#B42318]/25 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 delete-panel">
 
         <div class="flex items-center gap-4 mb-6">
-            <div class="w-12 h-12 rounded-full border border-[#B42318]/20 bg-[#B42318]/10 flex items-center justify-center">
+            <div class="w-12 h-12 rounded-full border border-[#B42318]/20 bg-[#B42318]/10 flex items-center justify-center shrink-0">
                 <i data-lucide="trash-2" class="w-5 h-5 text-[#B42318]"></i>
             </div>
-            <h3 class="font-serif text-2xl text-[#141414] tracking-wide">Delete Product</h3>
+            <h3 id="delete-product-modal-title" class="font-serif text-2xl text-[#141414] tracking-wide">Delete Product</h3>
         </div>
 
         <p class="text-sm text-[#6E6A63] leading-relaxed mb-8">
@@ -282,11 +353,11 @@
         <form id="delete-form" method="POST">
             {% csrf_token %}
             <input type="hidden" id="delete_product_id" name="product_id" value="">
-            <div class="flex justify-end gap-4">
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 sm:gap-4">
                 <button type="button" class="close-delete-modal px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
                     Cancel
                 </button>
-                <button type="submit" id="confirm-delete-btn" class="px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm flex items-center gap-2">
+                <button type="submit" id="confirm-delete-btn" class="px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm flex items-center justify-center gap-2">
                     <span id="delete-submit-text">Delete Product</span>
                     <i data-lucide="loader-2" class="w-3 h-3 animate-spin hidden" id="delete-submit-spinner"></i>
                 </button>

@@ -6,85 +6,121 @@
 {% block breadcrumb_active %}Wallet{% endblock %}
 
 {% block page_header %}
-<div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
-    <div>
-        <p class="mb-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-auraChampagneDark">
-            Account
-        </p>
-        <h1 class="font-serif text-3xl font-normal leading-tight tracking-tight text-auraBlack sm:text-4xl lg:text-[2.6rem]">
-            My Wallet
-        </h1>
-        <p class="mt-2 max-w-2xl text-xs font-light leading-relaxed text-auraMuted sm:text-sm">
-            Manage your AURA wallet, add money and view your transactions.
+<div class="mb-6 sm:mb-8">
+    <div class="inline-flex items-center gap-3 mb-2">
+        <span class="h-px w-5 bg-auraChampagneDark/75" aria-hidden="true"></span>
+        <p class="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-auraChampagneText">
+            Wallet &amp; Ledger
         </p>
     </div>
-
-    <div class="text-right sm:text-left">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-auraChampagneDark">
-            Available Balance
-        </p>
-        <p class="mt-1 font-serif text-3xl sm:text-4xl font-medium text-auraBlack">
-            ₹{{ balance|floatformat:2 }}
-        </p>
-    </div>
+    <h1 class="font-serif text-3xl font-normal leading-tight tracking-tight text-auraBlack sm:text-4xl lg:text-[2.6rem]">
+        My Wallet
+    </h1>
+    <p class="mt-2 max-w-2xl text-xs font-light leading-relaxed text-auraMuted sm:text-sm">
+        Manage your AURA wallet balance, add money and view your transactions.
+    </p>
 </div>
-
-<div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <a
-        href="{% url 'wallet:topup_page' %}"
-        class="inline-flex h-14 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-auraBlack px-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white transition-colors duration-300 hover:bg-auraDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-auraBlack"
-    >
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        Add Money
-    </a>
-</div>
-
-    <div class="border-b border-auraBorder mb-8"></div>
 {% endblock %}
 
 {% block account_content %}
+<!-- Balance Hero Card -->
+<section class="relative overflow-hidden rounded-2xl bg-auraBlack px-6 py-7 sm:px-9 sm:py-8 mb-10 shadow-aura-card" aria-label="Wallet Balance">
+    <div class="pointer-events-none absolute -top-20 -right-16 h-60 w-60 rounded-full bg-auraChampagne/15 blur-3xl" aria-hidden="true"></div>
+    <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-auraChampagne">
+                Available Balance
+            </p>
+            <p class="mt-2 font-serif text-4xl sm:text-5xl font-normal tracking-tight text-auraIvory">
+                ₹{{ balance|floatformat:2 }}
+            </p>
+            <p class="mt-2 text-xs font-light text-auraIvory/70">
+                Usable across all AURA fragrance orders at checkout.
+            </p>
+        </div>
+
+        <div class="flex-shrink-0">
+            <a
+                href="{% url 'wallet:topup_page' %}"
+                class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-auraCream px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraBlack transition-all duration-300 hover:bg-auraIvory shadow-aura-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-auraChampagne"
+            >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+                Add Money
+            </a>
+        </div>
+    </div>
+</section>
+
 <section aria-labelledby="wallet-history-heading">
-    <h2 id="wallet-history-heading" class="mb-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-auraBlack sm:text-sm">
+    <h2 id="wallet-history-heading" class="mb-5 font-serif text-xl sm:text-2xl font-normal tracking-tight text-auraBlack">
         Transaction History
     </h2>
 
     {% if transactions %}
-    <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-auraBorder/50">
-            <thead>
-                <tr class="bg-auraCream">
-                    <th scope="col" class="px-6 py-4 text-left text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Date</th>
-                    <th scope="col" class="px-6 py-4 text-left text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Description</th>
-                    <th scope="col" class="px-6 py-4 text-left text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Status</th>
-                    <th scope="col" class="px-6 py-4 text-right text-[9px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Amount</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-auraBorder/50 bg-white">
-                {% for row in transactions %}
-                <tr class="{% cycle '' 'bg-[#FDFBF7]' %}">
-                    <td class="px-6 py-4 text-xs text-auraMuted">
-                        {{ row.tx.created_at|date:"M j, Y" }}
-                    </td>
-                    <td class="px-6 py-4 text-xs text-auraBlack">
-                        <p class="font-medium">{{ row.description }}</p>
+    <div class="overflow-hidden rounded-2xl border border-auraBorder bg-auraCream shadow-aura-subtle">
+        <!-- Mobile Card List (< sm) -->
+        <ul class="divide-y divide-auraBorderLight sm:hidden" aria-label="Wallet transactions">
+            {% for row in transactions %}
+            <li class="p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm font-medium text-auraBlack">{{ row.description }}</p>
                         {% if row.reference %}
-                        <p class="mt-0.5 {% if row.reference_is_detail %}text-[10px] leading-relaxed tracking-normal{% else %}text-[9px] uppercase tracking-[0.14em]{% endif %} text-auraMuted">{{ row.reference }}</p>
+                        <p class="mt-0.5 text-[10px] tracking-wide text-auraMuted break-all">{{ row.reference }}</p>
                         {% endif %}
-                    </td>
-                    <td class="px-6 py-4">
-                        <span class="inline-flex items-center rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] {{ row.direction_class }}">
-                            {{ row.direction }}
-                        </span>
-                    </td>
-                    <td class="px-6 py-4 text-right text-xs font-medium {{ row.amount_class }}">
+                    </div>
+                    <p class="flex-shrink-0 font-serif text-base font-medium {{ row.amount_class }}">
                         {{ row.sign }}₹{{ row.amount|floatformat:2 }}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="text-[10px] uppercase tracking-[0.14em] text-auraMuted">{{ row.tx.created_at|date:"M j, Y" }}</span>
+                    <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] {{ row.direction_class }}">
+                        {{ row.direction }}
+                    </span>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <!-- Desktop Table (>= sm) -->
+        <div class="hidden sm:block overflow-x-auto">
+            <table class="min-w-full divide-y divide-auraBorderLight">
+                <thead>
+                    <tr class="bg-auraBone/60">
+                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Date</th>
+                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Description</th>
+                        <th scope="col" class="px-6 py-4 text-left text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Status</th>
+                        <th scope="col" class="px-6 py-4 text-right text-[10px] font-semibold uppercase tracking-[0.2em] text-auraMuted">Amount</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-auraBorderLight bg-auraCream">
+                    {% for row in transactions %}
+                    <tr class="{% cycle '' 'bg-auraIvory/60' %}">
+                        <td class="px-6 py-4 text-xs text-auraMuted whitespace-nowrap">
+                            {{ row.tx.created_at|date:"M j, Y" }}
+                        </td>
+                        <td class="px-6 py-4 text-xs text-auraBlack">
+                            <p class="font-medium">{{ row.description }}</p>
+                            {% if row.reference %}
+                            <p class="mt-0.5 {% if row.reference_is_detail %}text-[10px] leading-relaxed tracking-normal{% else %}text-[9px] uppercase tracking-[0.14em]{% endif %} text-auraMuted">{{ row.reference }}</p>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center rounded-full border px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] {{ row.direction_class }}">
+                                {{ row.direction }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right text-sm font-medium whitespace-nowrap {{ row.amount_class }}">
+                            {{ row.sign }}₹{{ row.amount|floatformat:2 }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
     {% endif %}
 
@@ -94,7 +130,7 @@
             {% if page_obj.has_previous %}
             <a
                 href="?page={{ page_obj.previous_page_number }}"
-                class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             >
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
@@ -102,7 +138,7 @@
                 Previous
             </a>
             {% else %}
-            <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
+            <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraIvory px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
                 </svg>
@@ -114,13 +150,13 @@
         <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {% for number in page_obj.paginator.page_range %}
                 {% if number == page_obj.number %}
-                <span aria-current="page" class="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-auraBlack px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                <span aria-current="page" class="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-auraBlack px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraIvory">
                     {{ number }}
                 </span>
                 {% elif number >= page_obj.number|add:"-2" and number <= page_obj.number|add:"2" %}
                 <a
                     href="?page={{ number }}"
-                    class="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-auraBorder bg-white px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted transition-colors hover:border-auraBlack/40 hover:text-auraBlack"
+                    class="inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-auraBorder bg-auraCream px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted transition-colors hover:border-auraBlack/50 hover:text-auraBlack focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                 >
                     {{ number }}
                 </a>
@@ -132,7 +168,7 @@
             {% if page_obj.has_next %}
             <a
                 href="?page={{ page_obj.next_page_number }}"
-                class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-white px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/40"
+                class="inline-flex items-center gap-2 rounded-full border border-auraBorder bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraBlack transition-colors hover:border-auraBlack/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             >
                 Next
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
@@ -140,7 +176,7 @@
                 </svg>
             </a>
             {% else %}
-            <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraCream px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
+            <span class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-auraBorder/60 bg-auraIvory px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted/40" aria-disabled="true">
                 Next
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
@@ -152,8 +188,8 @@
     {% endif %}
 
     {% if not transactions %}
-    <div class="rounded-2xl border border-dashed border-auraBorder bg-white/50 px-6 py-14 text-center sm:px-10 sm:py-20">
-        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraBorder bg-auraCream text-auraMuted">
+    <div class="rounded-2xl border border-auraBorder bg-auraCream px-6 py-14 text-center shadow-aura-card sm:px-10 sm:py-20">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-auraChampagne/50 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] text-auraChampagneText">
             <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>
@@ -165,7 +201,7 @@
         </p>
         <a
             href="{% url 'wallet:topup_page' %}"
-            class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-6 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-auraDark"
+            class="mt-6 inline-flex items-center justify-center rounded-full bg-auraBlack px-7 py-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-auraIvory transition-colors hover:bg-auraDark shadow-aura-subtle"
         >
             Add Money
         </a>

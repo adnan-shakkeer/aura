@@ -8,9 +8,9 @@
 
 <!-- Page Header -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6 max-w-4xl">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6 max-w-4xl">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">
                 {% if mode == 'edit' %}Edit Coupon{% else %}Create Coupon{% endif %}
             </h2>
             <p class="text-sm text-[#6E6A63]">
@@ -21,7 +21,7 @@
                 {% endif %}
             </p>
         </div>
-        <a href="{% url 'coupons:list' %}" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:text-[#141414] hover:border-[#141414]/30 hover:bg-[#F5F3EE] transition-colors rounded-sm">
+        <a href="{% url 'coupons:list' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:text-[#141414] hover:border-[#141414]/30 hover:bg-[#F5F3EE] transition-colors rounded-sm whitespace-nowrap">
             <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Coupons
         </a>
     </div>
@@ -29,7 +29,7 @@
 
 <!-- Coupon Form Card -->
 <div class="max-w-4xl bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-    <div class="p-8 sm:p-10">
+    <div class="p-5 sm:p-10">
         <form method="POST" action="{% if mode == 'edit' %}{% url 'coupons:edit' coupon.pk %}{% else %}{% url 'coupons:create' %}{% endif %}" id="coupon-form" novalidate>
             {% csrf_token %}
             {% if mode == 'edit' %}
@@ -54,7 +54,7 @@
                     <label class="block text-[10px] uppercase tracking-widest text-[#6E6A63] font-semibold mb-2">
                         Discount Type <span class="text-[#B42318]">*</span>
                     </label>
-                    <div class="flex items-center gap-6 pt-1">
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-1">
                         <label class="flex items-center gap-2.5 cursor-pointer group">
                             <input type="radio" name="discount_type" value="PERCENTAGE" class="peer sr-only coupon-type-radio" {% if values.discount_type == 'PERCENTAGE' %}checked{% endif %}>
                             <span class="w-4 h-4 rounded-full border border-[#D8D4CC] peer-checked:border-[#A8842C] flex items-center justify-center transition-colors">
@@ -206,11 +206,11 @@
             </div>
 
             <!-- Form Actions -->
-            <div class="mt-10 pt-6 border-t border-[#E8E5DF] flex justify-end items-center gap-4">
-                <a href="{% url 'coupons:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+            <div class="mt-10 pt-6 border-t border-[#E8E5DF] flex flex-col-reverse sm:flex-row justify-end items-stretch sm:items-center gap-3 sm:gap-4">
+                <a href="{% url 'coupons:list' %}" class="px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm text-center">
                     Cancel
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center gap-2">
+                <button type="submit" class="px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] flex items-center justify-center gap-2">
                     {% if mode == 'edit' %}Update Coupon{% else %}Save Coupon{% endif %}
                 </button>
             </div>

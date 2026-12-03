@@ -6,140 +6,16 @@
 {% block extra_css %}
 <style>
     .payment-option {
-        transition: border-color 150ms ease, background-color 150ms ease;
+        transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     }
     .payment-option[data-selected="true"] {
-        border-color: #1A1A1A;
+        border-color: rgba(26, 26, 26, 0.8);
         background-color: #FDFBF7;
+        box-shadow: 0 4px 20px -2px rgba(26, 26, 26, 0.04);
     }
     .payment-option[data-selected="true"] .payment-dot {
         background-color: #1A1A1A;
     }
-
-    /* =========================================================
-       AURA TOAST NOTIFICATION
-       Fixed top-right toast with entrance/exit animations.
-       Maintains the premium AURA notification identity.
-       ========================================================= */
-
-    #aura-toast-container {
-        position: fixed;
-        top: 88px;
-        right: 24px;
-        z-index: 9999;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        max-width: 360px;
-        width: calc(100vw - 48px);
-        pointer-events: none;
-    }
-
-    @media (max-width: 640px) {
-        #aura-toast-container {
-            top: 80px;
-            right: 16px;
-            max-width: calc(100vw - 32px);
-            width: 100%;
-        }
-    }
-
-    @keyframes aura-toast-in {
-        from {
-            opacity: 0;
-            transform: translateY(-10px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes aura-toast-out {
-        from {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        to {
-            opacity: 0;
-            transform: translateY(-8px);
-        }
-    }
-
-    .aura-toast {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 13px 16px;
-        border-radius: 6px;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        font-size: 11px;
-        font-weight: 300;
-        letter-spacing: 0.08em;
-        line-height: 1.6;
-        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25),
-                    0 1px 6px -1px rgba(0, 0, 0, 0.15);
-        pointer-events: auto;
-        animation: aura-toast-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .aura-toast--dismissing {
-        animation: aura-toast-out 0.32s cubic-bezier(0.4, 0, 0.8, 0.6) both;
-    }
-
-    /* SUCCESS — Soft charcoal background with warm gold accent */
-    .aura-toast--success {
-        background-color: #0F172A;
-        border: 1px solid #1E293B;
-        border-left: 2px solid #FBBF24;
-        color: #F1F5F9;
-    }
-    .aura-toast--success .aura-toast__icon {
-        color: #FBBF24;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    /* ERROR — Muted rose/charcoal background with soft rose border/accent */
-    .aura-toast--error {
-        background-color: #1a0f12;
-        border: 1px solid #4c1d24;
-        border-left: 2px solid #9f1239;
-        color: #fecdd3;
-    }
-    .aura-toast--error .aura-toast__icon {
-        color: #fb7185;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    /* WARNING — Warm espresso with amber accent */
-    .aura-toast--warning {
-        background-color: #1c140a;
-        border: 1px solid #422a14;
-        border-left: 2px solid #b45309;
-        color: #fde68a;
-    }
-    .aura-toast--warning .aura-toast__icon {
-        color: #f59e0b;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    /* INFO — Cool dark slate with muted steel accent */
-    .aura-toast--info {
-        background-color: #0f172a;
-        border: 1px solid #1e293b;
-        border-left: 2px solid #64748b;
-        color: #e2e8f0;
-    }
-    .aura-toast--info .aura-toast__icon {
-        color: #94a3b8;
-        flex-shrink: 0;
-        margin-top: 1px;
-    }
-
-    .aura-toast__text { flex: 1; }
 
     /* =========================================================
        AURA CHECKOUT — Styles
@@ -214,59 +90,18 @@
 {% endblock %}
 
 {% block content %}
-<!-- AURA Toast Container -->
-<div id="aura-toast-container" role="alert" aria-live="polite">
-    {% if messages %}
-    {% for message in messages %}
-        {% if 'admin' not in message.tags %}
-        {% if message.tags == 'error' %}
-            <div class="aura-toast aura-toast--error">
-                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/>
-                </svg>
-                <span class="aura-toast__text">{{ message }}</span>
-            </div>
-        {% elif message.tags == 'warning' %}
-            <div class="aura-toast aura-toast--warning">
-                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
-                </svg>
-                <span class="aura-toast__text">{{ message }}</span>
-            </div>
-        {% elif message.tags == 'info' %}
-            <div class="aura-toast aura-toast--info">
-                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path stroke-linecap="round" d="M12 11v5m0-8.5h.01"/>
-                </svg>
-                <span class="aura-toast__text">{{ message }}</span>
-            </div>
-        {% else %}
-            <div class="aura-toast aura-toast--success">
-                <svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/>
-                </svg>
-                <span class="aura-toast__text">{{ message }}</span>
-            </div>
-        {% endif %}
-        {% endif %}
-    {% endfor %}
-    {% endif %}
-</div>
-
-<div class="min-h-[calc(100vh-80px)] bg-auraIvory py-8 sm:py-12">
+<div class="min-h-[calc(100vh-80px)] bg-gradient-to-b from-auraCream/50 via-auraIvory to-[#F3EDE2]/40 py-8 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="mb-6">
-            <ol class="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-auraMuted">
-                <li><a href="{% url 'home' %}" class="transition-colors hover:text-auraBlack">Home</a></li>
+            <ol class="flex flex-wrap items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-auraMuted">
+                <li><a href="{% url 'home' %}" class="transition-colors hover:text-auraBlack rounded-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack">Home</a></li>
                 <li aria-hidden="true" class="text-auraBorder">/</li>
                 {% if checkout_mode == 'direct' %}
-                <li><a href="{{ back_url }}" class="transition-colors hover:text-auraBlack">{{ back_label }}</a></li>
+                <li><a href="{{ back_url }}" class="transition-colors hover:text-auraBlack rounded-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack">{{ back_label }}</a></li>
                 {% else %}
-                <li><a href="{% url 'cart:cart_view' %}" class="transition-colors hover:text-auraBlack">Shopping Bag</a></li>
+                <li><a href="{% url 'cart:cart_view' %}" class="transition-colors hover:text-auraBlack rounded-sm focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack">Shopping Bag</a></li>
                 {% endif %}
                 <li aria-hidden="true" class="text-auraBorder">/</li>
                 <li class="text-auraBlack" aria-current="page">Checkout</li>
@@ -274,12 +109,15 @@
         </nav>
 
         <!-- Page Heading -->
-        <header class="mb-8 sm:mb-10">
-            <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-auraChampagneDark mb-2">
-                {% if checkout_mode == 'direct' %}Buy Now Checkout{% else %}Secure Checkout{% endif %}
-            </p>
-            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-auraBlack tracking-tight">Checkout</h1>
-            <p class="mt-2 text-xs sm:text-sm text-auraMuted leading-relaxed">
+        <header class="mb-8 sm:mb-10 pb-6 border-b border-auraBorder/70">
+            <div class="inline-flex items-center gap-3 mb-2.5">
+                <span class="h-px w-6 bg-auraChampagneDark/75" aria-hidden="true"></span>
+                <p class="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-auraChampagneText">
+                    {% if checkout_mode == 'direct' %}Buy Now Checkout{% else %}Secure Checkout{% endif %}
+                </p>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-normal text-auraBlack tracking-tight leading-tight">Checkout</h1>
+            <p class="mt-2 text-sm sm:text-[15px] text-auraMuted font-light leading-relaxed max-w-xl">
                 {% if checkout_mode == 'direct' %}
                 Review this Buy Now item, your delivery address and order details before placing your order. Your shopping bag stays unchanged.
                 {% else %}
@@ -290,33 +128,33 @@
 
         {% if empty_cart %}
         <!-- Empty Shopping Bag State -->
-        <div class="mx-auto max-w-lg border border-auraBorder bg-white p-8 sm:p-12 text-center rounded-xl shadow-sm">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-auraChampagneDark mb-2">Your Bag Is Empty</p>
-            <h2 class="font-serif text-2xl text-auraBlack">Nothing to check out yet</h2>
-            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-auraMuted leading-relaxed">
+        <div class="mx-auto max-w-lg border border-auraBorder bg-auraCream p-8 sm:p-12 text-center rounded-2xl shadow-aura-card">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-auraChampagneText mb-2">Your Bag Is Empty</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-auraBlack">Nothing to check out yet</h2>
+            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-auraMuted font-light leading-relaxed">
                 Add your chosen fragrances to your shopping bag before proceeding to checkout.
             </p>
             <a href="{% url 'shop:shop_list' %}"
-               class="mt-7 inline-flex items-center justify-center bg-auraBlack px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white hover:bg-auraDark transition-colors">
+               class="mt-7 inline-flex items-center justify-center rounded-full bg-auraBlack px-9 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraIvory hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
                 Continue Shopping
             </a>
         </div>
 
         {% elif no_addresses %}
         <!-- No Saved Addresses State -->
-        <div class="mx-auto max-w-lg border border-auraBorder bg-white p-8 sm:p-12 text-center rounded-xl shadow-sm">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-auraChampagneDark mb-2">Delivery Address</p>
-            <h2 class="font-serif text-2xl text-auraBlack">Add a delivery address</h2>
-            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-auraMuted leading-relaxed">
+        <div class="mx-auto max-w-lg border border-auraBorder bg-auraCream p-8 sm:p-12 text-center rounded-2xl shadow-aura-card">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-auraChampagneText mb-2">Delivery Address</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-auraBlack">Add a delivery address</h2>
+            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-auraMuted font-light leading-relaxed">
                 We need a delivery address before we can prepare your order review.
             </p>
             <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button type="button" id="open-add-address-btn"
-                        class="w-full sm:w-auto inline-flex items-center justify-center bg-auraBlack px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white hover:bg-auraDark transition-colors">
+                        class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-auraBlack px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraIvory hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
                     + Add New Address
                 </button>
                 <a href="{% url 'address_book' %}?next={{ next_url|urlencode }}"
-                   class="w-full sm:w-auto inline-flex items-center justify-center border border-auraBorder px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraBlack hover:border-auraBlack transition-colors">
+                   class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-auraBlack/80 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraBlack hover:bg-auraBlack hover:text-auraIvory transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
                     Manage Addresses
                 </a>
             </div>
@@ -332,11 +170,11 @@
             <div class="min-w-0 space-y-8">
 
                 <!-- ── Section 01: Shipping Address ── -->
-                <section aria-labelledby="section-address-heading" class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 shadow-sm">
+                <section aria-labelledby="section-address-heading" class="bg-auraCream/90 border border-auraBorder rounded-2xl p-5 sm:p-8 shadow-aura-subtle">
                     <!-- Section Header -->
-                    <div class="flex items-center justify-between gap-4 pb-5 border-b border-[#F0F0F0]">
+                    <div class="flex items-center justify-between gap-4 pb-5 border-b border-auraBorderLight">
                         <div class="flex items-center gap-3">
-                            <span class="w-6 h-6 rounded-full bg-auraBlack text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
+                            <span class="w-6 h-6 rounded-full bg-auraBlack text-auraIvory flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
                                 01
                             </span>
                             <h2 id="section-address-heading" class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-auraBlack">
@@ -344,13 +182,13 @@
                             </h2>
                         </div>
                         <a href="{% url 'address_book' %}?next={{ next_url|urlencode }}"
-                           class="text-[11px] font-medium uppercase tracking-[0.16em] text-auraMuted hover:text-auraBlack underline underline-offset-4 transition-colors flex-shrink-0">
+                           class="text-[11px] font-medium uppercase tracking-[0.16em] text-auraMuted hover:text-auraBlack underline underline-offset-4 transition-colors flex-shrink-0 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
                             Manage Addresses
                         </a>
                     </div>
 
                     {% if address_issue %}
-                    <div role="alert" class="mt-5 border border-[#E3C9A8] bg-[#FDF6EA] px-4 py-3 text-xs sm:text-sm text-[#8A5A22] rounded-lg">
+                    <div role="alert" class="mt-5 border border-[#E3C9A8] bg-[#FDF6EA] px-4 py-3 text-xs sm:text-sm text-auraWarning rounded-xl">
                         {{ address_issue }}
                     </div>
                     {% endif %}
@@ -361,7 +199,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {% for address in addresses %}
                             <label
-                                class="checkout-address-card relative flex flex-col justify-between border rounded-xl p-5 cursor-pointer {% if address.pk == selected_address.pk %}border-[#E5D7C5] bg-[#FDFBF7]{% else %}border-[#E5E5E5] bg-white{% endif %}"
+                                class="checkout-address-card relative flex flex-col justify-between border rounded-xl p-5 cursor-pointer focus-within:ring-2 focus-within:ring-auraBlack focus-within:ring-offset-2 focus-within:ring-offset-auraCream {% if address.pk == selected_address.pk %}border-auraBlack/80 bg-auraCream ring-1 ring-auraChampagneDark/45 shadow-aura-subtle{% else %}border-auraBorder bg-auraIvory/50 hover:bg-auraCream{% endif %}"
                                 data-address-id="{{ address.pk }}"
                             >
                                 <!-- Hidden input for form submission -->
@@ -378,20 +216,20 @@
                                     <div class="flex items-start justify-between gap-2 mb-3">
                                         <div class="flex items-center gap-2 flex-wrap">
                                             <!-- Custom Radio Indicator -->
-                                            <span class="w-4 h-4 rounded-full border flex items-center justify-center flex-shrink-0 {% if address.pk == selected_address.pk %}border-auraBlack bg-white{% else %}border-[#CCCCCC] bg-white{% endif %}" aria-hidden="true">
+                                            <span class="w-4 h-4 rounded-full border flex items-center justify-center flex-shrink-0 {% if address.pk == selected_address.pk %}border-auraBlack bg-auraCream{% else %}border-auraChampagneDark bg-auraCream{% endif %}" aria-hidden="true">
                                                 {% if address.pk == selected_address.pk %}
                                                 <span class="w-2 h-2 rounded-full bg-auraBlack"></span>
                                                 {% endif %}
                                             </span>
 
                                             <!-- Address Type Badge -->
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-[#F3F3F3] text-[#444444] text-[10px] font-semibold tracking-[0.12em] uppercase">
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-auraBone border border-auraBorder text-auraBlack text-[10px] font-semibold tracking-[0.12em] uppercase">
                                                 {{ address.get_address_type_display|upper }}
                                             </span>
 
                                             <!-- Default Badge -->
                                             {% if address.is_default %}
-                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FFF8E7] text-[#9E782F] text-[10px] font-semibold tracking-[0.1em] uppercase">
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-auraCream border border-auraChampagne/70 text-auraChampagneText text-[10px] font-semibold tracking-[0.1em] uppercase">
                                                 <span aria-hidden="true">★</span> Default
                                             </span>
                                             {% endif %}
@@ -400,7 +238,7 @@
                                         <!-- Edit Action (Pencil Icon) -->
                                         <button
                                             type="button"
-                                            class="edit-address-btn text-auraMuted hover:text-auraBlack p-1 -mr-1 -mt-1 rounded hover:bg-[#F3F3F3] transition-colors"
+                                            class="edit-address-btn text-auraMuted hover:text-auraBlack p-1.5 -mr-1.5 -mt-1.5 rounded-full hover:bg-auraBone transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                                             data-address-id="{{ address.pk }}"
                                             data-full-name="{{ address.full_name|escape }}"
                                             data-phone-number="{{ address.phone_number|escape }}"
@@ -429,7 +267,7 @@
                                     <p class="text-xs text-auraMuted mt-0.5 tracking-wide">{{ address.phone_number }}</p>
 
                                     <!-- Address Lines -->
-                                    <address class="not-italic text-xs text-[#555555] leading-relaxed mt-2 space-y-0.5">
+                                    <address class="not-italic text-xs text-auraMuted leading-relaxed mt-2 space-y-0.5">
                                         <span class="block">{{ address.address_line1 }}{% if address.address_line2 %}, {{ address.address_line2 }}{% endif %}</span>
                                         {% if address.landmark %}
                                         <span class="block">{{ address.landmark }}</span>
@@ -446,11 +284,11 @@
                         <button
                             type="button"
                             id="open-add-address-btn"
-                            class="mt-4 w-full border-2 border-dashed border-[#D1D5DB] hover:border-auraBlack hover:bg-[#FDFBF7] rounded-xl py-3.5 px-4 text-center transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-auraBlack/20"
+                            class="mt-4 w-full border border-dashed border-auraChampagneDark/80 hover:border-auraBlack hover:bg-auraCream rounded-xl py-4 px-4 text-center transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream"
                             aria-haspopup="dialog"
                             aria-controls="add-address-modal"
                         >
-                            <svg class="w-4 h-4 text-auraMuted group-hover:text-auraBlack transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <svg class="w-4 h-4 text-auraChampagneText group-hover:text-auraBlack transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                             </svg>
                             <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack">Add a New Address</span>
@@ -459,10 +297,10 @@
                 </section>
 
                 <!-- ── Section 02: Payment Method ── -->
-                <section aria-labelledby="section-payment-heading" class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 shadow-sm">
+                <section aria-labelledby="section-payment-heading" class="bg-auraCream/90 border border-auraBorder rounded-2xl p-5 sm:p-8 shadow-aura-subtle">
                     <!-- Section Header -->
-                    <div class="flex items-center gap-3 pb-5 border-b border-[#F0F0F0]">
-                        <span class="w-6 h-6 rounded-full bg-auraBlack text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
+                    <div class="flex items-center gap-3 pb-5 border-b border-auraBorderLight">
+                        <span class="w-6 h-6 rounded-full bg-auraBlack text-auraIvory flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
                             02
                         </span>
                         <h2 id="section-payment-heading" class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-auraBlack">
@@ -472,50 +310,50 @@
 
                     <div class="mt-6 space-y-3" id="payment-options">
                         <!-- Online Payment -->
-                        <label class="payment-option flex cursor-pointer items-center gap-4 rounded-xl border border-auraBorder bg-white p-5" data-selected="{% if razorpay_enabled %}true{% else %}false{% endif %}">
+                        <label class="payment-option flex cursor-pointer items-center gap-4 rounded-xl border border-auraBorder bg-auraIvory/50 p-5 focus-within:ring-2 focus-within:ring-auraBlack focus-within:ring-offset-2 focus-within:ring-offset-auraCream" data-selected="{% if razorpay_enabled %}true{% else %}false{% endif %}">
                             <input type="radio" name="payment_method" value="RAZORPAY" class="sr-only" {% if not razorpay_enabled %}disabled{% else %}checked{% endif %}>
-                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border border-auraBlack bg-white" aria-hidden="true">
+                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border border-auraBlack bg-auraCream" aria-hidden="true">
                                 <span class="payment-dot h-2 w-2 rounded-full"></span>
                             </span>
-                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-[#E5E0D8] bg-white text-auraBlack shadow-sm" aria-hidden="true">
+                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-auraBorder bg-auraCream text-auraBlack shadow-aura-subtle" aria-hidden="true">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
                                 </svg>
                             </span>
                             <span class="min-w-0 flex-1">
                                 <span class="block text-sm font-semibold text-auraBlack">Razorpay Secure Payment</span>
-                                <span class="mt-0.5 block text-xs text-auraMuted">UPI, credit/debit cards and netbanking. Your payment is verified before the order is confirmed.</span>
+                                <span class="mt-0.5 block text-xs text-auraMuted font-light">UPI, credit/debit cards and netbanking. Your payment is verified before the order is confirmed.</span>
                                 {% if not razorpay_enabled %}
-                                <span class="mt-1 block text-[11px] font-medium text-[#B54708]">Online payment is temporarily unavailable.</span>
+                                <span class="mt-1 block text-[11px] font-medium text-auraWarning">Online payment is temporarily unavailable.</span>
                                 {% endif %}
                             </span>
-                            <span class="ml-auto hidden rounded-full bg-auraBlack px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white sm:inline-flex">Recommended</span>
+                            <span class="ml-auto hidden rounded-full bg-auraBlack px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-auraIvory sm:inline-flex">Recommended</span>
                         </label>
 
                         <!-- Cash on Delivery -->
-                        <label class="payment-option flex cursor-pointer items-center gap-4 rounded-xl border border-auraBorder bg-white p-5" data-selected="{% if not razorpay_enabled %}true{% else %}false{% endif %}">
+                        <label class="payment-option flex cursor-pointer items-center gap-4 rounded-xl border border-auraBorder bg-auraIvory/50 p-5 focus-within:ring-2 focus-within:ring-auraBlack focus-within:ring-offset-2 focus-within:ring-offset-auraCream" data-selected="{% if not razorpay_enabled %}true{% else %}false{% endif %}">
                             <input type="radio" name="payment_method" value="COD" class="sr-only" {% if not razorpay_enabled %}checked{% endif %}>
-                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border border-auraBlack bg-white" aria-hidden="true">
+                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border border-auraBlack bg-auraCream" aria-hidden="true">
                                 <span class="payment-dot h-2 w-2 rounded-full"></span>
                             </span>
-                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-[#E5E0D8] bg-white text-auraBlack shadow-sm" aria-hidden="true">
+                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-auraBorder bg-auraCream text-auraBlack shadow-aura-subtle" aria-hidden="true">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6H2.25m0 0v8.25m0 0a60.1 60.1 0 0 0 15.797 2.101c.727.198 1.453-.342 1.453-1.096V14.25m-16.5-6H18m0 0a2.25 2.25 0 0 1 2.25 2.25v7.5a2.25 2.25 0 0 1-2.25 2.25M18 4.5v3.75m0 0h3.75M18 4.5a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 4.5v3.75" />
                                 </svg>
                             </span>
                             <span class="min-w-0 flex-1">
                                 <span class="block text-sm font-semibold text-auraBlack">Cash on Delivery</span>
-                                <span class="mt-0.5 block text-xs text-auraMuted">Pay in cash when your order is delivered.</span>
+                                <span class="mt-0.5 block text-xs text-auraMuted font-light">Pay in cash when your order is delivered.</span>
                             </span>
                         </label>
 
                         <!-- AURA Wallet -->
-                        <label class="payment-option flex items-center gap-4 rounded-xl border p-5 {% if not wallet_exists or not wallet_sufficient %}cursor-not-allowed border-[#E8E4DD] bg-[#FAF9F7] opacity-85{% else %}cursor-pointer border-auraBorder bg-white{% endif %}" data-selected="false">
+                        <label class="payment-option flex items-center gap-4 rounded-xl border p-5 focus-within:ring-2 focus-within:ring-auraBlack focus-within:ring-offset-2 focus-within:ring-offset-auraCream {% if not wallet_exists or not wallet_sufficient %}cursor-not-allowed border-auraBorderLight bg-auraBone/60 opacity-85{% else %}cursor-pointer border-auraBorder bg-auraIvory/50{% endif %}" data-selected="false">
                             <input type="radio" name="payment_method" value="WALLET" class="sr-only" {% if not wallet_exists or not wallet_sufficient %}disabled{% endif %}>
-                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border {% if not wallet_exists or not wallet_sufficient %}border-[#D1CDC7]{% else %}border-auraBlack{% endif %} bg-white" aria-hidden="true">
+                            <span class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border {% if not wallet_exists or not wallet_sufficient %}border-auraBorder{% else %}border-auraBlack{% endif %} bg-auraCream" aria-hidden="true">
                                 <span class="payment-dot h-2 w-2 rounded-full"></span>
                             </span>
-                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-[#E5E0D8] bg-white shadow-sm {% if not wallet_exists or not wallet_sufficient %}text-auraMuted{% else %}text-auraBlack{% endif %}" aria-hidden="true">
+                            <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-auraBorder bg-auraCream shadow-aura-subtle {% if not wallet_exists or not wallet_sufficient %}text-auraMuted{% else %}text-auraBlack{% endif %}" aria-hidden="true">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3h-3.5a2 2 0 0 0 0 4H21v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5" />
                                     <circle cx="17.5" cy="14" r="0.85" fill="currentColor" stroke="none" />
@@ -523,28 +361,28 @@
                             </span>
                             <span class="min-w-0 flex-1">
                                 <span class="block text-sm font-semibold {% if not wallet_exists or not wallet_sufficient %}text-auraMuted{% else %}text-auraBlack{% endif %}">AURA Wallet</span>
-                                <span class="mt-0.5 block text-xs text-auraMuted">Pay using your AURA Wallet balance.</span>
+                                <span class="mt-0.5 block text-xs text-auraMuted font-light">Pay using your AURA Wallet balance.</span>
                                 <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                                     {% if not wallet_exists or not wallet_sufficient %}
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#B42318]">INSUFFICIENT BALANCE</span>
-                                    <span class="text-xs text-[#D1CDC7]" aria-hidden="true">|</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#8C333A]">INSUFFICIENT BALANCE</span>
+                                    <span class="text-xs text-auraBorder" aria-hidden="true">|</span>
                                     <span class="text-xs font-medium text-auraMuted">Available: ₹{{ wallet_balance|floatformat:2 }}</span>
                                     {% else %}
-                                    <span class="text-xs font-semibold text-auraChampagneDark">Available: ₹{{ wallet_balance|floatformat:2 }}</span>
+                                    <span class="text-xs font-semibold text-auraChampagneText">Available: ₹{{ wallet_balance|floatformat:2 }}</span>
                                     {% endif %}
                                 </span>
                             </span>
                         </label>
                     </div>
-                    <p id="payment-error" class="mt-3 hidden text-xs text-red-600" role="alert"></p>
+                    <p id="payment-error" class="mt-3 hidden text-xs text-auraError" role="alert"></p>
                 </section>
 
                 <!-- ── Section 03: Order Review ── -->
-                <section aria-labelledby="section-review-heading" class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 shadow-sm">
+                <section aria-labelledby="section-review-heading" class="bg-auraCream/90 border border-auraBorder rounded-2xl p-5 sm:p-8 shadow-aura-subtle">
                     <!-- Section Header -->
-                    <div class="flex items-center justify-between gap-4 pb-5 border-b border-[#F0F0F0]">
+                    <div class="flex items-center justify-between gap-4 pb-5 border-b border-auraBorderLight">
                         <div class="flex items-center gap-3">
-                            <span class="w-6 h-6 rounded-full bg-auraBlack text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
+                            <span class="w-6 h-6 rounded-full bg-auraBlack text-auraIvory flex items-center justify-center text-[11px] font-semibold flex-shrink-0" aria-hidden="true">
                                 03
                             </span>
                             <h2 id="section-review-heading" class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-auraBlack">
@@ -557,19 +395,19 @@
                     </div>
 
                     <!-- Items List -->
-                    <ul class="mt-4 divide-y divide-[#F0F0F0]" aria-label="Review cart items">
+                    <ul class="mt-4 divide-y divide-auraBorderLight" aria-label="Review cart items">
                         {% for row in line_rows %}
                         {% with line=row.line %}
                         <li class="py-5 first:pt-2 last:pb-2 flex items-center justify-between gap-4">
                             <!-- Left: Product Image & Details -->
                             <div class="flex items-center gap-4 min-w-0">
-                                <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden bg-[#F3EEE6] flex items-center justify-center flex-shrink-0 border border-auraBorder/50">
+                                <div class="w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] flex items-center justify-center flex-shrink-0 border border-auraBorder/60 p-1.5">
                                     {% if row.image and row.image.image %}
                                     <img
                                         src="{{ row.image.image.url }}"
                                         alt="{{ row.image.alt_text|default:line.product_name }}"
                                         loading="lazy"
-                                        class="h-full w-full object-cover"
+                                        class="h-full w-full object-contain"
                                     >
                                     {% else %}
                                     <span class="text-[9px] uppercase tracking-[0.16em] text-auraMuted font-medium">AURA</span>
@@ -577,13 +415,13 @@
                                 </div>
 
                                 <div class="min-w-0">
-                                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-auraChampagneDark mb-1">
+                                    <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-auraChampagneText mb-1">
                                         {{ line.brand_name }}
                                     </p>
                                     <h3 class="font-serif text-base sm:text-lg text-auraBlack leading-snug truncate">
                                         {{ line.product_name }}
                                     </h3>
-                                    <p class="text-xs text-auraMuted mt-1">
+                                    <p class="text-xs text-auraMuted font-light mt-1">
                                         {% if row.concentration %}{{ row.concentration }} | {% endif %}{{ line.variant_size }}
                                     </p>
                                 </div>
@@ -594,11 +432,11 @@
                                 <p class="text-sm sm:text-base font-semibold text-auraBlack">
                                     ₹{{ line.line_total }}
                                 </p>
-                                <p class="text-xs text-auraMuted mt-1">
+                                <p class="text-xs text-auraMuted font-light mt-1">
                                     Qty: {{ line.quantity }}
                                 </p>
                                 {% if line.offer_discount > 0 %}
-                                <p class="text-[11px] text-emerald-700 mt-1">
+                                <p class="text-[11px] font-medium text-auraSuccess mt-1">
                                     Offer -₹{{ line.offer_discount }}
                                 </p>
                                 {% endif %}
@@ -609,9 +447,9 @@
                     </ul>
 
                     <!-- Navigation Link Back to Source -->
-                    <div class="mt-6 pt-5 border-t border-[#F0F0F0]">
+                    <div class="mt-6 pt-5 border-t border-auraBorderLight">
                         <a href="{{ back_url }}"
-                           class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-auraMuted hover:text-auraBlack transition-colors">
+                           class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-auraMuted hover:text-auraBlack transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18"/>
                             </svg>
@@ -626,17 +464,17 @@
             <!-- RIGHT COLUMN: Order Summary                               -->
             <!-- ========================================================= -->
             <aside aria-labelledby="order-summary-heading" class="lg:sticky lg:top-24 lg:self-start">
-                <div class="bg-white border border-[#E5E5E5] rounded-xl p-6 sm:p-8 shadow-sm">
+                <div class="bg-auraCream border border-auraBorder rounded-2xl p-6 sm:p-8 shadow-aura-card">
                     <!-- Heading -->
-                    <h2 id="order-summary-heading" class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-auraBlack mb-3">
+                    <h2 id="order-summary-heading" class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-auraBlack mb-3">
                         Order Summary
                     </h2>
 
                     <!-- Horizontal Accent Mark -->
-                    <div class="w-8 h-0.5 bg-auraBlack mb-6" aria-hidden="true"></div>
+                    <div class="w-8 h-px bg-auraChampagneDark/80 mb-6" aria-hidden="true"></div>
 
                     <!-- Breakdown Rows -->
-                    <dl class="space-y-4 text-sm">
+                    <dl class="bg-auraIvory/80 border border-auraBorderLight rounded-xl p-5 space-y-4 text-sm">
                         <div class="flex items-center justify-between gap-4">
                             <dt class="text-auraMuted font-light">Subtotal ({{ total_quantity }} item{{ total_quantity|pluralize }})</dt>
                             <dd class="text-auraBlack font-semibold">₹{{ review.subtotal }}</dd>
@@ -644,31 +482,31 @@
                         {% if review.offer_discount_total > 0 %}
                         <div class="flex items-center justify-between gap-4">
                             <dt class="text-auraMuted font-light">Offer Discount</dt>
-                            <dd class="text-emerald-600 font-semibold">-₹{{ review.offer_discount_total }}</dd>
+                            <dd class="text-auraSuccess font-semibold">-₹{{ review.offer_discount_total }}</dd>
                         </div>
                         {% endif %}
                         {% if review.coupon_discount_total > 0 %}
                         <div class="flex items-center justify-between gap-4">
                             <dt class="text-auraMuted font-light">
-                                Coupon <span class="text-[11px] uppercase tracking-[0.12em] text-auraChampagneDark">{{ review.coupon_code }}</span>
+                                Coupon <span class="text-[11px] uppercase tracking-[0.12em] text-auraChampagneText font-medium">{{ review.coupon_code }}</span>
                             </dt>
-                            <dd class="text-emerald-600 font-semibold">-₹{{ review.coupon_discount_total }}</dd>
+                            <dd class="text-auraSuccess font-semibold">-₹{{ review.coupon_discount_total }}</dd>
                         </div>
                         {% endif %}
                         <div class="flex items-center justify-between gap-4">
                             <dt class="text-auraMuted font-light">Shipping</dt>
-                            <dd class="text-emerald-600 font-semibold uppercase tracking-wider text-xs">FREE</dd>
+                            <dd class="text-auraSuccess font-semibold uppercase tracking-[0.16em] text-xs">FREE</dd>
                         </div>
                     </dl>
 
                     <!-- Coupon -->
-                    <div class="mt-6 pt-5 border-t border-[#F0F0F0]">
+                    <div class="mt-6 pt-5 border-t border-auraBorderLight">
                         {% if review.coupon_code %}
                         <!-- Applied Coupon -->
                         <div class="flex items-center justify-between gap-3">
                             <div class="min-w-0">
                                 <p class="text-[10px] uppercase tracking-[0.16em] text-auraMuted mb-1.5">Coupon Applied</p>
-                                <span class="inline-flex items-center px-3 py-1 bg-[#FDFBF7] border border-[#E5D7C5] rounded-full text-[11px] font-semibold tracking-[0.12em] text-auraBlack truncate max-w-full">
+                                <span class="inline-flex items-center px-3 py-1 bg-auraIvory border border-auraChampagne/70 rounded-full text-[11px] font-semibold tracking-[0.12em] text-auraBlack truncate max-w-full">
                                     {{ review.coupon_code }}
                                 </span>
                             </div>
@@ -677,7 +515,7 @@
                                 <input type="hidden" name="source" value="{% if checkout_mode == 'direct' %}direct{% else %}cart{% endif %}">
                                 <input type="hidden" name="address_id" value="{{ selected_address.pk|default:'' }}">
                                 <button type="submit" id="remove-coupon-btn"
-                                        class="text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted hover:text-red-700 border border-auraBorder rounded-full px-4 py-1.5 hover:border-red-300 transition-colors">
+                                        class="text-[10px] font-semibold uppercase tracking-[0.16em] text-auraMuted hover:text-auraError border border-auraBorder rounded-full px-4 py-1.5 hover:border-auraError/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack">
                                     Remove
                                 </button>
                             </form>
@@ -696,17 +534,17 @@
                                 autocomplete="off"
                                 aria-label="Coupon code"
                                 maxlength="40"
-                                class="addr-input flex-1 min-w-0 border border-auraBorder bg-white px-3.5 py-2.5 text-xs text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-150 uppercase"
+                                class="addr-input flex-1 min-w-0 border border-auraBorder bg-auraIvory/70 px-3.5 py-2.5 text-xs text-auraBlack placeholder-auraMuted/60 rounded-full transition-all duration-150 uppercase"
                             >
                             <button type="submit" id="apply-coupon-btn"
-                                    class="flex-shrink-0 bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white hover:bg-auraDark transition-colors rounded-lg disabled:cursor-not-allowed disabled:opacity-75">
+                                    class="flex-shrink-0 bg-auraBlack px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory hover:bg-auraDark transition-colors rounded-full disabled:cursor-not-allowed disabled:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
                                 Apply
                             </button>
                         </form>
 
                         <!-- Available Coupons Link -->
                         <button type="button" id="open-coupons-btn"
-                                class="text-[11px] font-medium uppercase tracking-[0.14em] text-auraChampagneDark hover:text-auraBlack underline underline-offset-4 transition-colors"
+                                class="text-[11px] font-medium uppercase tracking-[0.14em] text-auraChampagneText hover:text-auraBlack underline underline-offset-4 transition-colors rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
                                 aria-haspopup="dialog" aria-controls="coupons-modal">
                             View all available coupons
                         </button>
@@ -714,12 +552,12 @@
                     </div>
 
                     <!-- Divider -->
-                    <div class="border-t border-[#F0F0F0] my-6"></div>
+                    <div class="border-t border-auraBorder my-6"></div>
 
                     <!-- Total Row -->
                     <div class="flex items-baseline justify-between gap-4">
                         <span class="text-sm font-semibold uppercase tracking-[0.16em] text-auraBlack">Total</span>
-                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-auraBlack">₹{{ review.total }}</span>
+                        <span class="font-serif text-2xl sm:text-3xl font-medium text-auraBlack">₹{{ review.total }}</span>
                     </div>
 
                     <!-- Place Order Form -->
@@ -734,13 +572,13 @@
                         <button
                             type="submit"
                             id="place-order-btn"
-                            class="w-full py-4 text-xs font-semibold uppercase tracking-[0.24em] bg-auraBlack text-white rounded-none transition-all flex items-center justify-center hover:bg-auraDark focus:outline-none focus:ring-2 focus:ring-auraBlack/30 disabled:cursor-not-allowed disabled:opacity-75"
+                            class="w-full py-4 text-xs font-semibold uppercase tracking-[0.24em] bg-auraBlack text-auraIvory rounded-full transition-all duration-300 flex items-center justify-center hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream disabled:cursor-not-allowed disabled:opacity-75"
                         >
                             {% if razorpay_enabled %}PAY SECURELY{% else %}PLACE ORDER{% endif %}
                         </button>
                     </form>
 
-                    <p class="mt-4 text-center text-[11px] leading-relaxed text-auraMuted">
+                    <p class="mt-4 text-center text-[11px] leading-relaxed text-auraMuted font-light">
                         <span id="payment-help-text">
                             {% if razorpay_enabled %}
                             You will be redirected to Razorpay's secure payment window. Online payments are confirmed by AURA's server before the order is accepted.
@@ -761,16 +599,16 @@
 
         {% else %}
         <!-- Bag Attention / Issue State -->
-        <div class="mx-auto max-w-lg border border-[#E3C9A8] bg-[#FDF6EA] p-8 sm:p-12 text-center rounded-xl shadow-sm">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A5A22] mb-2">Attention Required</p>
-            <h2 class="font-serif text-2xl text-auraBlack">
+        <div class="mx-auto max-w-lg border border-[#E3C9A8] bg-[#FDF6EA] p-8 sm:p-12 text-center rounded-2xl shadow-aura-card">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.26em] text-auraWarning mb-2">Attention Required</p>
+            <h2 class="font-serif text-2xl sm:text-3xl text-auraBlack">
                 {% if checkout_mode == 'direct' %}Buy Now needs attention{% else %}Your bag needs attention{% endif %}
             </h2>
-            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-[#8A5A22] leading-relaxed">
+            <p class="mx-auto mt-3 max-w-sm text-xs sm:text-sm text-auraWarning leading-relaxed">
                 {{ cart_issue|default:address_issue|default:"We could not prepare your order review right now. Please try again." }}
             </p>
             <a href="{{ issue_url }}"
-               class="mt-7 inline-flex items-center justify-center bg-auraBlack px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white hover:bg-auraDark transition-colors">
+               class="mt-7 inline-flex items-center justify-center rounded-full bg-auraBlack px-9 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-auraIvory hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-[#FDF6EA]">
                 {{ issue_label }}
             </a>
         </div>
@@ -796,16 +634,16 @@
     <!-- Modal Panel -->
     <div
         id="add-address-panel"
-        class="relative w-full max-w-lg bg-white rounded-2xl shadow-aura-card p-7 sm:p-9 max-h-[90vh] overflow-y-auto"
+        class="relative w-full max-w-lg bg-auraCream border border-auraBorder rounded-2xl shadow-aura-card p-6 sm:p-9 max-h-[90vh] overflow-y-auto"
     >
         <!-- Close Button -->
         <button
             type="button"
             id="close-add-address-btn"
-            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-[#F3F3F3]"
+            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-auraBone focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             aria-label="Close modal"
         >
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
         <!-- Header -->
@@ -892,7 +730,7 @@
             </div>
 
             <!-- City + Pincode Row -->
-            <div class="grid grid-cols-2 gap-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
                     <label for="add-city" class="block text-[10px] uppercase tracking-[0.16em] text-auraMuted font-semibold mb-2">City <span class="text-red-400">*</span></label>
                     <input
@@ -936,7 +774,7 @@
             <!-- Address Type -->
             <div class="mb-6">
                 <label class="block text-[10px] uppercase tracking-[0.16em] text-auraMuted font-semibold mb-3">Address Type</label>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     {% for val, label in address_type_choices %}
                     <label class="addr-type-radio flex items-center gap-2 px-4 py-2.5 border border-auraBorder rounded-lg cursor-pointer text-xs tracking-[0.1em] uppercase font-medium text-auraMuted hover:border-auraBlack hover:text-auraBlack transition-all duration-150 has-[:checked]:border-auraBlack has-[:checked]:text-auraBlack has-[:checked]:bg-[#F4F1EC]">
                         <input type="radio" name="address_type" value="{{ val }}" class="sr-only" {% if val == 'HOME' %}checked{% endif %}>
@@ -969,7 +807,7 @@
             <button
                 type="submit"
                 id="add-address-submit-btn"
-                class="w-full py-4 text-[11px] uppercase tracking-[0.2em] font-semibold bg-auraBlack text-white hover:bg-[#2A2A2A] active:scale-[0.99] transition-all duration-200 rounded-lg flex items-center justify-center gap-2 cursor-pointer"
+                class="w-full py-4 text-[11px] uppercase tracking-[0.22em] font-semibold bg-auraBlack text-auraIvory hover:bg-auraDark active:scale-[0.99] transition-all duration-200 rounded-full flex items-center justify-center gap-2 cursor-pointer shadow-aura-subtle hover:shadow-aura-button focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream"
             >
                 <span id="add-addr-btn-text">Save Address</span>
                 <svg id="add-addr-spinner" class="addr-spinner hidden w-4 h-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -998,16 +836,16 @@
     <!-- Modal Panel -->
     <div
         id="edit-address-panel"
-        class="relative w-full max-w-lg bg-white rounded-2xl shadow-aura-card p-7 sm:p-9 max-h-[90vh] overflow-y-auto"
+        class="relative w-full max-w-lg bg-auraCream border border-auraBorder rounded-2xl shadow-aura-card p-6 sm:p-9 max-h-[90vh] overflow-y-auto"
     >
         <!-- Close Button -->
         <button
             type="button"
             id="close-edit-address-btn"
-            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-[#F3F3F3]"
+            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-auraBone focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             aria-label="Close modal"
         >
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
         <!-- Header -->
@@ -1060,7 +898,7 @@
             </div>
 
             <!-- City + Pincode Row -->
-            <div class="grid grid-cols-2 gap-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
                     <label for="edit-city" class="block text-[10px] uppercase tracking-[0.16em] text-auraMuted font-semibold mb-2">City <span class="text-red-400">*</span></label>
                     <input type="text" id="edit-city" name="city" placeholder="Mumbai" autocomplete="address-level2" class="addr-input w-full border border-auraBorder bg-white px-4 py-3.5 text-sm text-auraBlack placeholder-auraMuted/50 rounded-lg transition-all duration-150">
@@ -1083,7 +921,7 @@
             <!-- Address Type -->
             <div class="mb-6">
                 <label class="block text-[10px] uppercase tracking-[0.16em] text-auraMuted font-semibold mb-3">Address Type</label>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     <label class="addr-type-radio flex items-center gap-2 px-4 py-2.5 border border-auraBorder rounded-lg cursor-pointer text-xs tracking-[0.1em] uppercase font-medium text-auraMuted hover:border-auraBlack hover:text-auraBlack transition-all duration-150 has-[:checked]:border-auraBlack has-[:checked]:text-auraBlack has-[:checked]:bg-[#F4F1EC]">
                         <input type="radio" name="address_type" value="HOME" class="sr-only" id="edit-type-home">
                         <span>Home</span>
@@ -1106,7 +944,7 @@
             </div>
 
             <!-- Submit -->
-            <button type="submit" id="edit-address-submit-btn" class="w-full py-4 text-[11px] uppercase tracking-[0.2em] font-semibold bg-auraBlack text-white hover:bg-[#2A2A2A] active:scale-[0.99] transition-all duration-200 rounded-lg flex items-center justify-center gap-2 cursor-pointer">
+            <button type="submit" id="edit-address-submit-btn" class="w-full py-4 text-[11px] uppercase tracking-[0.22em] font-semibold bg-auraBlack text-auraIvory hover:bg-auraDark active:scale-[0.99] transition-all duration-200 rounded-full flex items-center justify-center gap-2 cursor-pointer shadow-aura-subtle hover:shadow-aura-button focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraCream">
                 <span id="edit-addr-btn-text">Save Changes</span>
                 <svg id="edit-addr-spinner" class="addr-spinner hidden w-4 h-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/>
@@ -1134,16 +972,16 @@
     <!-- Modal Panel -->
     <div
         id="coupons-panel"
-        class="relative w-full max-w-xl bg-white rounded-2xl shadow-aura-card p-7 sm:p-9 max-h-[85vh] overflow-y-auto"
+        class="relative w-full max-w-xl bg-auraCream border border-auraBorder rounded-2xl shadow-aura-card p-6 sm:p-9 max-h-[85vh] overflow-y-auto"
     >
         <!-- Close Button -->
         <button
             type="button"
             id="close-coupons-btn"
-            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-[#F3F3F3]"
+            class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-auraMuted hover:text-auraBlack transition-colors duration-150 rounded-full hover:bg-auraBone focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack"
             aria-label="Close modal"
         >
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
 
         <!-- Header -->
@@ -1184,77 +1022,52 @@
     var CSRF = getCookie('csrftoken');
 
     // ─── AURA Toast Notifications ─────────────────────────────────────────────
-    var TOAST_VISIBLE_MS = 3200;
-    var TOAST_EXIT_MS = 320;
-
-    function dismissToast(toast) {
-        if (!toast || toast.classList.contains('aura-toast--dismissing')) return;
-        toast.classList.add('aura-toast--dismissing');
-        setTimeout(function () {
-            if (toast.parentNode) {
-                toast.parentNode.removeChild(toast);
-            }
-        }, TOAST_EXIT_MS);
-    }
-
     function showToast(msg, type) {
-        type = type || 'success';
-        var container = document.getElementById('aura-toast-container');
-        if (!container) return;
-
-        var el = document.createElement('div');
-        el.className = 'aura-toast aura-toast--' + type;
-
-        var icon = '';
-        if (type === 'error') {
-            icon = '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M15 9l-6 6M9 9l6 6"/></svg>';
-        } else if (type === 'warning') {
-            icon = '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>';
-        } else if (type === 'info') {
-            icon = '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8.5h.01"/></svg>';
-        } else {
-            icon = '<svg class="aura-toast__icon w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg>';
+        if (window.AURA && typeof window.AURA.toast === 'function') {
+            window.AURA.toast(msg, type || 'success');
         }
-
-        el.innerHTML = icon + '<span class="aura-toast__text"></span>';
-        el.querySelector('.aura-toast__text').textContent = msg;
-        container.appendChild(el);
-
-        setTimeout(function () {
-            dismissToast(el);
-        }, TOAST_VISIBLE_MS);
     }
 
-    // Auto-dismiss server-rendered toasts on page load
-    function initServerToasts() {
-        document.querySelectorAll('#aura-toast-container .aura-toast').forEach(function (toast, index) {
-            var stagger = index * 120;
-            setTimeout(function () {
-                dismissToast(toast);
-            }, TOAST_VISIBLE_MS + stagger);
+    // ─── Modal Open / Close & Accessible Focus Management ───────────────────
+    var activeModalId = null;
+    var lastModalTrigger = null;
+
+    function getModalFocusable(modalEl) {
+        return Array.prototype.slice.call(
+            modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+            return el.offsetParent !== null || getComputedStyle(el).position === 'fixed';
         });
     }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initServerToasts);
-    } else {
-        initServerToasts();
-    }
 
-    // ─── Modal Open / Close Helpers ───────────────────────────────────────────
     function openModal(modalId) {
         var el = document.getElementById(modalId);
         if (!el) return;
+        lastModalTrigger = document.activeElement;
+        activeModalId = modalId;
         el.classList.remove('modal-hidden');
         el.classList.add('modal-visible');
         document.body.style.overflow = 'hidden';
+        var focusable = getModalFocusable(el);
+        if (focusable.length) {
+            setTimeout(function () { focusable[0].focus(); }, 40);
+        }
     }
 
     function closeModal(modalId) {
         var el = document.getElementById(modalId);
         if (!el) return;
+        var wasOpen = el.classList.contains('modal-visible');
         el.classList.remove('modal-visible');
         el.classList.add('modal-hidden');
         document.body.style.overflow = '';
+        if (wasOpen && activeModalId === modalId) {
+            activeModalId = null;
+            if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                lastModalTrigger.focus();
+            }
+            lastModalTrigger = null;
+        }
     }
 
     // Close on backdrop click
@@ -1269,12 +1082,28 @@
         }
     });
 
-    // Close on Escape key
+    // Close on Escape key & trap Tab focus inside active modal
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
             closeModal('add-address-modal');
             closeModal('edit-address-modal');
             closeModal('coupons-modal');
+            return;
+        }
+        if (e.key === 'Tab' && activeModalId) {
+            var modalEl = document.getElementById(activeModalId);
+            if (!modalEl || !modalEl.classList.contains('modal-visible')) return;
+            var focusable = getModalFocusable(modalEl);
+            if (!focusable.length) return;
+            var first = focusable[0];
+            var last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
 
@@ -1341,7 +1170,7 @@
 
         results.forEach(function (coupon) {
             var card = document.createElement('div');
-            card.className = 'coupon-card border border-auraBorder rounded-xl p-5 bg-white';
+            card.className = 'coupon-card border border-auraBorder rounded-xl p-5 bg-auraIvory/60';
 
             // Badge row (BEST DEAL / MIN ORDER NOT MET / APPLICABLE)
             var badgeRow = document.createElement('div');
@@ -1353,17 +1182,17 @@
 
             if (coupon.best_deal) {
                 var bestBadge = document.createElement('span');
-                bestBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-[#0D0D0E] text-[9px] font-semibold uppercase tracking-[0.16em] text-white';
+                bestBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-auraBlack text-[9px] font-semibold uppercase tracking-[0.16em] text-auraIvory';
                 bestBadge.textContent = coupon.state_label;
                 badgeRow.appendChild(bestBadge);
             } else if (coupon.applicable) {
                 var okBadge = document.createElement('span');
-                okBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-[#1E7E4D]/10 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#1E7E4D] border border-[#1E7E4D]/25';
+                okBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#F2F6F3] text-[9px] font-semibold uppercase tracking-[0.16em] text-auraSuccess border border-[#C8D8CC]';
                 okBadge.textContent = coupon.state_label;
                 badgeRow.appendChild(okBadge);
             } else {
                 var minBadge = document.createElement('span');
-                minBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded bg-[#FDF6EA] text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8A5A22] border border-[#E3C9A8]';
+                minBadge.className = 'flex-shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FDF6EA] text-[9px] font-semibold uppercase tracking-[0.16em] text-auraWarning border border-[#E3C9A8]';
                 minBadge.textContent = coupon.state_label;
                 badgeRow.appendChild(minBadge);
             }
@@ -1393,7 +1222,7 @@
             var applyBtn = document.createElement('button');
             applyBtn.type = 'button';
             if (coupon.applicable) {
-                applyBtn.className = 'w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-auraBlack text-white hover:bg-auraDark transition-colors rounded-lg cursor-pointer';
+                applyBtn.className = 'w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-auraBlack text-auraIvory hover:bg-auraDark transition-colors rounded-full cursor-pointer';
                 applyBtn.textContent = 'Apply coupon';
                 applyBtn.addEventListener('click', function () {
                     if (!applyCouponForm || !couponInput) return;
@@ -1407,7 +1236,7 @@
                     }
                 });
             } else {
-                applyBtn.className = 'w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-[#F5F3EE] text-[#8A5A22] border border-[#E3C9A8]/50 rounded-lg hover:bg-[#FDF6EA] transition-colors cursor-pointer';
+                applyBtn.className = 'w-full py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] bg-auraBone text-auraWarning border border-[#E3C9A8]/60 rounded-full hover:bg-[#FDF6EA] transition-colors cursor-pointer';
                 applyBtn.textContent = 'Minimum order not met';
                 applyBtn.addEventListener('click', function () {
                     var reqMsg = coupon.minimum_purchase_label ? coupon.minimum_purchase_label + ' required for coupon ' + coupon.code + '.' : 'Minimum purchase requirement not met for coupon ' + coupon.code + '.';

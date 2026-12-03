@@ -8,18 +8,18 @@
 
 <!-- Page Header & Controls Section -->
 <div class="mb-10">
-    <div class="flex justify-between items-end border-b border-[#A8842C]/30 pb-4 mb-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#A8842C]/30 pb-4 mb-6">
         <div>
-            <h2 class="font-serif text-4xl tracking-wide text-[#141414] mb-2">Coupon Management</h2>
+            <h2 class="font-serif text-3xl sm:text-4xl tracking-wide text-[#141414] mb-2">Coupon Management</h2>
             <p class="text-sm text-[#6E6A63] mb-3">Create and manage discount codes for AURA customers.</p>
             <div class="inline-flex items-center justify-center px-4 py-1 border border-[#A8842C]/50 bg-[#FAF3E3] rounded-full">
                 <span class="text-[10px] uppercase tracking-widest text-[#A8842C] font-semibold">{{ total_count|default:"0" }} Coupons</span>
             </div>
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <!-- Search Bar UI -->
-            <form method="GET" class="relative flex items-center w-80">
+            <form method="GET" class="relative flex items-center w-full sm:w-72 lg:w-80">
                 <input type="hidden" name="status" value="{{ status_filter|default:'all' }}">
                 <input type="hidden" name="sort" value="{{ sort_by|default:'newest' }}">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -35,7 +35,7 @@
                 {% endif %}
             </form>
 
-            <a href="{% url 'coupons:create' %}" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)]">
+            <a href="{% url 'coupons:create' %}" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm shadow-[0_0_15px_rgba(0,0,0,0.15)] whitespace-nowrap">
                 <i data-lucide="plus" class="w-4 h-4"></i> Create Coupon
             </a>
         </div>
@@ -90,7 +90,7 @@
 
 <!-- Table Structure -->
 <div class="bg-white border border-[#E8E5DF] rounded-xl shadow-2xl overflow-hidden mb-8">
-    <div class="overflow-x-auto">
+    <div class="hidden lg:block overflow-x-auto">
         <table class="w-full text-left border-collapse whitespace-nowrap">
             <thead>
                 <tr class="border-b border-[#E8E5DF] bg-[#F7F5F0]">
@@ -157,26 +157,29 @@
                                 <i data-lucide="pencil" class="w-4 h-4"></i>
                             </a>
                             {% if coupon.is_active %}
-                            <form method="POST" action="{% url 'coupons:toggle' coupon.pk %}" class="inline" onsubmit="return confirm('Deactivate coupon \"{{ coupon.code|escapejs }}\"?');">
-                                {% csrf_token %}
-                                <button type="submit" class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors" title="Deactivate" aria-label="Deactivate {{ coupon.code }}">
-                                    <i data-lucide="pause" class="w-4 h-4"></i>
-                                </button>
-                            </form>
+                            <button type="button"
+                                    onclick="openCouponConfirmModal('{% url 'coupons:toggle' coupon.pk %}', 'deactivate', '{{ coupon.code|escapejs }}')"
+                                    class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors"
+                                    title="Deactivate"
+                                    aria-label="Deactivate {{ coupon.code }}">
+                                <i data-lucide="pause" class="w-4 h-4"></i>
+                            </button>
                             {% else %}
-                            <form method="POST" action="{% url 'coupons:toggle' coupon.pk %}" class="inline" onsubmit="return confirm('Reactivate coupon \"{{ coupon.code|escapejs }}\"?');">
-                                {% csrf_token %}
-                                <button type="submit" class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#1E7E4D] hover:border-[#1E7E4D]/50 transition-colors" title="Reactivate" aria-label="Reactivate {{ coupon.code }}">
-                                    <i data-lucide="play" class="w-4 h-4"></i>
-                                </button>
-                            </form>
+                            <button type="button"
+                                    onclick="openCouponConfirmModal('{% url 'coupons:toggle' coupon.pk %}', 'activate', '{{ coupon.code|escapejs }}')"
+                                    class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#1E7E4D] hover:border-[#1E7E4D]/50 transition-colors"
+                                    title="Reactivate"
+                                    aria-label="Reactivate {{ coupon.code }}">
+                                <i data-lucide="play" class="w-4 h-4"></i>
+                            </button>
                             {% endif %}
-                            <form method="POST" action="{% url 'coupons:delete' coupon.pk %}" class="inline" onsubmit="return confirm('Soft-delete coupon \"{{ coupon.code|escapejs }}\"? This preserves historical records.');">
-                                {% csrf_token %}
-                                <button type="submit" class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 hover:bg-[#B42318]/5 transition-colors" title="Delete" aria-label="Soft-delete {{ coupon.code }}">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </form>
+                            <button type="button"
+                                    onclick="openCouponConfirmModal('{% url 'coupons:delete' coupon.pk %}', 'delete', '{{ coupon.code|escapejs }}')"
+                                    class="w-8 h-8 rounded-sm bg-white border border-[#E8E5DF] flex items-center justify-center text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 hover:bg-[#B42318]/5 transition-colors"
+                                    title="Delete"
+                                    aria-label="Soft-delete {{ coupon.code }}">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -207,6 +210,104 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Mobile / Tablet Card View -->
+    <div class="lg:hidden divide-y divide-[#EFECE6]">
+        {% for coupon in coupons %}
+        <div class="p-5 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 class="font-serif text-xl text-[#141414] tracking-wide">{{ coupon.code }}</h3>
+                    <p class="text-xs text-[#6E6A63] mt-0.5">
+                        Discount:
+                        <strong class="text-[#141414]">
+                            {% if coupon.discount_type == 'PERCENTAGE' %}{{ coupon.discount_value }}%{% else %}₹{{ coupon.discount_value }}{% endif %}
+                        </strong>
+                        <span class="mx-1.5">&middot;</span>
+                        Uses: <strong class="text-[#141414] tabular-nums">{{ coupon.total_usage }}</strong>
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    {% if coupon.status == "Active" %}
+                    <span class="inline-flex items-center px-2.5 py-1 text-[9px] uppercase tracking-widest bg-[#1E7E4D]/10 text-[#1E7E4D] border border-[#1E7E4D]/25 rounded-sm">Active</span>
+                    {% elif coupon.status == "Scheduled" %}
+                    <span class="inline-flex items-center px-2.5 py-1 text-[9px] uppercase tracking-widest bg-[#A8842C]/10 text-[#A8842C] border border-[#A8842C]/25 rounded-sm">Scheduled</span>
+                    {% elif coupon.status == "Expired" %}
+                    <span class="inline-flex items-center px-2.5 py-1 text-[9px] uppercase tracking-widest bg-[#B42318]/10 text-[#B42318] border border-[#B42318]/25 rounded-sm">Expired</span>
+                    {% else %}
+                    <span class="inline-flex items-center px-2.5 py-1 text-[9px] uppercase tracking-widest bg-[#6E6A63]/10 text-[#6E6A63] border border-[#6E6A63]/25 rounded-sm">Inactive</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 bg-[#FAF8F5] border border-[#EFECE6] rounded-sm p-3 text-xs">
+                <div>
+                    <span class="block text-[9px] uppercase tracking-widest text-[#6E6A63] font-semibold">Min Order</span>
+                    <span class="text-[#141414] font-medium">₹{{ coupon.minimum_purchase }}</span>
+                </div>
+                <div>
+                    <span class="block text-[9px] uppercase tracking-widest text-[#6E6A63] font-semibold">Max Discount</span>
+                    {% if coupon.max_discount_amount is not None %}
+                    <span class="text-[#141414] font-medium">₹{{ coupon.max_discount_amount }}</span>
+                    {% else %}
+                    <span class="text-[#A8A29A]">N/A</span>
+                    {% endif %}
+                </div>
+                <div class="col-span-2 pt-1 border-t border-[#EFECE6] text-[11px] text-[#6E6A63]">
+                    {% timezone coupon_timezone %}
+                    <div>From {{ coupon.valid_from|date:"d M Y, h:i A" }} IST</div>
+                    <div>To {{ coupon.valid_until|date:"d M Y, h:i A" }} IST</div>
+                    {% endtimezone %}
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                <a href="{% url 'coupons:edit' coupon.pk %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#141414] transition-colors">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </a>
+                {% if coupon.is_active %}
+                <button type="button"
+                        onclick="openCouponConfirmModal('{% url 'coupons:toggle' coupon.pk %}', 'deactivate', '{{ coupon.code|escapejs }}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors">
+                    <i data-lucide="pause" class="w-3.5 h-3.5"></i> Deactivate
+                </button>
+                {% else %}
+                <button type="button"
+                        onclick="openCouponConfirmModal('{% url 'coupons:toggle' coupon.pk %}', 'activate', '{{ coupon.code|escapejs }}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#1E7E4D] hover:border-[#1E7E4D]/50 transition-colors">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i> Reactivate
+                </button>
+                {% endif %}
+                <button type="button"
+                        onclick="openCouponConfirmModal('{% url 'coupons:delete' coupon.pk %}', 'delete', '{{ coupon.code|escapejs }}')"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-white border border-[#E8E5DF] text-[10px] uppercase tracking-widest font-semibold text-[#6E6A63] hover:text-[#B42318] hover:border-[#B42318]/50 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                </button>
+            </div>
+        </div>
+        {% empty %}
+        <div class="py-16 px-6 text-center">
+            <div class="flex flex-col items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-[#F5F3EE] border border-[#E8E5DF] flex items-center justify-center mb-4">
+                    <i data-lucide="ticket" class="w-6 h-6 text-[#6E6A63]"></i>
+                </div>
+                {% if search_query or status_filter != 'all' %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Coupons Found</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">No coupons matching your current search or filters.</p>
+                <a href="?status=all" class="inline-flex items-center gap-2 px-6 py-2.5 border border-[#A8842C] text-[#A8842C] text-[10px] uppercase tracking-widest font-medium hover:bg-[#FAF3E3] transition-colors rounded-sm">
+                    Clear Filters <i data-lucide="x" class="w-3 h-3"></i>
+                </a>
+                {% else %}
+                <h3 class="font-serif text-2xl text-[#141414] mb-2">No Coupons Yet</h3>
+                <p class="text-sm text-[#6E6A63] mb-6">Get started by creating your first discount coupon.</p>
+                <a href="{% url 'coupons:create' %}" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#0D0D0E] text-white text-[10px] uppercase tracking-widest font-bold hover:bg-black transition-colors rounded-sm">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Create Coupon
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </div>
 
 <!-- Pagination Controls -->
@@ -216,7 +317,7 @@
         Page <span class="text-[#141414]">{{ coupons.number }}</span> of <span class="text-[#141414]">{{ coupons.paginator.num_pages }}</span>
     </p>
 
-    <div class="flex items-center gap-2">
+    <div class="flex flex-wrap items-center gap-2">
         {% if coupons.has_previous %}
         <a href="?page={{ coupons.previous_page_number }}&search={{ search_query|default:'' }}&status={{ status_filter|default:'all' }}&sort={{ sort_by|default:'newest' }}" class="px-4 py-2 bg-white border border-[#E8E5DF] rounded-sm text-[10px] uppercase tracking-widest text-[#6E6A63] hover:text-[#141414] hover:border-[#141414]/30 transition-colors flex items-center gap-2" aria-label="Previous page">
             <i data-lucide="chevron-left" class="w-3 h-3"></i> Prev
@@ -250,8 +351,99 @@
 </div>
 {% endif %}
 
+<!-- Styled Confirmation Modal (Toggle / Delete) -->
+<div id="coupon-confirm-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="coupon-confirm-title">
+    <div class="absolute inset-0 bg-[#141414]/40 backdrop-blur-sm coupon-confirm-backdrop"></div>
+    <div class="relative bg-white border border-[#E8E5DF] shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 sm:p-8 transform scale-95 opacity-0 transition-all duration-300 coupon-confirm-panel">
+        <div class="flex items-center gap-4 mb-5">
+            <div id="coupon-confirm-icon-wrap" class="w-11 h-11 rounded-full border flex items-center justify-center shrink-0"></div>
+            <h3 class="font-serif text-2xl text-[#141414] tracking-wide" id="coupon-confirm-title">Confirm Action</h3>
+        </div>
+        <p class="text-sm text-[#6E6A63] leading-relaxed mb-7" id="coupon-confirm-message"></p>
+        <form id="coupon-confirm-form" method="POST">
+            {% csrf_token %}
+            <div class="flex flex-col-reverse sm:flex-row justify-end gap-3">
+                <button type="button" class="close-coupon-confirm px-6 py-2.5 border border-[#E8E5DF] text-[#6E6A63] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#F5F3EE] hover:text-[#141414] transition-colors rounded-sm">
+                    Cancel
+                </button>
+                <button type="submit" id="coupon-confirm-submit" class="px-6 py-2.5 border text-[10px] uppercase tracking-widest font-semibold transition-colors rounded-sm">
+                    Confirm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        const confirmModal = document.getElementById('coupon-confirm-modal');
+        const confirmPanel = confirmModal.querySelector('.coupon-confirm-panel');
+        const confirmForm = document.getElementById('coupon-confirm-form');
+        const confirmTitle = document.getElementById('coupon-confirm-title');
+        const confirmMessage = document.getElementById('coupon-confirm-message');
+        const confirmIconWrap = document.getElementById('coupon-confirm-icon-wrap');
+        const confirmSubmit = document.getElementById('coupon-confirm-submit');
+
+        const closeCouponConfirmModal = () => {
+            confirmPanel.classList.remove('scale-100', 'opacity-100');
+            confirmPanel.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => confirmModal.classList.add('hidden'), 300);
+        };
+
+        document.querySelectorAll('.close-coupon-confirm, .coupon-confirm-backdrop').forEach((btn) => {
+            btn.addEventListener('click', closeCouponConfirmModal);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !confirmModal.classList.contains('hidden')) {
+                closeCouponConfirmModal();
+            }
+        });
+
+        window.openCouponConfirmModal = (actionUrl, kind, couponCode) => {
+            confirmForm.action = actionUrl;
+            confirmMessage.textContent = '';
+
+            const strongCode = document.createElement('strong');
+            strongCode.className = 'text-[#141414]';
+            strongCode.textContent = couponCode;
+
+            if (kind === 'delete') {
+                confirmTitle.textContent = 'Delete Coupon';
+                confirmMessage.appendChild(document.createTextNode('Soft-delete coupon '));
+                confirmMessage.appendChild(strongCode);
+                confirmMessage.appendChild(document.createTextNode('? This preserves historical order records.'));
+                confirmIconWrap.className = 'w-11 h-11 rounded-full border border-[#B42318]/25 bg-[#B42318]/10 flex items-center justify-center shrink-0';
+                confirmIconWrap.innerHTML = '<i data-lucide="trash-2" class="w-5 h-5 text-[#B42318]"></i>';
+                confirmSubmit.className = 'px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm';
+                confirmSubmit.textContent = 'Delete Coupon';
+            } else if (kind === 'activate') {
+                confirmTitle.textContent = 'Reactivate Coupon';
+                confirmMessage.appendChild(document.createTextNode('Reactivate coupon '));
+                confirmMessage.appendChild(strongCode);
+                confirmMessage.appendChild(document.createTextNode('?'));
+                confirmIconWrap.className = 'w-11 h-11 rounded-full border border-[#1E7E4D]/25 bg-[#1E7E4D]/10 flex items-center justify-center shrink-0';
+                confirmIconWrap.innerHTML = '<i data-lucide="play" class="w-5 h-5 text-[#1E7E4D]"></i>';
+                confirmSubmit.className = 'px-6 py-2.5 border border-[#1E7E4D]/50 bg-[#1E7E4D]/10 text-[#1E7E4D] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#1E7E4D]/15 transition-colors rounded-sm';
+                confirmSubmit.textContent = 'Reactivate';
+            } else {
+                confirmTitle.textContent = 'Deactivate Coupon';
+                confirmMessage.appendChild(document.createTextNode('Deactivate coupon '));
+                confirmMessage.appendChild(strongCode);
+                confirmMessage.appendChild(document.createTextNode('? Customers will no longer be able to apply it.'));
+                confirmIconWrap.className = 'w-11 h-11 rounded-full border border-[#B54708]/25 bg-[#FFF7ED] flex items-center justify-center shrink-0';
+                confirmIconWrap.innerHTML = '<i data-lucide="pause" class="w-5 h-5 text-[#B54708]"></i>';
+                confirmSubmit.className = 'px-6 py-2.5 border border-[#B42318]/50 bg-[#B42318]/10 text-[#B42318] text-[10px] uppercase tracking-widest font-semibold hover:bg-[#B42318]/15 transition-colors rounded-sm';
+                confirmSubmit.textContent = 'Deactivate';
+            }
+
+            lucide.createIcons();
+            confirmModal.classList.remove('hidden');
+            void confirmModal.offsetWidth;
+            confirmPanel.classList.remove('scale-95', 'opacity-0');
+            confirmPanel.classList.add('scale-100', 'opacity-100');
+        };
+
         lucide.createIcons();
     });
 </script>

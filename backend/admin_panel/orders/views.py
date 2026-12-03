@@ -352,7 +352,7 @@ def update_order_status(request, order_number):
     note = request.POST.get("note", "").strip()
 
     if not new_status:
-        messages.error(request, "Please select a valid order status.")
+        messages.error(request, "Please select a valid order status.", extra_tags="admin")
         return redirect("admin_orders:detail", order_number=order.order_number)
 
     try:
@@ -366,14 +366,15 @@ def update_order_status(request, order_number):
         messages.success(
             request,
             f"Order #{order.order_number} status updated to {display_status}.",
+            extra_tags="admin",
         )
     except (InvalidOrderStatusTransitionError, InvalidOrderStatusError) as exc:
-        messages.error(request, str(exc))
+        messages.error(request, str(exc), extra_tags="admin")
     except AdminPermissionError as exc:
-        messages.error(request, str(exc))
+        messages.error(request, str(exc), extra_tags="admin")
     except OrderNotFoundError as exc:
-        messages.error(request, str(exc))
+        messages.error(request, str(exc), extra_tags="admin")
     except Exception as exc:
-        messages.error(request, f"Unable to update order status: {exc}")
+        messages.error(request, f"Unable to update order status: {exc}", extra_tags="admin")
 
     return redirect("admin_orders:detail", order_number=order.order_number)
