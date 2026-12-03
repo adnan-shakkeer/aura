@@ -7,6 +7,7 @@ from django.utils import timezone
 
 
 ZERO = Decimal("0.00")
+ACTIVE_USAGE_STATUSES = ("RESERVED", "CONSUMED")
 
 
 class Coupon(models.Model):
@@ -198,6 +199,11 @@ class Coupon(models.Model):
             if value is not None and value < 1:
                 errors[field_name] = "Usage limits must be at least 1."
 
+        if "total_usage_limit" not in errors:
+            limit_error = self.validate_total_usage_limit_against_usage()
+            if limit_error:
+                errors["total_usage_limit"] = limit_error
+
         if errors:
             raise ValidationError(errors)
 
@@ -205,11 +211,43 @@ class Coupon(models.Model):
         self.code = normalize_coupon_code(self.code)
         super().save(*args, **kwargs)
 
+    def get_active_usage_count(self, *, use_cached=False):
+        """Return count of active (RESERVED + CONSUMED) coupon usages."""
+        if not self.pk:
+            return 0
+        if use_cached and "active_usage" in self.__dict__:
+            return self.__dict__["active_usage"] or 0
+        return self.usages.filter(status__in=ACTIVE_USAGE_STATUSES).count()
+
+    @property
+    def active_usage_count(self):
+        return self.get_active_usage_count(use_cached=True)
+
+    @property
+    def is_usage_exhausted(self):
+        if self.total_usage_limit is None:
+            return False
+        return self.active_usage_count >= self.total_usage_limit
+
+    def validate_total_usage_limit_against_usage(self):
+        """Return an error message if total_usage_limit is below active usages."""
+        if self.pk is None or self.total_usage_limit is None:
+            return None
+        current_usage = self.get_active_usage_count(use_cached=False)
+        if self.total_usage_limit < current_usage:
+            return (
+                f"Total usage limit cannot be lower than current usage "
+                f"({current_usage})."
+            )
+        return None
+
     @property
     def status(self):
         now = timezone.now()
 
         if self.valid_until is not None and now > self.valid_until:
+            return "Expired"
+        if self.is_usage_exhausted:
             return "Expired"
         if not self.is_active:
             return "Inactive"
