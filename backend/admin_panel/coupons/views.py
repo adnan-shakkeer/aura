@@ -5,7 +5,9 @@ from zoneinfo import ZoneInfo
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
-from django.db.models import Count, Q
+from django.db import transaction
+from django.db.models import Count, F, IntegerField, OuterRef, Q, Subquery, Value
+from django.db.models.functions import Coalesce
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
@@ -13,8 +15,9 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from admin_panel.admin_auth.decorators import admin_required
+from user_panel.orders.models import CouponUsage
 
-from .models import Coupon, normalize_coupon_code
+from .models import ACTIVE_USAGE_STATUSES, Coupon, normalize_coupon_code
 
 
 PAGE_SIZE = 10
@@ -192,6 +195,10 @@ def _coupon_from_request(request, *, coupon=None):
             coupon.full_clean()
         except ValidationError as exc:
             errors.update(exc.message_dict)
+    elif "total_usage_limit" not in errors:
+        limit_error = coupon.validate_total_usage_limit_against_usage()
+        if limit_error:
+            errors["total_usage_limit"] = limit_error
 
     errors = {
         key: (value[0] if isinstance(value, (list, tuple)) else value)
@@ -200,14 +207,39 @@ def _coupon_from_request(request, *, coupon=None):
     return coupon, errors, data
 
 
+def _usage_count_subquery(statuses):
+    return (
+        CouponUsage.objects.filter(
+            coupon_id=OuterRef("pk"),
+            status__in=statuses,
+        )
+        .order_by()
+        .values("coupon_id")
+        .annotate(usage_count=Count("id"))
+        .values("usage_count")
+    )
+
+
 def _coupon_list_queryset(request):
     now = timezone.now()
     queryset = Coupon.objects.filter(is_deleted=False).annotate(
-        total_usage=Count(
-            "usages",
-            filter=Q(usages__status="CONSUMED"),
-            distinct=True,
-        )
+        total_usage=Coalesce(
+            Subquery(
+                _usage_count_subquery([CouponUsage.Status.CONSUMED]),
+                output_field=IntegerField(),
+            ),
+            Value(0, output_field=IntegerField()),
+        ),
+        active_usage=Coalesce(
+            Subquery(
+                _usage_count_subquery(ACTIVE_USAGE_STATUSES),
+                output_field=IntegerField(),
+            ),
+            Value(0, output_field=IntegerField()),
+        ),
+    )
+    exhausted_q = Q(total_usage_limit__isnull=False) & Q(
+        active_usage__gte=F("total_usage_limit")
     )
 
     search_query = request.GET.get("search", "").strip()
@@ -220,20 +252,20 @@ def _coupon_list_queryset(request):
             is_active=True,
             valid_from__lte=now,
             valid_until__gte=now,
-        )
+        ).exclude(exhausted_q)
     elif status_filter == "expired":
-        queryset = queryset.filter(valid_until__lt=now)
+        queryset = queryset.filter(Q(valid_until__lt=now) | exhausted_q)
     elif status_filter == "scheduled":
         queryset = queryset.filter(
             is_active=True,
             valid_from__gt=now,
             valid_until__gte=now,
-        )
+        ).exclude(exhausted_q)
     elif status_filter == "inactive":
         queryset = queryset.filter(
             is_active=False,
             valid_until__gte=now,
-        )
+        ).exclude(exhausted_q)
 
     sort_by = request.GET.get("sort", "newest").strip().lower()
     sort_options = {
@@ -311,26 +343,31 @@ def coupon_create(request):
 @admin_required
 @never_cache
 def coupon_edit(request, coupon_id):
-    coupon = get_object_or_404(
-        Coupon,
-        pk=coupon_id,
-        is_deleted=False,
-    )
-
     if request.method == "POST":
-        updated, errors, values = _coupon_from_request(
-            request,
-            coupon=coupon,
-        )
-        if not errors:
-            updated.save()
-            messages.success(
-                request,
-                f"Coupon '{updated.code}' updated successfully!",
-                extra_tags="admin",
+        with transaction.atomic():
+            coupon = get_object_or_404(
+                Coupon.objects.select_for_update(),
+                pk=coupon_id,
+                is_deleted=False,
             )
-            return redirect("coupons:list")
+            updated, errors, values = _coupon_from_request(
+                request,
+                coupon=coupon,
+            )
+            if not errors:
+                updated.save()
+                messages.success(
+                    request,
+                    f"Coupon '{updated.code}' updated successfully!",
+                    extra_tags="admin",
+                )
+                return redirect("coupons:list")
     else:
+        coupon = get_object_or_404(
+            Coupon,
+            pk=coupon_id,
+            is_deleted=False,
+        )
         errors = {}
         values = _form_values(coupon)
 
@@ -353,13 +390,39 @@ def coupon_edit(request, coupon_id):
 @never_cache
 @require_POST
 def coupon_toggle(request, coupon_id):
-    coupon = get_object_or_404(
-        Coupon,
-        pk=coupon_id,
-        is_deleted=False,
-    )
-    coupon.is_active = not coupon.is_active
-    coupon.save(update_fields=["is_active", "updated_at"])
+    now = timezone.now()
+    with transaction.atomic():
+        coupon = get_object_or_404(
+            Coupon.objects.select_for_update(),
+            pk=coupon_id,
+            is_deleted=False,
+        )
+
+        if not coupon.is_active:
+            if coupon.valid_until is not None and now > coupon.valid_until:
+                messages.error(
+                    request,
+                    (
+                        f"Coupon '{coupon.code}' has expired. "
+                        "Extend its validity period before reactivating."
+                    ),
+                    extra_tags="admin",
+                )
+                return redirect("coupons:list")
+            if coupon.is_usage_exhausted:
+                messages.error(
+                    request,
+                    (
+                        f"Coupon '{coupon.code}' has reached its maximum usage "
+                        "limit and is expired. Increase the total usage limit "
+                        "before reactivating."
+                    ),
+                    extra_tags="admin",
+                )
+                return redirect("coupons:list")
+
+        coupon.is_active = not coupon.is_active
+        coupon.save(update_fields=["is_active", "updated_at"])
 
     if coupon.is_active:
         if coupon.valid_from > timezone.now():

@@ -105,14 +105,8 @@ def _check_usage_limits(coupon, user):
                 )
 
 
-def validate_coupon(coupon, user, eligible_merchandise, moment=None):
-    """Validate a coupon for a given customer and checkout amount.
-
-    Returns the validated ``Coupon`` instance. Raises a ``CouponError``
-    subclass on any validation failure.
-    """
-    moment = moment or timezone.now()
-
+def _assert_coupon_usable(coupon, moment):
+    """Verify coupon existence, active state, and validity window."""
     if coupon is None:
         raise CouponNotFoundError("This coupon code is not valid.")
 
@@ -126,6 +120,17 @@ def validate_coupon(coupon, user, eligible_merchandise, moment=None):
         if moment < coupon.valid_from:
             raise CouponNotYetValidError("This coupon is not yet valid.")
         raise CouponExpiredError("This coupon has expired.")
+
+
+def validate_coupon(coupon, user, eligible_merchandise, moment=None):
+    """Validate a coupon for a given customer and checkout amount.
+
+    Returns the validated ``Coupon`` instance. Raises a ``CouponError``
+    subclass on any validation failure.
+    """
+    moment = moment or timezone.now()
+
+    _assert_coupon_usable(coupon, moment)
 
     if eligible_merchandise < coupon.minimum_purchase:
         raise CouponMinimumPurchaseError(
@@ -152,7 +157,7 @@ def calculate_coupon_discount(coupon, eligible_merchandise):
         return ZERO
 
     moment = timezone.now()
-    if not coupon.is_valid_at(moment):
+    if not coupon.is_valid_at(moment) or coupon.is_usage_exhausted:
         return ZERO
 
     if eligible_merchandise < coupon.minimum_purchase:
@@ -177,16 +182,16 @@ def consume_coupon(coupon, order, user, discount_amount, moment=None):
     """
     moment = moment or timezone.now()
 
+    if coupon is None:
+        raise CouponNotFoundError("This coupon is no longer available.")
+
     # Re-lock and revalidate within this transaction.
     coupon = (
         Coupon.objects.select_for_update()
         .filter(pk=coupon.pk)
         .first()
     )
-    if coupon is None or coupon.is_deleted:
-        raise CouponNotFoundError("This coupon is no longer available.")
-    if not coupon.is_active:
-        raise CouponInactiveError("This coupon has been deactivated.")
+    _assert_coupon_usable(coupon, moment)
 
     _check_usage_limits(coupon, user)
 
