@@ -25,9 +25,9 @@
 </form>
 
 <div class="bg-gradient-to-b from-auraCream/60 via-auraIvory to-[#F3EDE2]/50">
-    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-16 sm:pt-5 sm:pb-20 lg:pt-6 lg:pb-24">
         <!-- Breadcrumbs -->
-        <nav aria-label="Breadcrumb" class="mb-8 lg:mb-10 font-sans">
+        <nav aria-label="Breadcrumb" class="mb-4 sm:mb-5 lg:mb-5 font-sans">
             <ol class="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-auraMuted">
                 <li>
                     <a href="{% url 'home' %}"
@@ -43,27 +43,27 @@
             </ol>
         </nav>
 
-        <!-- Main Product Area -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- Main Product Area (Above-the-fold Hero Grid) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-start">
 
-            <!-- LEFT COLUMN: Gallery & Accordions -->
-            <div class="flex flex-col gap-8 w-full">
-                <!-- Gallery -->
-                <div class="flex flex-col gap-4">
+            <!-- LEFT COLUMN: Product Image Gallery -->
+            <div class="lg:col-span-6 w-full max-w-xl mx-auto lg:max-w-none">
+                <div class="flex flex-col gap-3">
                     {% if images %}
                     <div
-                        class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 shadow-aura-subtle overflow-hidden flex items-center justify-center p-8 lg:p-12">
+                        class="w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[clamp(360px,calc(100vh-270px),540px)] xl:h-[clamp(380px,calc(100vh-270px),560px)] bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 shadow-aura-subtle overflow-hidden flex items-center justify-center p-5 sm:p-6 lg:p-8">
                         <img id="main-product-image" src="{{ images.0.image.url }}"
                             alt="{{ images.0.alt_text|default:product.name }}"
                             class="w-full h-full object-contain object-center transition-transform duration-700 ease-out hover:scale-[1.04]">
                     </div>
                     {% if images|length > 1 %}
-                    <div class="grid grid-cols-4 gap-3 sm:gap-4" role="group" aria-label="Product gallery thumbnails">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3" role="group" aria-label="Product gallery thumbnails">
                         {% for img in images %}
                         <button type="button" data-gallery-thumb
                             onclick="selectGalleryImage(this, '{{ img.image.url|escapejs }}', '{{ img.alt_text|default:product.name|escapejs }}')"
                             aria-label="View image {{ forloop.counter }} of {{ images|length }}"
-                            class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border transition-all duration-200 overflow-hidden flex items-center justify-center p-2.5 sm:p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if forloop.first %}border-auraBlack ring-1 ring-auraBlack{% else %}border-auraBorder/60 hover:border-auraBlack/60{% endif %}">
+                            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                            class="w-14 h-14 sm:w-16 sm:h-16 xl:w-[72px] xl:h-[72px] shrink-0 bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border transition-all duration-200 overflow-hidden flex items-center justify-center p-1.5 sm:p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if forloop.first %}border-auraBlack ring-1 ring-auraBlack{% else %}border-auraBorder/60 hover:border-auraBlack/60{% endif %}">
                             <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:'Thumbnail' }}"
                                 class="w-full h-full object-contain object-center">
                         </button>
@@ -72,103 +72,16 @@
                     {% endif %}
                     {% else %}
                     <div
-                        class="w-full aspect-square bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 flex items-center justify-center text-[10px] uppercase tracking-[0.24em] text-auraMuted/70">
+                        class="w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:h-[clamp(360px,calc(100vh-270px),540px)] xl:h-[clamp(380px,calc(100vh-270px),560px)] bg-[radial-gradient(circle_at_center,_#FAF6EE_0%,_#EDE6D9_100%)] border border-auraBorder/60 flex items-center justify-center text-[10px] uppercase tracking-[0.24em] text-auraMuted/70">
                         No image available
                     </div>
                     {% endif %}
                 </div>
-
-                <!-- Accordions -->
-                <div class="border-t border-auraBorder mt-2 font-sans">
-
-                    <!-- Description -->
-                    <div class="border-b border-auraBorder">
-                        <button type="button" id="btn-desc" aria-expanded="false" aria-controls="content-desc"
-                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
-                            onclick="toggleAccordion('desc')">
-                            <span>Description</span>
-                            <span id="icon-desc" class="text-lg leading-none font-light text-auraMuted"
-                                aria-hidden="true">+</span>
-                        </button>
-                        <div id="content-desc"
-                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-                            <div class="overflow-hidden">
-                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
-                                    {{ product.description|linebreaks }}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Fragrance Notes -->
-                    {% if product.top_notes or product.heart_notes or product.base_notes %}
-                    <div class="border-b border-auraBorder">
-                        <button type="button" id="btn-notes" aria-expanded="false" aria-controls="content-notes"
-                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
-                            onclick="toggleAccordion('notes')">
-                            <span>Fragrance Notes</span>
-                            <span id="icon-notes" class="text-lg leading-none font-light text-auraMuted"
-                                aria-hidden="true">+</span>
-                        </button>
-                        <div id="content-notes"
-                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-                            <div class="overflow-hidden">
-                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed space-y-5">
-                                    {% if product.top_notes %}
-                                    <div>
-                                        <strong
-                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Top
-                                            Notes</strong>
-                                        {{ product.top_notes }}
-                                    </div>
-                                    {% endif %}
-                                    {% if product.heart_notes %}
-                                    <div>
-                                        <strong
-                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Heart
-                                            Notes</strong>
-                                        {{ product.heart_notes }}
-                                    </div>
-                                    {% endif %}
-                                    {% if product.base_notes %}
-                                    <div>
-                                        <strong
-                                            class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Base
-                                            Notes</strong>
-                                        {{ product.base_notes }}
-                                    </div>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    <!-- Shipping & Returns -->
-                    <div class="border-b border-auraBorder">
-                        <button type="button" id="btn-shipping" aria-expanded="false" aria-controls="content-shipping"
-                            class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
-                            onclick="toggleAccordion('shipping')">
-                            <span>Shipping &amp; Returns</span>
-                            <span id="icon-shipping" class="text-lg leading-none font-light text-auraMuted"
-                                aria-hidden="true">+</span>
-                        </button>
-                        <div id="content-shipping"
-                            class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
-                            <div class="overflow-hidden">
-                                <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
-                                    Complimentary standard shipping on all orders. Returns must be requested within 30
-                                    days of delivery.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- RIGHT COLUMN: Product Info & Buy Box -->
-            <div class="flex flex-col font-sans">
-                <div class="inline-flex items-center gap-3 mb-3">
+            <div class="lg:col-span-6 flex flex-col font-sans w-full max-w-xl mx-auto lg:max-w-none">
+                <div class="inline-flex items-center gap-3 mb-2">
                     <span class="h-px w-5 bg-auraChampagneDark/75" aria-hidden="true"></span>
                     <a href="{% url 'user_brands:brand_detail' slug=product.brand.slug %}"
                         class="text-[11px] tracking-[0.26em] text-auraChampagneText font-medium uppercase hover:text-auraBlack transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm">
@@ -176,24 +89,24 @@
                     </a>
                 </div>
                 <h1
-                    class="text-4xl md:text-5xl font-serif font-medium text-auraBlack tracking-tight leading-[1.08] mb-3">
+                    class="text-3xl sm:text-4xl xl:text-[2.75rem] font-serif font-medium text-auraBlack tracking-tight leading-[1.08] mb-2">
                     {{ product.name }}
                 </h1>
-                <span class="text-[13px] text-auraMuted italic font-light tracking-wide mb-7 block">
+                <span class="text-[13px] text-auraMuted italic font-light tracking-wide mb-4 block">
                     {{ product.get_fragrance_concentration_display }}
                 </span>
 
                 {% if product.short_description %}
-                <p class="text-sm sm:text-[15px] text-auraMuted font-light leading-[1.75] mb-7 max-w-lg">
+                <p class="text-sm sm:text-[15px] text-auraMuted font-light leading-[1.65] mb-4 max-w-lg">
                     {{ product.short_description }}
                 </p>
                 {% endif %}
 
                 {% if selected_variant %}
-                <div class="pb-7 mb-7 border-b border-auraBorder">
+                <div class="pb-4 mb-4 border-b border-auraBorder">
                     {% if selected_variant_pricing.offer_percentage > 0 %}
                     <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1.5">
-                        <span class="font-serif text-3xl sm:text-[2.1rem] font-normal text-auraBlack tracking-tight tabular-nums">
+                        <span class="font-serif text-3xl sm:text-[2rem] font-normal text-auraBlack tracking-tight tabular-nums">
                             &#8377;{{ selected_variant_pricing.paid_amount }}
                         </span>
                         <span class="text-[15px] font-light text-auraMuted line-through tabular-nums">
@@ -206,27 +119,31 @@
                         {% endif %}
                     </div>
 
-                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-auraChampagne/55 bg-gradient-to-r from-auraCream via-[#FBF7EF] to-auraBone/55 px-4 py-3.5 sm:px-5">
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-auraChampagne/55 bg-gradient-to-r from-auraCream via-[#FBF7EF] to-auraBone/55 px-4 py-2.5 sm:px-5">
                         <div class="min-w-0">
                             <div class="inline-flex items-center gap-2">
                                 <span class="h-px w-4 bg-auraChampagneDark/75" aria-hidden="true"></span>
-                                <span class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">
-                                    {% if selected_variant_offer.source == 'CATEGORY' %}Category Offer{% else %}Special Offer{% endif %}
+                                <span
+                                    class="text-[9.5px] font-semibold uppercase tracking-[0.24em] text-auraChampagneText">
+                                    {% if selected_variant_offer.source == 'CATEGORY' %}Category Offer{% else %}Special
+                                    Offer{% endif %}
                                 </span>
                             </div>
                             {% if selected_variant_offer and selected_variant_offer.name %}
-                            <p class="mt-1 font-serif text-base font-medium tracking-wide text-auraBlack sm:text-[17px]">
+                            <p class="mt-0.5 font-serif text-base font-medium tracking-wide text-auraBlack sm:text-[17px]">
                                 {{ selected_variant_offer.name }}
                             </p>
                             {% endif %}
                         </div>
-                        <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-auraChampagne/35 bg-auraBlack px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory shadow-aura-subtle">
+                        <span
+                            class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-auraChampagne/35 bg-auraBlack px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-auraIvory shadow-aura-subtle">
                             <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-auraChampagne" aria-hidden="true"></span>
                             <span>{{ selected_variant_pricing.offer_percentage|floatformat:"-2" }}% Off</span>
                         </span>
                     </div>
                     {% else %}
-                    <div class="font-serif text-2xl sm:text-[1.75rem] font-normal text-auraBlack tracking-wide tabular-nums">
+                    <div
+                        class="font-serif text-2xl sm:text-[1.75rem] font-normal text-auraBlack tracking-wide tabular-nums">
                         &#8377;{{ selected_variant.price }}
                     </div>
                     {% endif %}
@@ -234,26 +151,26 @@
 
                 {% if is_unavailable %}
                 <span
-                    class="self-start inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
+                    class="self-start inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
                     role="status">
                     <span class="w-2 h-2 rounded-full bg-auraMuted" aria-hidden="true"></span>Unavailable
                 </span>
                 {% endif %}
                 {% if not selected_variant.stock %}
-                <div class="self-start inline-flex items-center gap-2 mb-6 px-3.5 py-1.5 rounded-full bg-[#FBF2F2] border border-[#E7C9C9] text-[10px] text-[#8C333A] font-semibold uppercase tracking-[0.2em]"
+                <div class="self-start inline-flex items-center gap-2 mb-4 px-3.5 py-1.5 rounded-full bg-[#FBF2F2] border border-[#E7C9C9] text-[10px] text-[#8C333A] font-semibold uppercase tracking-[0.2em]"
                     role="status">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#8C333A]" aria-hidden="true"></span>Out of Stock
                 </div>
                 {% endif %}
 
                 <!-- Size Selector -->
-                <div class="mb-8">
-                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack mb-4 block">Select
+                <div class="mb-5">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-auraBlack mb-2.5 block">Select
                         Size</span>
-                    <div class="flex flex-wrap gap-3">
+                    <div class="flex flex-wrap gap-2.5">
                         {% for v in variants %}
                         <a href="?variant={{ v.sku }}"
-                            class="rounded-full border px-7 py-2.5 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if v.sku == selected_variant.sku %}bg-auraBlack text-auraIvory border-auraBlack shadow-aura-subtle{% else %}bg-auraCream/70 text-auraBlack border-auraBorder hover:border-auraBlack hover:bg-auraCream{% endif %}">
+                            class="rounded-full border px-6 py-2 text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if v.sku == selected_variant.sku %}bg-auraBlack text-auraIvory border-auraBlack shadow-aura-subtle{% else %}bg-auraCream/70 text-auraBlack border-auraBorder hover:border-auraBlack hover:bg-auraCream{% endif %}">
                             {{ v.size }}
                         </a>
                         {% endfor %}
@@ -261,58 +178,150 @@
                 </div>
 
                 <!-- Actions -->
-                <div class="flex flex-col gap-3.5">
+                <div class="flex flex-col gap-3">
                     <form method="post" action="{% url 'checkout:buy_now_start' %}" class="w-full">
                         {% csrf_token %}
                         <input type="hidden" name="variant_id" value="{{ selected_variant.id }}">
                         <input type="hidden" name="product_slug" value="{{ product.slug }}">
                         <button type="submit" id="buy-now-btn"
-                            class="w-full rounded-full py-4 bg-auraBlack text-auraIvory uppercase tracking-[0.24em] text-xs font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button active:scale-[0.99]{% endif %}"
+                            class="w-full rounded-full py-3.5 bg-auraBlack text-auraIvory uppercase tracking-[0.24em] text-xs font-semibold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraDark shadow-aura-subtle hover:shadow-aura-button active:scale-[0.99]{% endif %}"
                             {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
                             Buy Now
                         </button>
                     </form>
-                    <button type="button" id="add-to-bag-btn" data-variant-id="{{ selected_variant.id }}"
-                        data-add-url="{% url 'cart:add_to_cart' %}"
-                        class="w-full rounded-full py-4 bg-transparent text-auraBlack border border-auraBlack uppercase tracking-[0.22em] text-[11px] font-semibold transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraBlack hover:text-auraIvory{% endif %}"
-                        {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
-                        <span id="add-to-bag-label">
-                            {% if not is_unavailable and not selected_variant.stock %}
-                            Unavailable
-                            {% else %}
-                            Add to Bag
-                            {% endif %}
-                        </span>
-                    </button>
-                    <button type="button" id="add-to-wishlist-btn" data-variant-id="{{ selected_variant.id }}"
-                        data-product-name="{{ product.name }}" data-add-url="{% url 'wishlist:add_to_wishlist' %}"
-                        data-remove-url="{% url 'wishlist:remove_from_wishlist' %}"
-                        data-wishlisted="{% if is_wishlisted %}true{% else %}false{% endif %}"
-                        aria-label="{% if is_wishlisted %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}"
-                        aria-pressed="{% if is_wishlisted %}true{% else %}false{% endif %}"
-                        class="w-full rounded-full py-4 bg-auraCream/70 text-auraBlack border border-auraBorder uppercase tracking-[0.22em] text-[11px] font-semibold inline-flex items-center justify-center gap-2.5 transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable %}opacity-50 cursor-not-allowed{% else %}hover:border-auraBlack hover:bg-auraCream{% endif %}"
-                        {% if is_unavailable %}disabled{% endif %}>
-                        <svg class="pdp-wishlist-heart w-4 h-4 transition-colors duration-300" fill="none"
-                            stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                        </svg>
-                        <span id="add-to-wishlist-label">
-                            {% if is_wishlisted %}
-                            In Wishlist
-                            {% else %}
-                            Add to Wishlist
-                            {% endif %}
-                        </span>
-                    </button>
+                    <div class="flex items-stretch gap-3 w-full">
+                        <button type="button" id="add-to-bag-btn" data-variant-id="{{ selected_variant.id }}"
+                            data-add-url="{% url 'cart:add_to_cart' %}"
+                            class="w-[76%] sm:w-[78%] min-w-0 rounded-full py-3.5 px-4 bg-transparent text-auraBlack border border-auraBlack uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[11px] font-semibold whitespace-nowrap transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable or not selected_variant.stock %}opacity-50 cursor-not-allowed{% else %}hover:bg-auraBlack hover:text-auraIvory{% endif %}"
+                            {% if is_unavailable or not selected_variant.stock %}disabled{% endif %}>
+                            <span id="add-to-bag-label">
+                                {% if not is_unavailable and not selected_variant.stock %}
+                                Unavailable
+                                {% else %}
+                                Add to Bag
+                                {% endif %}
+                            </span>
+                        </button>
+                        <button type="button" id="add-to-wishlist-btn" data-variant-id="{{ selected_variant.id }}"
+                            data-product-name="{{ product.name }}" data-add-url="{% url 'wishlist:add_to_wishlist' %}"
+                            data-remove-url="{% url 'wishlist:remove_from_wishlist' %}"
+                            data-wishlisted="{% if is_wishlisted %}true{% else %}false{% endif %}"
+                            title="{% if is_wishlisted %}In Wishlist{% else %}Add to Wishlist{% endif %}"
+                            aria-label="{% if is_wishlisted %}Remove {{ product.name }} from wishlist{% else %}Add {{ product.name }} to wishlist{% endif %}"
+                            aria-pressed="{% if is_wishlisted %}true{% else %}false{% endif %}"
+                            class="flex-1 min-w-[48px] rounded-full bg-auraCream/70 text-auraBlack border border-auraBorder inline-flex items-center justify-center transition-all duration-300 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-auraBlack focus-visible:ring-offset-2 focus-visible:ring-offset-auraIvory {% if is_unavailable %}opacity-50 cursor-not-allowed{% else %}hover:border-auraBlack hover:bg-auraCream{% endif %}"
+                            {% if is_unavailable %}disabled{% endif %}>
+                            <svg class="pdp-wishlist-heart w-[18px] h-[18px] transition-colors duration-300" fill="none"
+                                stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                            </svg>
+                            <span id="add-to-wishlist-label" class="sr-only">
+                                {% if is_wishlisted %}
+                                In Wishlist
+                                {% else %}
+                                Add to Wishlist
+                                {% endif %}
+                            </span>
+                        </button>
+                    </div>
                 </div>
                 {% else %}
                 <span
-                    class="self-start inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
+                    class="self-start inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-auraCream border border-auraBorder text-[11px] uppercase tracking-[0.2em] font-semibold text-auraMuted"
                     role="status">
                     <span class="w-2 h-2 rounded-full bg-auraMuted" aria-hidden="true"></span>Unavailable
                 </span>
                 {% endif %}
+            </div>
+        </div>
+
+        <!-- Additional Product Information (Below the Fold) -->
+        <div class="mt-12 sm:mt-14 lg:mt-16 max-w-xl mx-auto lg:max-w-3xl lg:mx-0">
+            <div class="border-t border-auraBorder font-sans">
+
+                <!-- Description -->
+                <div class="border-b border-auraBorder">
+                    <button type="button" id="btn-desc" aria-expanded="false" aria-controls="content-desc"
+                        class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                        onclick="toggleAccordion('desc')">
+                        <span>Description</span>
+                        <span id="icon-desc" class="text-lg leading-none font-light text-auraMuted"
+                            aria-hidden="true">+</span>
+                    </button>
+                    <div id="content-desc"
+                        class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
+                                {{ product.description|linebreaks }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fragrance Notes -->
+                {% if product.top_notes or product.heart_notes or product.base_notes %}
+                <div class="border-b border-auraBorder">
+                    <button type="button" id="btn-notes" aria-expanded="false" aria-controls="content-notes"
+                        class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                        onclick="toggleAccordion('notes')">
+                        <span>Fragrance Notes</span>
+                        <span id="icon-notes" class="text-lg leading-none font-light text-auraMuted"
+                            aria-hidden="true">+</span>
+                    </button>
+                    <div id="content-notes"
+                        class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed space-y-5">
+                                {% if product.top_notes %}
+                                <div>
+                                    <strong
+                                        class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Top
+                                        Notes</strong>
+                                    {{ product.top_notes }}
+                                </div>
+                                {% endif %}
+                                {% if product.heart_notes %}
+                                <div>
+                                    <strong
+                                        class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Heart
+                                        Notes</strong>
+                                    {{ product.heart_notes }}
+                                </div>
+                                {% endif %}
+                                {% if product.base_notes %}
+                                <div>
+                                    <strong
+                                        class="block text-[11px] uppercase tracking-[0.2em] text-auraChampagneText font-medium mb-1">Base
+                                        Notes</strong>
+                                    {{ product.base_notes }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Shipping & Returns -->
+                <div class="border-b border-auraBorder">
+                    <button type="button" id="btn-shipping" aria-expanded="false" aria-controls="content-shipping"
+                        class="w-full py-5 flex justify-between items-center text-[11px] font-semibold tracking-[0.2em] uppercase text-auraBlack hover:text-auraChampagneText transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-auraBlack rounded-sm"
+                        onclick="toggleAccordion('shipping')">
+                        <span>Shipping &amp; Returns</span>
+                        <span id="icon-shipping" class="text-lg leading-none font-light text-auraMuted"
+                            aria-hidden="true">+</span>
+                    </button>
+                    <div id="content-shipping"
+                        class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out">
+                        <div class="overflow-hidden">
+                            <div class="pb-6 text-sm text-auraMuted font-light leading-relaxed">
+                                Complimentary standard shipping on all orders. Returns must be requested within 30
+                                days of delivery.
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -356,10 +365,12 @@
         document.querySelectorAll('[data-gallery-thumb]').forEach(function (thumb) {
             thumb.classList.remove('border-auraBlack', 'ring-1', 'ring-auraBlack');
             thumb.classList.add('border-auraBorder/60');
+            thumb.setAttribute('aria-pressed', 'false');
         });
         if (button) {
             button.classList.remove('border-auraBorder/60');
             button.classList.add('border-auraBlack', 'ring-1', 'ring-auraBlack');
+            button.setAttribute('aria-pressed', 'true');
         }
     }
 
@@ -513,6 +524,7 @@
             var productName = btn.dataset.productName || 'this product';
             btn.dataset.wishlisted = active ? 'true' : 'false';
             btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.setAttribute('title', active ? 'In Wishlist' : 'Add to Wishlist');
             btn.setAttribute('aria-label', active
                 ? 'Remove ' + productName + ' from wishlist'
                 : 'Add ' + productName + ' to wishlist');
