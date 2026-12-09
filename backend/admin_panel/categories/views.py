@@ -8,10 +8,12 @@ from django.shortcuts import get_object_or_404, render
 from django.utils.text import slugify
 from django.views import View
 
+from admin_panel.admin_auth.mixins import AdminRequiredMixin
+
 from .models import Category
 
 
-class CategoryListView(View):
+class CategoryListView(AdminRequiredMixin, View):
     template_name = "admin_panel/categories/category_list.html"
     paginate_by = 5  # Number of categories per page
 
@@ -70,7 +72,7 @@ class CategoryListView(View):
         return render(request, self.template_name, context)
 
 
-class CategoryCreateView(View):
+class CategoryCreateView(AdminRequiredMixin, View):
     def post(self, request):
         name = request.POST.get("name", "").strip()
         is_listed_input = request.POST.get("is_listed")
@@ -121,7 +123,7 @@ class CategoryCreateView(View):
         )
 
 
-class CategoryUpdateView(View):
+class CategoryUpdateView(AdminRequiredMixin, View):
     """
     Handles updating an existing category via POST using AJAX.
     URL pattern expects: /admin/categories//update/
@@ -185,7 +187,7 @@ class CategoryUpdateView(View):
         )
     
 
-class CategoryDeleteView(View):
+class CategoryDeleteView(AdminRequiredMixin, View):
     def post(self, request, category_id):
         category = get_object_or_404(
             Category,

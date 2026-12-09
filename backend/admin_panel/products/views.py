@@ -13,6 +13,7 @@ from django.shortcuts import get_object_or_404, render
 from django.utils.text import slugify
 from django.views import View
 
+from admin_panel.admin_auth.mixins import AdminRequiredMixin
 from admin_panel.brands.models import Brand
 from admin_panel.categories.models import Category
 
@@ -239,7 +240,7 @@ def _resolve_ordered_new_files(
     return ordered
 
 
-class ProductListView(View):
+class ProductListView(AdminRequiredMixin, View):
     template_name = "admin_panel/products/product_list.html"
     paginate_by = 5
 
@@ -403,7 +404,7 @@ class ProductListView(View):
         )
 
 
-class ProductCreateView(View):
+class ProductCreateView(AdminRequiredMixin, View):
     template_name = "admin_panel/products/product_add.html"
 
     def get(self, request):
@@ -815,7 +816,7 @@ class ProductCreateView(View):
             return
 
 
-class ProductUpdateView(View):
+class ProductUpdateView(AdminRequiredMixin, View):
     template_name = "admin_panel/products/product_edit.html"
 
     def get(self, request, product_id):
@@ -1032,7 +1033,7 @@ class ProductUpdateView(View):
         )
 
 
-class ProductDeleteView(View):
+class ProductDeleteView(AdminRequiredMixin, View):
 
     def post(self, request, product_id):
         product = get_object_or_404(
@@ -1092,7 +1093,7 @@ class ProductDeleteView(View):
         )
 
 
-class VariantManagementView(View):
+class VariantManagementView(AdminRequiredMixin, View):
     template_name = (
         "admin_panel/products/variant_management.html"
     )
@@ -1141,7 +1142,7 @@ class VariantManagementView(View):
         )
 
 
-class VariantCreateView(View):
+class VariantCreateView(AdminRequiredMixin, View):
 
     def post(self, request, product_id):
         product = get_object_or_404(
@@ -1267,7 +1268,7 @@ class VariantCreateView(View):
         )
 
 
-class VariantUpdateView(View):
+class VariantUpdateView(AdminRequiredMixin, View):
 
     def post(self, request, variant_id):
         variant = get_object_or_404(
@@ -1835,7 +1836,7 @@ class VariantUpdateView(View):
         )
 
 
-class VariantDeleteView(View):
+class VariantDeleteView(AdminRequiredMixin, View):
 
     def post(self, request, variant_id):
         variant = get_object_or_404(

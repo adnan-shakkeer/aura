@@ -9,6 +9,7 @@ A missing, soft-deleted, or brand/category-ineligible product returns
 HTTP 404.
 """
 
+from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
 from django.http import Http404, JsonResponse
 from django.shortcuts import render, get_object_or_404
@@ -247,7 +248,7 @@ def search_suggest(request):
             "q": "<cleaned query>",
             "products": [
                 {"name", "slug", "url", "brand",
-                 "price": "245.00" | None, "image": "/media/..." | None}
+                 "price": "245.00" | None, "image": "<storage URL>" | None}
             ],
             "brands": [{"name", "slug", "url"}],
             "all_results_url": "/shop/?q=..."
@@ -283,7 +284,7 @@ def search_suggest(request):
     for product in products:
         image_url = None
         if getattr(product, "primary_image", None):
-            image_url = f"/media/{product.primary_image}"
+            image_url = default_storage.url(product.primary_image)
         price = getattr(product, "effective_starting_price", None)
         if price is None:
             price = getattr(product, "starting_price", None)

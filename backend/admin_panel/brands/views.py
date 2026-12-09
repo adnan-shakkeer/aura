@@ -11,13 +11,14 @@ from django.views import View
 
 from PIL import Image
 
+from admin_panel.admin_auth.mixins import AdminRequiredMixin
 from admin_panel.categories.models import Category
 from admin_panel.products.models import Product
 
 from .models import Brand
 
 
-class BrandListView(View):
+class BrandListView(AdminRequiredMixin, View):
     template_name = "admin_panel/brands/brand_list.html"
     paginate_by = 5
 
@@ -80,7 +81,7 @@ class BrandListView(View):
 
         return render(request, self.template_name, context)
 
-class BrandCreateView(View):
+class BrandCreateView(AdminRequiredMixin, View):
     template_name = "admin_panel/brands/brand_add.html"
 
     def get(self, request):
@@ -227,7 +228,7 @@ class BrandCreateView(View):
             status=HTTPStatus.CREATED,
         )
 
-class BrandUpdateView(View):
+class BrandUpdateView(AdminRequiredMixin, View):
     template_name = "admin_panel/brands/brand_edit.html"
 
     def get(self, request, brand_id):
@@ -411,7 +412,7 @@ class BrandUpdateView(View):
             status=HTTPStatus.OK,
         )
 
-class BrandDeleteView(View):
+class BrandDeleteView(AdminRequiredMixin, View):
     def post(self, request, brand_id):
         brand = get_object_or_404(
             Brand,
