@@ -302,3 +302,36 @@ ACCOUNT_ADAPTER = "user_panel.authentication.adapter.AURAAccountAdapter"
 LOGIN_REDIRECT_URL = "/"
 
 LOGIN_URL = 'user_auth:login'
+
+# Temporary diagnostic logging for the Google OAuth callback failure.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "oauth_callback_diagnostic": {
+            "()": "config.diagnostics.RedactingFormatter",
+            "format": "%(asctime)s %(levelname)s %(name)s %(message)s",
+        },
+    },
+    "filters": {
+        "google_oauth_callback_only": {
+            "()": "config.diagnostics.GoogleOAuthCallbackErrorFilter",
+        },
+    },
+    "handlers": {
+        "oauth_callback_diagnostic": {
+            "class": "logging.StreamHandler",
+            "level": "ERROR",
+            "formatter": "oauth_callback_diagnostic",
+            "filters": ["google_oauth_callback_only"],
+            "stream": "ext://sys.stderr",
+        },
+    },
+    "loggers": {
+        "django.request": {
+            "handlers": ["oauth_callback_diagnostic"],
+            "level": "ERROR",
+            "propagate": True,
+        },
+    },
+}
