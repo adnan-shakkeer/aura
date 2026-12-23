@@ -397,6 +397,10 @@ def login(request):
 
     """
 
+    # Redirect authenticated users away from login
+    if request.user.is_authenticated:
+        return redirect("home")
+
     next_url = _get_safe_next_url(request)
 
     context = {
